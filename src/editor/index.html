@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кото-Академия: Редактор словаря</title>
+    <!-- build:css -->
+</head>
+<body>
+
+    <div class="container">
+    <!-- Шапка -->
+        <header class="card header-card">
+            <div class="brand">
+                <div class="brand-logo">🐱</div>
+                <div>
+                    <h1>Кото-Академия: Редактор словаря</h1>
+                    <div id="global-stats" class="stats-line">
+                        <span class="stat-pill">Слова: 0</span>
+                        <span class="stat-pill">Словосочетания: 0</span>
+                        <span class="stat-pill">Предложения: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div id="save-status" class="save-status" role="status">
+                    <span id="save-text">✓ Готово</span>
+                </div>
+                <button id="btn-export" type="button" class="btn btn-blue">📤 Экспорт JSON</button>
+                <button id="btn-import" type="button" class="btn btn-soft">📥 Импорт JSON</button>
+                <button id="btn-reset" type="button" class="btn" style="border-color:#FCA5A5; color:#B91C1C;">🔄 Сброс</button>
+            </div>
+        </header>
+
+    <!-- Подсказка для file:// -->
+        <details id="file-protocol-notice" class="file-notice hidden">
+            <summary>
+                <span>⚠️ Вы открыли файл локально (file://) — нажмите, чтобы прочитать важную подсказку</span>
+                <span style="font-size:12px; opacity:0.8;">▼</span>
+            </summary>
+            <p>
+                Некоторые браузеры изолируют <code>localStorage</code> и <code>IndexedDB</code> между разными локальными HTML-файлами.
+                Чтобы гарантированно перенести обновлённый словарь в основную игру «Кото-Академия» или на другое устройство, используйте кнопку
+                <strong>«Экспорт JSON» / «Импорт JSON»</strong>, либо открывайте оба файла с одного адреса (например, через <code>localhost</code> или GitHub Pages).
+            </p>
+        </details>
+
+    <!-- Переключатель 3 уровней -->
+        <nav id="level-tabs" class="level-tabs" aria-label="Уровни сложности"></nav>
+
+    <!-- Рабочая область -->
+        <div class="workspace">
+            <!-- Левая колонка: Темы -->
+            <aside class="card">
+                <div class="topics-head">
+                    <h2>Темы уровня</h2>
+                    <button id="btn-new-topic" type="button" class="btn btn-accent" style="padding:7px 11px; font-size:13px;">+ Новая тема</button>
+                </div>
+                <div id="topics-list" class="topics-list"></div>
+            </aside>
+
+            <!-- Правая колонка: Записи выбранной темы -->
+            <main class="card">
+                <div class="editor-top">
+                    <h2 id="active-topic-title" class="editor-title">Выберите тему</h2>
+                    <button id="btn-toggle-bulk" type="button" class="btn btn-soft">📋 Добавить списком</button>
+                </div>
+
+                <!-- Форма быстрого добавления одной записи -->
+                <form id="quick-add-form" class="quick-add">
+                    <div class="quick-add-grid">
+                        <input id="in-en" type="text" aria-label="Английский" class="input" placeholder="Английский (EN), напр. I love you" autocomplete="off">
+                        <input id="in-ru" type="text" aria-label="Перевод" class="input" placeholder="Перевод (RU), напр. Я тебя люблю" autocomplete="off">
+                        <input id="in-emoji" type="text" aria-label="Эмодзи" class="input" placeholder="Эмодзи" maxlength="12" autocomplete="off" style="text-align:center;">
+                        <button id="btn-preview-speak" type="button" class="btn btn-blue btn-icon" title="Проверить произношение" aria-label="Проверить произношение">🔊</button>
+                        <button type="submit" class="btn btn-green">Добавить</button>
+                    </div>
+                </form>
+
+                <!-- Блок пакетного добавления списком -->
+                <div id="bulk-box" class="bulk-box hidden">
+                    <div class="bulk-hint">
+                        Вставьте строки в формате <code>word - перевод</code> или <code>phrase = перевод</code> (поддерживаются разделители: <code>-</code>, <code>—</code>, <code>=</code>, <code>;</code>, табуляция). Можно указать эмодзи в конце через ещё один разделитель.
+                    </div>
+                    <textarea id="bulk-textarea" aria-label="Список записей" rows="5" class="input" placeholder="sunny day - солнечный день&#10;I like to read = Мне нравится читать&#10;cat ; кот ; 🐱"></textarea>
+                    <div class="bulk-actions">
+                        <span id="bulk-report" style="font-size:13px; font-weight:800; color:#0369A1;"></span>
+                        <div style="display:flex; gap:8px;">
+                            <button id="btn-bulk-cancel" type="button" class="btn btn-soft">Скрыть</button>
+                            <button id="btn-bulk-add" type="button" class="btn btn-blue">Добавить все строки</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Поиск по теме -->
+                <div id="search-bar" class="search-bar">
+                    <input id="in-search" type="search" aria-label="Поиск" class="input" placeholder="🔍 Поиск по английскому или русскому в этой теме...">
+                    <span id="search-count" class="search-count">0 записей</span>
+                </div>
+
+                <!-- Список записей -->
+                <div id="items-list" class="items-list"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Модалка: создание / переименование темы -->
+    <div id="topic-modal" class="modal-backdrop hidden">
+        <form id="topic-form" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="topic-modal-title">
+            <div class="modal-head">
+                <h3 id="topic-modal-title">Новая тема</h3>
+                <button type="button" data-close class="btn btn-soft btn-icon" aria-label="Закрыть">✕</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                    <label for="topic-name-input" style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">Название темы</label>
+                    <input id="topic-name-input" type="text" class="input" placeholder="Например: Спорт и игры">
+                </div>
+                <div>
+                    <label for="topic-icon-input" style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">Иконка (эмодзи)</label>
+                    <input id="topic-icon-input" type="text" class="input" placeholder="📚" maxlength="12">
+                    <div id="emoji-presets" class="emoji-presets"></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" data-close class="btn btn-soft">Отмена</button>
+                <button id="btn-topic-save" type="submit" class="btn btn-accent">Сохранить</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Модалка: импорт json -->
+    <div id="import-modal" class="modal-backdrop hidden">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="import-title">
+            <div class="modal-head">
+                <h3 id="import-title">📥 Импорт словаря (JSON)</h3>
+                <button type="button" data-close class="btn btn-soft btn-icon" aria-label="Закрыть">✕</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div>
+                    <label for="import-file-input" style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">Вариант 1: выберите файл .json</label>
+                    <input id="import-file-input" type="file" accept=".json,application/json" class="input" style="padding:8px;">
+                </div>
+                <div>
+                    <label for="import-textarea" style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">Вариант 2: вставьте JSON-текст</label>
+                    <textarea id="import-textarea" rows="6" class="input" style="font-family:monospace; font-size:12px;" placeholder='{"version": 1, "levels": { ... }}'></textarea>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" data-close class="btn btn-soft">Отмена</button>
+                <button id="btn-import-replace" type="button" class="btn">Заменить всё</button>
+                <button id="btn-import-merge" type="button" class="btn btn-green">Добавить к словарю</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка: подтверждение (удаление / сброс) -->
+    <div id="confirm-modal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width:400px;" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+            <div class="modal-head">
+                <h3 id="confirm-title">Подтверждение</h3>
+                <button type="button" data-close class="btn btn-soft btn-icon" aria-label="Закрыть">✕</button>
+            </div>
+            <p id="confirm-message" style="margin:0; font-weight:700; color:var(--muted); line-height:1.45;"></p>
+            <div class="modal-foot">
+                <button id="btn-confirm-cancel" type="button" data-close class="btn btn-soft">Отмена</button>
+                <button id="btn-confirm-yes" type="button" class="btn btn-red">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <!-- build:js -->
+</body>
+</html>

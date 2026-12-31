@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "level": "A2",
+  "words": [],
+  "phrases": [
+    {
+      "id": "a2_daily_routine",
+      "name": "Повседневные дела (A2)",
+      "emoji": "⏰",
+      "items": [
+        {
+          "en": "brush teeth carefully",
+          "ru": "тщательно чистить зубы"
+        },
+        {
+          "en": "pack a heavy backpack",
+          "ru": "собрать тяжёлый рюкзак"
+        },
+        {
+          "en": "take a quick shower",
+          "ru": "принять быстрый душ"
+        },
+        {
+          "en": "set an early alarm",
+          "ru": "поставить ранний будильник"
+        },
+        {
+          "en": "tidy up the room",
+          "ru": "прибраться в комнате"
+        },
+        {
+          "en": "feed the hungry cat",
+          "ru": "покормить голодного кота"
+        },
+        {
+          "en": "forget the house keys",
+          "ru": "забыть ключи от дома"
+        },
+        {
+          "en": "miss the morning bus",
+          "ru": "опоздать на утренний автобус"
+        },
+        {
+          "en": "finish homework on time",
+          "ru": "закончить уроки вовремя"
+        },
+        {
+          "en": "get ready for school",
+          "ru": "собираться в школу"
+        },
+        {
+          "en": "make a healthy breakfast",
+          "ru": "приготовить полезный завтрак"
+        },
+        {
+          "en": "walk to school together",
+          "ru": "идти в школу вместе"
+        }
+      ]
+    },
+    {
+      "id": "a2_hobbies",
+      "name": "Хобби и спорт (A2)",
+      "emoji": "🎮",
+      "items": [
+        {
+          "en": "ride a mountain bike",
+          "ru": "кататься на горном велосипеде"
+        },
+        {
+          "en": "score a winning goal",
+          "ru": "забить победный гол"
+        },
+        {
+          "en": "build a huge castle",
+          "ru": "построить огромный замок"
+        },
+        {
+          "en": "draw a funny comic",
+          "ru": "нарисовать смешной комикс"
+        },
+        {
+          "en": "solve a tricky puzzle",
+          "ru": "решить хитрую головоломку"
+        },
+        {
+          "en": "watch an exciting movie",
+          "ru": "смотреть захватывающий фильм"
+        },
+        {
+          "en": "listen to loud music",
+          "ru": "слушать громкую музыку"
+        },
+        {
+          "en": "win a difficult match",
+          "ru": "выиграть трудный матч"
+        },
+        {
+          "en": "practice every single day",
+          "ru": "тренироваться каждый день"
+        },
+        {
+          "en": "collect rare trading cards",
+          "ru": "собирать редкие карточки"
+        },
+        {
+          "en": "play a board game",
+          "ru": "играть в настольную игру"
+        },
+        {
+          "en": "learn a new trick",
+          "ru": "выучить новый трюк"
+        }
+      ]
+    },
+    {
+      "id": "a2_nature_weather",
+      "name": "Природа и погода (A2)",
+      "emoji": "🌦️",
+      "items": [
+        {
+          "en": "a sudden heavy rain",
+          "ru": "внезапный сильный дождь"
+        },
+        {
+          "en": "a bright sunny morning",
+          "ru": "яркое солнечное утро"
+        },
+        {
+          "en": "a freezing winter wind",
+          "ru": "ледяной зимний ветер"
+        },
+        {
+          "en": "climb a steep hill",
+          "ru": "взобраться на крутой холм"
+        },
+        {
+          "en": "explore a dark forest",
+          "ru": "исследовать тёмный лес"
+        },
+        {
+          "en": "cross a narrow bridge",
+          "ru": "перейти узкий мост"
+        },
+        {
+          "en": "swim in clear water",
+          "ru": "плавать в прозрачной воде"
+        },
+        {
+          "en": "look at bright stars",
+          "ru": "смотреть на яркие звёзды"
+        },
+        {
+          "en": "hear loud thunder outside",
+          "ru": "слышать громкий гром на улице"
+        },
+        {
+          "en": "walk along the river",
+          "ru": "гулять вдоль реки"
+        },
+        {
+          "en": "carry a big umbrella",
+          "ru": "нести большой зонт"
+        },
+        {
+          "en": "feed ducks at the pond",
+          "ru": "кормить уток у пруда"
+        }
+      ]
+    },
+    {
+      "id": "a2_travel_city",
+      "name": "Город и путешествия (A2)",
+      "emoji": "🧳",
+      "items": [
+        {
+          "en": "buy a train ticket",
+          "ru": "купить билет на поезд"
+        },
+        {
+          "en": "wait at the station",
+          "ru": "ждать на вокзале"
+        },
+        {
+          "en": "pack a small suitcase",
+          "ru": "собрать небольшой чемодан"
+        },
+        {
+          "en": "visit a famous museum",
+          "ru": "посетить известный музей"
+        },
+        {
+          "en": "ask for clear directions",
+          "ru": "спросить точную дорогу"
+        },
+        {
+          "en": "find a quiet cafe",
+          "ru": "найти тихое кафе"
+        },
+        {
+          "en": "take a funny photo",
+          "ru": "сделать смешное фото"
+        },
+        {
+          "en": "cross the busy street",
+          "ru": "перейти оживлённую улицу"
+        },
+        {
+          "en": "arrive at the airport",
+          "ru": "прибыть в аэропорт"
+        },
+        {
+          "en": "stay in a hotel",
+          "ru": "остановиться в отеле"
+        },
+        {
+          "en": "explore a new city",
+          "ru": "исследовать новый город"
+        },
+        {
+          "en": "look at the map",
+          "ru": "посмотреть на карту"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "a2_communication",
+      "name": "Общение и вежливость (A2)",
+      "emoji": "💬",
+      "items": [
+        {
+          "en": "Could you help me, please?",
+          "ru": "Не мог бы ты мне помочь, пожалуйста?"
+        },
+        {
+          "en": "I completely forgot about that.",
+          "ru": "Я совершенно забыл об этом."
+        },
+        {
+          "en": "Let's meet after school today.",
+          "ru": "Давай встретимся сегодня после школы."
+        },
+        {
+          "en": "That sounds like a great idea.",
+          "ru": "Это звучит как отличная идея."
+        },
+        {
+          "en": "I am sorry for being late.",
+          "ru": "Извини за опоздание."
+        },
+        {
+          "en": "Can I borrow your sharp pencil?",
+          "ru": "Можно одолжить твой острый карандаш?"
+        },
+        {
+          "en": "Thank you for your kind help.",
+          "ru": "Спасибо за твою добрую помощь."
+        },
+        {
+          "en": "What do you think about this?",
+          "ru": "Что ты об этом думаешь?"
+        },
+        {
+          "en": "I agree with you completely.",
+          "ru": "Я с тобой полностью согласен."
+        },
+        {
+          "en": "Please wait for me outside.",
+          "ru": "Пожалуйста, подожди меня на улице."
+        },
+        {
+          "en": "Don't worry, everything is fine.",
+          "ru": "Не волнуйся, всё в порядке."
+        },
+        {
+          "en": "I need a few more minutes.",
+          "ru": "Мне нужно ещё несколько минут."
+        }
+      ]
+    },
+    {
+      "id": "a2_feelings_opinions",
+      "name": "Чувства и мнения (A2)",
+      "emoji": "💡",
+      "items": [
+        {
+          "en": "I feel really proud today.",
+          "ru": "Я сегодня очень горжусь собой."
+        },
+        {
+          "en": "This book is surprisingly interesting.",
+          "ru": "Эта книга на удивление интересная."
+        },
+        {
+          "en": "I am excited about the trip.",
+          "ru": "Я в предвкушении поездки."
+        },
+        {
+          "en": "The math test was quite easy.",
+          "ru": "Контрольная по математике была довольно лёгкой."
+        },
+        {
+          "en": "I feel a little bit tired.",
+          "ru": "Я чувствую себя немного уставшим."
+        },
+        {
+          "en": "This game is much more fun.",
+          "ru": "Эта игра намного веселее."
+        },
+        {
+          "en": "I am curious about space travel.",
+          "ru": "Мне интересны космические путешествия."
+        },
+        {
+          "en": "That movie was a bit scary.",
+          "ru": "Тот фильм был немного страшным."
+        },
+        {
+          "en": "My new bike is super fast.",
+          "ru": "Мой новый велосипед супербыстрый."
+        },
+        {
+          "en": "I prefer tea instead of juice.",
+          "ru": "Я предпочитаю чай вместо сока."
+        },
+        {
+          "en": "She looks very happy right now.",
+          "ru": "Она сейчас выглядит очень счастливой."
+        },
+        {
+          "en": "I am ready for a challenge.",
+          "ru": "Я готов к испытанию."
+        }
+      ]
+    },
+    {
+      "id": "a2_plans_past",
+      "name": "Планы и прошлое (A2)",
+      "emoji": "📅",
+      "items": [
+        {
+          "en": "We are going to visit friends.",
+          "ru": "Мы собираемся навестить друзей."
+        },
+        {
+          "en": "I learned something useful yesterday.",
+          "ru": "Вчера я узнал кое-что полезное."
+        },
+        {
+          "en": "We played football in the rain.",
+          "ru": "Мы играли в футбол под дождём."
+        },
+        {
+          "en": "I will try my best tomorrow.",
+          "ru": "Завтра я очень постараюсь."
+        },
+        {
+          "en": "They traveled by train last summer.",
+          "ru": "Прошлым летом они путешествовали на поезде."
+        },
+        {
+          "en": "I decided to read more books.",
+          "ru": "Я решил читать больше книг."
+        },
+        {
+          "en": "We had a wonderful weekend together.",
+          "ru": "Мы чудесно провели выходные вместе."
+        },
+        {
+          "en": "He bought a new helmet yesterday.",
+          "ru": "Вчера он купил новый шлем."
+        },
+        {
+          "en": "I forgot to bring my jacket.",
+          "ru": "Я забыл взять свою куртку."
+        },
+        {
+          "en": "We are planning a fun trip.",
+          "ru": "Мы планируем весёлую поездку."
+        },
+        {
+          "en": "She finished her project very quickly.",
+          "ru": "Она очень быстро закончила свой проект."
+        },
+        {
+          "en": "I hope the weather stays sunny.",
+          "ru": "Надеюсь, погода останется солнечной."
+        }
+      ]
+    },
+    {
+      "id": "a2_school_tech",
+      "name": "Учёба и технологии (A2)",
+      "emoji": "💻",
+      "items": [
+        {
+          "en": "I need to charge my tablet.",
+          "ru": "Мне нужно зарядить планшет."
+        },
+        {
+          "en": "Please explain this rule again.",
+          "ru": "Пожалуйста, объясни это правило ещё раз."
+        },
+        {
+          "en": "I found the answer quite fast.",
+          "ru": "Я довольно быстро нашёл ответ."
+        },
+        {
+          "en": "My laptop is working very slowly.",
+          "ru": "Мой ноутбук работает очень медленно."
+        },
+        {
+          "en": "We did an interesting science experiment.",
+          "ru": "Мы провели интересный научный эксперимент."
+        },
+        {
+          "en": "Don't forget to save your work.",
+          "ru": "Не забудь сохранить свою работу."
+        },
+        {
+          "en": "I understand how this program works.",
+          "ru": "Я понимаю, как работает эта программа."
+        },
+        {
+          "en": "Let's check the spelling together.",
+          "ru": "Давай проверим правописание вместе."
+        },
+        {
+          "en": "The internet connection is very strong.",
+          "ru": "Интернет-соединение очень стабильное."
+        },
+        {
+          "en": "I practiced English for twenty minutes.",
+          "ru": "Я занимался английским двадцать минут."
+        },
+        {
+          "en": "Can you send me that file?",
+          "ru": "Можешь прислать мне тот файл?"
+        },
+        {
+          "en": "This task looks a bit tricky.",
+          "ru": "Эта задача выглядит немного хитрой."
+        }
+      ]
+    }
+  ]
+}

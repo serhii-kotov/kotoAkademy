@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кото-Академия — Умножение и Английский</title>
+    <style>
+        :root {
+            --bg: #FFF9F0;
+            --card: #FFFFFF;
+            --border: #F0DCC6;
+            --text: #4A3B32;
+            --muted: #7D6658;
+            --orange: #FF9436;
+            --orange-dark: #D46B08;
+            --green: #10B981;
+            --green-dark: #047857;
+            --blue: #3B82F6;
+            --blue-dark: #1D4ED8;
+            --purple: #7C3AED;
+            --purple-dark: #5B21B6;
+            --red: #EF4444;
+            --red-dark: #B91C1C;
+            --amber-bg: #FFF3D6;
+            --amber-border: #F5C77E;
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(#F3E0C8 1.5px, transparent 1.5px),
+                radial-gradient(#F3E0C8 1.5px, var(--bg) 1.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Кнопки 3D */
+        .btn {
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            border-radius: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.09s ease, filter 0.15s ease, background-color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-size: 15px;
+        }
+        .btn:hover:not(:disabled) { filter: brightness(0.98); }
+        .btn:active:not(:disabled) { transform: translateY(3px); }
+        .btn:disabled { opacity: 0.55; cursor: default; }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #FFA24C, #EE7B1A);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 5px 0 var(--orange-dark);
+        }
+        .btn-primary:active:not(:disabled) { box-shadow: 0 2px 0 var(--orange-dark); }
+
+        .btn-green {
+            background: linear-gradient(180deg, #34D399, #10B981);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 5px 0 var(--green-dark);
+        }
+        .btn-green:active:not(:disabled) { box-shadow: 0 2px 0 var(--green-dark); }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #60A5FA, #3B82F6);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 0 var(--blue-dark);
+        }
+        .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 var(--blue-dark); }
+
+        .btn-red {
+            background: linear-gradient(180deg, #F87171, #EF4444);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 0 var(--red-dark);
+        }
+
+        .btn-soft {
+            background: #F4E9DD;
+            border-color: #E3D0BC;
+            color: #5C4334;
+            box-shadow: 0 3px 0 #D8C2AB;
+        }
+
+        /* Шапка */
+        .header {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 14px 16px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .logo-btn {
+            padding: 6px 14px 6px 8px;
+            border-radius: 18px;
+            background: #fff;
+            border: 2px solid var(--border);
+            box-shadow: 0 3px 0 #E6CEB4;
+        }
+        .logo-avatar {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+        .logo-title {
+            font-size: 17px;
+            font-weight: 900;
+            color: #5C4334;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fish-btn {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+            color: #B45309;
+            font-size: 17px;
+            font-weight: 900;
+            padding: 8px 14px;
+            box-shadow: 0 3px 0 #E7B15D;
+            user-select: none;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .fish-btn > * {
+            pointer-events: none;
+        }
+        @keyframes fishTapPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        .fish-pulse {
+            animation: fishTapPulse 0.18s ease-out;
+        }
+
+        .shop-btn {
+            background: #E8F8F0;
+            border-color: #9EE2C0;
+            color: #047857;
+            padding: 8px 13px;
+            box-shadow: 0 3px 0 #7CCEA6;
+        }
+        .shop-count {
+            background: #047857;
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 7px;
+            border-radius: 99px;
+        }
+
+        .sound-btn {
+            padding: 8px 12px;
+            font-size: 18px;
+            box-shadow: 0 3px 0 #E6CEB4;
+        }
+
+        /* Основной контейнер */
+        .main {
+            flex: 1;
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 8px 16px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(92, 67, 52, 0.06);
+        }
+
+        /* Главный экран */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .hero-cat {
+            width: 108px;
+            height: 108px;
+            flex-shrink: 0;
+            cursor: pointer;
+            animation: bounceSoft 2.6s infinite ease-in-out;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #FFE8CC;
+            color: #C25E0A;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 6px;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .hero p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* Вкладки предметов */
+        .subject-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .subject-tab {
+            padding: 14px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            background: #fff;
+            text-align: left;
+            justify-content: flex-start;
+            gap: 12px;
+        }
+        .subject-tab.active-math {
+            background: #FFF3D6;
+            border-color: #F59E0B;
+            color: #92400E;
+            box-shadow: 0 5px 0 #D97706;
+        }
+        .subject-tab.active-english {
+            background: #DBEAFE;
+            border-color: #3B82F6;
+            color: #1E3A8A;
+            box-shadow: 0 5px 0 #2563EB;
+        }
+        .subject-icon { font-size: 30px; }
+        .subject-name { font-size: 17px; font-weight: 900; display: block; }
+        .subject-sub { font-size: 12px; font-weight: 700; opacity: 0.8; display: block; margin-top: 2px; }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 900;
+        }
+        .link-btn {
+            background: none;
+            border: none;
+            color: #D97706;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+        .link-btn:hover { text-decoration: underline; }
+
+        /* Чипы чисел и тем */
+        .grid-nums {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+        .chip-btn {
+            padding: 12px 8px;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 900;
+            background: #FAF5EF;
+            border-color: #E5D4C2;
+            color: #A08D7E;
+        }
+        .chip-btn.active-amber {
+            background: #FEF3C7;
+            border-color: #F59E0B;
+            color: #B45309;
+            box-shadow: 0 4px 0 #D97706;
+        }
+        .chip-btn.active-blue {
+            background: #DBEAFE;
+            border-color: #3B82F6;
+            color: #1E40AF;
+            box-shadow: 0 4px 0 #2563EB;
+        }
+
+        .grid-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .level-btn {
+            padding: 12px;
+            border-radius: 18px;
+            text-align: left;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+            background: #FFFDF9;
+        }
+        .level-btn.active {
+            background: #DBEAFE;
+            border-color: #3B82F6;
+            color: #1E3A8A;
+            box-shadow: 0 4px 0 #2563EB;
+        }
+        .level-reward {
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: #FEF3C7;
+            color: #B45309;
+        }
+        .level-btn.active .level-reward {
+            background: #2563EB;
+            color: #fff;
+        }
+
+        .dict-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+            background: #FFFDF9;
+        }
+        .dict-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-topics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .topic-btn {
+            padding: 11px 10px;
+            font-size: 14px;
+        }
+
+        .grid-modes {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        .mode-btn {
+            flex-direction: column;
+            text-align: center;
+            padding: 12px 8px;
+            gap: 5px;
+            background: #FFFDF9;
+        }
+        .mode-btn.active {
+            background: #EDE9FE;
+            border-color: var(--purple);
+            color: #4C1D95;
+            box-shadow: 0 4px 0 var(--purple-dark);
+        }
+        .mode-icon { font-size: 26px; }
+        .mode-title { font-size: 13px; font-weight: 900; line-height: 1.2; }
+        .mode-desc { font-size: 11px; font-weight: 700; opacity: 0.78; line-height: 1.2; }
+
+        .start-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+        .start-btn {
+            padding: 18px 20px;
+            font-size: 20px;
+            border-radius: 22px;
+        }
+
+        /* Экран тренировки */
+        .progress-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+        .badge-pill {
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+        .badge-purple { background: #EDE9FE; color: #6D28D9; }
+        .badge-streak { background: #FEF3C7; color: #D97706; }
+
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: #F4E9DD;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #34D399, #10B981);
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
+        .task-card {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+        }
+        .floating-reward {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 24px;
+            font-weight: 900;
+            color: #D97706;
+            pointer-events: none;
+        }
+        .task-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .mascot-box {
+            width: 74px;
+            height: 74px;
+            flex-shrink: 0;
+        }
+        .task-instruction {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 900;
+        }
+        .mascot-phrase {
+            margin: 3px 0 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .task-content {
+            min-height: 205px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .prompt-box {
+            background: #FFF8EE;
+            border: 2px solid var(--border);
+            border-radius: 22px;
+            padding: 16px 26px;
+            font-size: 34px;
+            font-weight: 900;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .prompt-box.text-md { font-size: 24px; }
+
+        .options-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 520px;
+        }
+        .options-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 420px;
+        }
+        .options-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .answer-btn {
+            padding: 16px 14px;
+            font-size: 22px;
+            font-weight: 900;
+            background: #fff;
+            border: 2px solid #E5D2BE;
+            box-shadow: 0 4px 0 #DBC2A8;
+            border-radius: 18px;
+        }
+        .answer-btn.text-sm { font-size: 17px; }
+        .answer-btn.correct {
+            background: #D1FAE5 !important;
+            border-color: #10B981 !important;
+            color: #065F46 !important;
+            box-shadow: 0 4px 0 #059669 !important;
+        }
+        .answer-btn.wrong {
+            background: #FEE2E2 !important;
+            border-color: #EF4444 !important;
+            color: #991B1B !important;
+            box-shadow: 0 4px 0 #DC2626 !important;
+        }
+
+        .battle-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+            max-width: 480px;
+        }
+        .battle-card {
+            flex: 1;
+            background: #FFF8EE;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 14px;
+            text-align: center;
+        }
+        .battle-cat { width: 52px; height: 52px; margin: 0 auto 6px; }
+        .battle-expr { font-size: 26px; font-weight: 900; }
+
+        /* Сборка слова / фразы */
+        .spell-slots, .spell-tiles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 600px;
+        }
+        .spell-slot {
+            min-width: 44px;
+            min-height: 48px;
+            padding: 8px 14px;
+            border-radius: 14px;
+            border: 2px dashed #D6C2AE;
+            background: #FFF9F0;
+            font-size: 20px;
+            font-weight: 900;
+            color: transparent;
+        }
+        .spell-slot.filled {
+            border-style: solid;
+            border-color: #3B82F6;
+            background: #DBEAFE;
+            color: #1E3A8A;
+        }
+        .spell-tile {
+            min-width: 44px;
+            min-height: 48px;
+            padding: 8px 14px;
+            border-radius: 14px;
+            border: 2px solid #E5D2BE;
+            background: #fff;
+            box-shadow: 0 4px 0 #DBC2A8;
+            font-size: 19px;
+            font-weight: 900;
+        }
+        .spell-tile.used {
+            background: #F3F4F6;
+            border-color: #E5E7EB;
+            color: #D1D5DB;
+            box-shadow: none;
+        }
+        .spell-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Обратная связь */
+        .feedback-box {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .feedback-box.ok {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+            color: #065F46;
+        }
+        .feedback-box.err {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: #991B1B;
+        }
+        .feedback-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .feedback-icon { font-size: 30px; }
+        .feedback-title { font-size: 17px; font-weight: 900; }
+        .feedback-detail { font-size: 14px; font-weight: 700; opacity: 0.92; }
+
+        /* Итоги раунда */
+        .result-center { text-align: center; }
+        .result-cat { width: 124px; height: 124px; margin: 0 auto 8px; animation: bounceSoft 2.5s infinite ease-in-out; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            border-radius: 18px;
+            padding: 12px;
+            border: 2px solid transparent;
+        }
+        .stat-box.green { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+        .stat-box.amber { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+        .stat-box.purple { background: #F5F3FF; border-color: #DDD6FE; color: #5B21B6; }
+        .stat-label { font-size: 12px; font-weight: 800; text-transform: uppercase; }
+        .stat-val { font-size: 26px; font-weight: 900; margin-top: 2px; }
+
+        .mistakes-box {
+            text-align: left;
+            background: #FFF5F5;
+            border: 2px solid #FECACA;
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 18px;
+        }
+        .mistakes-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .mistake-pill {
+            background: #fff;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .result-actions .btn { flex: 1; min-width: 160px; padding: 14px; font-size: 16px; }
+
+        /* Магазин котиков */
+        .filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .filter-btn {
+            padding: 7px 13px;
+            font-size: 13px;
+            border-radius: 12px;
+            background: #FFF9F0;
+            border-color: #E8C5A5;
+            color: #6E5647;
+        }
+        .filter-btn.active {
+            background: #4A3B32;
+            border-color: #4A3B32;
+            color: #fff;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .cat-card {
+            position: relative;
+            border-radius: 20px;
+            padding: 12px 10px;
+            border: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .cat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0,0,0,0.06); }
+        .cat-card.selected { border-color: #10B981 !important; box-shadow: 0 0 0 3px #A7F3D0; }
+        .lock-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .cat-svg-wrap { width: 84px; height: 84px; margin: 4px 0; }
+        .cat-name { font-size: 14px; font-weight: 900; margin-bottom: 8px; flex: 1; display: flex; align-items: center; }
+        .cat-status {
+            width: 100%;
+            padding: 5px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        /* Редкости */
+        .rarity-common { background: #FFFDF9; border-color: #E7D5C1; }
+        .rarity-rare { background: #F0F9FF; border-color: #93C5FD; }
+        .rarity-epic { background: #FAF5FF; border-color: #C4B5FD; }
+        .rarity-legendary { background: #FFFBEB; border-color: #FCD34D; }
+
+        .rbadge-common { background: #F3E8DC; color: #6E5647; }
+        .rbadge-rare { background: #DBEAFE; color: #1D4ED8; }
+        .rbadge-epic { background: #EDE9FE; color: #6D28D9; }
+        .rbadge-legendary { background: #FEF3C7; color: #B45309; }
+
+        /* Модальные окна */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 22, 16, 0.52);
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: #fff;
+            border-radius: 26px;
+            padding: 22px;
+            width: 100%;
+            max-width: 430px;
+            max-height: 92vh;
+            overflow-y: auto;
+            position: relative;
+            border: 4px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+            animation: popIn 0.22s ease-out;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 99px;
+            padding: 0;
+            background: #F4E9DD;
+            border-color: transparent;
+            font-size: 16px;
+            z-index: 5;
+        }
+        .modal-cat-big { width: 158px; height: 158px; margin: 8px auto; animation: bounceSoft 2.5s infinite ease-in-out; }
+        .mood-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .mood-btn { padding: 8px 6px; font-size: 12px; border-radius: 12px; }
+        .mood-btn.active { background: #FEF3C7; border-color: #F59E0B; color: #B45309; }
+
+        .parent-box {
+            background: #FFF9F0;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .parent-box-title {
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .text-input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 2px solid #E5D4C2;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            background: #fff;
+        }
+        .text-input:focus { outline: none; border-color: #F59E0B; }
+
+        /* Конфетти и тост */
+        .confetti-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            animation: confettiFall 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4A3B32;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 100;
+            text-align: center;
+            max-width: 90vw;
+        }
+        .toast.show { opacity: 1; }
+
+        /* Анимации */
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.36s ease-in-out; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.9); opacity: 1; }
+            100% { transform: translateY(-42px) scale(1.2); opacity: 0; }
+        }
+        .float-up { animation: floatUp 0.85s ease-out forwards; }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(240px) rotate(560deg) scale(0.6); opacity: 0; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .grid-modes { grid-template-columns: repeat(2, 1fr); }
+            .shop-grid { grid-template-columns: repeat(3, 1fr); }
+            .grid-levels { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .logo-title, .shop-label { display: none; }
+            .hero { flex-direction: column; text-align: center; }
+            .subject-tabs { grid-template-columns: 1fr; }
+            .grid-nums { grid-template-columns: repeat(3, 1fr); }
+            .grid-topics { grid-template-columns: repeat(2, 1fr); }
+            .start-row { grid-template-columns: 1fr; }
+            .shop-grid { grid-template-columns: repeat(2, 1fr); }
+            .options-2 { grid-template-columns: 1fr; }
+            .task-header { flex-direction: column; text-align: center; }
+            .prompt-box { font-size: 26px; padding: 14px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== ШАПКА ==================== -->
+    <header class="header">
+        <button id="btn-home" type="button" class="btn logo-btn" title="На главную">
+            <span id="header-cat-mini" class="logo-avatar"></span>
+            <span class="logo-title">Кото-Академия</span>
+        </button>
+
+        <div class="header-actions">
+            <button id="fishCounterBtn" type="button" class="btn fish-btn" title="Баланс рыбок">
+                <span style="pointer-events:none;">🐟</span>
+                <span id="header-fish" style="pointer-events:none;">0</span>
+            </button>
+
+            <button id="btn-header-shop" type="button" class="btn shop-btn">
+                <span>🛍️</span>
+                <span class="shop-label">Магазин котиков</span>
+                <span id="header-cats-count" class="shop-count">1/20</span>
+            </button>
+
+            <button id="btn-sound" type="button" class="btn sound-btn" title="Включить или выключить звук">🔊</button>
+        </div>
+    </header>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <main class="main">
+
+        <!-- ==================== 1. ГЛАВНЫЙ ЭКРАН ==================== -->
+        <section id="screen-home" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card hero">
+                <div id="home-cat-avatar" class="hero-cat" title="Погладь котика!"></div>
+                <div>
+                    <div class="hero-badge">Единый счёт рыбок 🐟 для всех предметов</div>
+                    <h1>Привет! Выбирай предмет и лови рыбки!</h1>
+                    <p id="home-cat-speech">Зарабатывай рыбки на умножении или английском и открывай 20 котиков!</p>
+                </div>
+            </div>
+
+            <!-- Вкладки предметов -->
+            <div class="subject-tabs">
+                <button id="tab-math" type="button" class="btn subject-tab">
+                    <span class="subject-icon">✖️</span>
+                    <span>
+                        <span class="subject-name">Умножение (4–9)</span>
+                        <span class="subject-sub">5 режимов • от 4×4 до 9×9</span>
+                    </span>
+                </button>
+                <button id="tab-english" type="button" class="btn subject-tab">
+                    <span class="subject-icon">🇬🇧</span>
+                    <span>
+                        <span class="subject-name">Английский язык</span>
+                        <span class="subject-sub">3 уровня • слова, фразы, предложения</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Панель: Умножение -->
+            <div id="panel-math" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="card">
+                    <div class="section-head">
+                        <h2 class="section-title">1. Какие числа тренируем?</h2>
+                        <button id="btn-all-nums" type="button" class="link-btn">Выбрать все</button>
+                    </div>
+                    <div id="math-nums-grid" class="grid-nums"></div>
+                </div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <h2 class="section-title">2. Выбери режим игры</h2>
+                    </div>
+                    <div id="math-modes-grid" class="grid-modes"></div>
+                </div>
+            </div>
+
+            <!-- Панель: Английский -->
+            <div id="panel-english" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                <!-- Панель управления словарём -->
+                <div class="card dict-bar">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span style="font-weight:900; font-size:14px;">📚 Словарь:</span>
+                        <span id="dict-status-badge" class="badge-pill" style="background:#F3E8DC; color:#6E5647;">Базовый словарь</span>
+                    </div>
+                    <div class="dict-actions">
+                        <a href="./koto_words_editor.html" target="_blank" rel="noopener" class="btn btn-soft" style="text-decoration:none; padding:7px 12px; font-size:13px;">✏️ Редактор</a>
+                        <button id="btn-dict-import" type="button" class="btn btn-blue" style="padding:7px 12px; font-size:13px;">📂 Импорт JSON</button>
+                        <button id="btn-dict-reset" type="button" class="btn btn-soft" style="padding:7px 12px; font-size:13px;">↺ Сбросить словарь</button>
+                        <input id="dict-file-input" type="file" accept=".json,application/json" class="hidden">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <h2 class="section-title">1. Уровень сложности</h2>
+                    </div>
+                    <div id="en-levels-grid" class="grid-levels"></div>
+                </div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <h2 class="section-title">2. Выбери темы</h2>
+                        <button id="btn-all-topics" type="button" class="link-btn" style="color:#2563EB;">Все темы</button>
+                    </div>
+                    <div id="en-topics-grid" class="grid-topics"></div>
+                </div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <h2 class="section-title">3. Выбери режим игры</h2>
+                    </div>
+                    <div id="en-modes-grid" class="grid-modes"></div>
+                </div>
+            </div>
+
+            <!-- Кнопки старта -->
+            <div class="start-row">
+                <button id="btn-start" type="button" class="btn btn-primary start-btn">
+                    <span>Начать тренировку!</span>
+                    <span>🚀</span>
+                </button>
+                <button id="btn-home-shop" type="button" class="btn btn-green start-btn" style="font-size:18px;">
+                    <span>🛍️</span>
+                    <span>Магазин котиков</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ЭКРАН ТРЕНИРОВКИ ==================== -->
+        <section id="screen-game" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card" style="padding:14px 18px;">
+                <div class="progress-top">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span id="game-badge" class="badge-pill badge-purple">Режим</span>
+                        <span id="game-progress-text" style="color:var(--muted);">1 / 10</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span id="game-streak" class="badge-pill badge-streak hidden">🔥 Серия: 3</span>
+                        <span style="color:#B45309; font-weight:900;">🐟 +<span id="round-fish">0</span></span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div id="game-progress-bar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="task-card" class="card task-card">
+                <div id="floating-reward" class="floating-reward hidden">+3 🐟</div>
+
+                <div class="task-header">
+                    <div id="game-mascot" class="mascot-box"></div>
+                    <div>
+                        <h2 id="task-instruction" class="task-instruction">Выбери правильный ответ!</h2>
+                        <p id="mascot-phrase" class="mascot-phrase">Ты справишься, мяу!</p>
+                    </div>
+                </div>
+
+                <div id="task-content" class="task-content"></div>
+
+                <div id="feedback-box" class="feedback-box hidden">
+                    <div class="feedback-left">
+                        <span id="feedback-icon" class="feedback-icon">🎉</span>
+                        <div>
+                            <div id="feedback-title" class="feedback-title">Верно!</div>
+                            <div id="feedback-detail" class="feedback-detail"></div>
+                        </div>
+                    </div>
+                    <button id="btn-next" type="button" class="btn" style="background:#4A3B32; color:#fff; border-color:#4A3B32; padding:12px 22px;">
+                        Дальше ➜
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ЭКРАН ИТОГОВ ==================== -->
+        <section id="screen-result" class="hidden">
+            <div class="card result-center">
+                <div id="result-cat" class="result-cat"></div>
+                <h2 id="result-title" style="margin:0; font-size:26px; font-weight:900;">Отличная тренировка!</h2>
+                <p id="result-subtitle" style="margin:6px 0 0; color:var(--muted); font-weight:700;">Котики в восторге!</p>
+
+                <div class="stats-grid">
+                    <div class="stat-box green">
+                        <div class="stat-label">Верно</div>
+                        <div id="res-score" class="stat-val">9/10</div>
+                    </div>
+                    <div class="stat-box amber">
+                        <div class="stat-label">Рыбки</div>
+                        <div id="res-fish" class="stat-val">+35 🐟</div>
+                    </div>
+                    <div class="stat-box purple">
+                        <div class="stat-label">Точность</div>
+                        <div id="res-acc" class="stat-val">90%</div>
+                    </div>
+                </div>
+
+                <div id="res-mistakes-box" class="mistakes-box hidden">
+                    <div style="font-weight:900; color:#B91C1C;">📝 Запомни эти задания:</div>
+                    <div id="res-mistakes-list" class="mistakes-list"></div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="btn-fix-mistakes" type="button" class="btn btn-red hidden">🛠️ Работа над ошибками</button>
+                    <button id="btn-play-again" type="button" class="btn btn-green">🔄 Ещё раунд</button>
+                    <button id="btn-result-home" type="button" class="btn btn-soft">🏠 В меню</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. МАГАЗИН КОТИКОВ ==================== -->
+        <section id="screen-shop" class="hidden">
+            <div class="card">
+                <div class="section-head" style="flex-wrap:wrap; margin-bottom:14px;">
+                    <div>
+                        <h2 style="margin:0; font-size:22px; font-weight:900;">🛍️ Магазин котиков</h2>
+                        <div style="font-size:13px; font-weight:700; color:var(--muted); margin-top:2px;">
+                            Нажми на любого котика, чтобы рассмотреть его поближе и примерить эмоции!
+                        </div>
+                    </div>
+                    <button id="btn-shop-back" type="button" class="btn btn-soft">← Назад</button>
+                </div>
+
+                <div id="shop-filters" class="filters-row"></div>
+                <div id="shop-grid" class="shop-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ПРЕДПРОСМОТРА КОТИКА ==================== -->
+    <div id="skin-modal" class="modal-backdrop hidden">
+        <div id="skin-modal-card" class="modal-card">
+            <div id="modal-confetti" class="confetti-layer"></div>
+            <button id="btn-skin-close" type="button" class="btn modal-close">✕</button>
+
+            <div style="text-align:center;">
+                <span id="modal-rarity-badge" class="badge-pill">Обычный</span>
+            </div>
+
+            <div id="modal-cat-svg" class="modal-cat-big"></div>
+
+            <div style="text-align:center; margin-bottom:14px;">
+                <h3 id="modal-cat-name" style="margin:0; font-size:23px; font-weight:900;">Рыжик</h3>
+                <p id="modal-cat-desc" style="margin:4px 0 0; font-size:14px; font-weight:700; color:var(--muted);"></p>
+            </div>
+
+            <div class="parent-box" style="margin-bottom:14px;">
+                <div class="parent-box-title" style="text-align:center;">Примерить эмоции:</div>
+                <div id="modal-mood-row" class="mood-row">
+                    <button type="button" data-mood="normal" class="btn mood-btn">😺 Обычный</button>
+                    <button type="button" data-mood="happy" class="btn mood-btn">😻 Радуется</button>
+                    <button type="button" data-mood="surprised" class="btn mood-btn">🙀 Удивился</button>
+                </div>
+            </div>
+
+            <div id="modal-progress-wrap" class="hidden" style="margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:6px;">
+                    <span id="modal-prog-label" style="color:var(--muted);">Накоплено: 0 / 100 🐟</span>
+                    <span id="modal-prog-left" style="color:#D97706;">Ещё 100 🐟</span>
+                </div>
+                <div class="progress-track" style="height:12px;">
+                    <div id="modal-prog-bar" class="progress-fill" style="background:linear-gradient(90deg,#F59E0B,#10B981);"></div>
+                </div>
+            </div>
+
+            <div id="modal-action-wrap"></div>
+        </div>
+    </div>
+
+    <!-- ==================== СКРЫТАЯ ПАНЕЛЬ РОДИТЕЛЯ ==================== -->
+    <div id="parent-modal" class="modal-backdrop hidden">
+        <div class="modal-card" style="border-color:#F5C77E;">
+            <button id="btn-parent-close" type="button" class="btn modal-close">✕</button>
+            <div style="margin-bottom:14px; padding-right:34px;">
+                <span class="badge-pill badge-streak">🔐 Для взрослых</span>
+                <h3 style="margin:6px 0 2px; font-size:20px; font-weight:900;">Панель родителя</h3>
+                <div style="font-size:13px; font-weight:700; color:var(--muted);">
+                    Текущий баланс: <strong id="parent-fish-now" style="color:#B45309;">0 🐟</strong>
+                </div>
+            </div>
+
+            <div class="parent-box">
+                <div class="parent-box-title">Добавить рыбки к счёту</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                    <button type="button" data-add="50" class="btn parent-add-btn" style="background:#FEF3C7; border-color:#F59E0B; color:#B45309;">+50 🐟</button>
+                    <button type="button" data-add="100" class="btn parent-add-btn" style="background:#FEF3C7; border-color:#F59E0B; color:#B45309;">+100 🐟</button>
+                    <button type="button" data-add="500" class="btn parent-add-btn" style="background:#FEF3C7; border-color:#F59E0B; color:#B45309;">+500 🐟</button>
+                </div>
+                <div class="input-row">
+                    <input id="parent-add-input" type="number" min="1" max="99999" class="text-input" placeholder="Своё число...">
+                    <button id="btn-parent-add" type="button" class="btn btn-green" style="padding:9px 14px;">Добавить</button>
+                </div>
+            </div>
+
+            <div class="parent-box">
+                <div class="parent-box-title">Установить точный баланс</div>
+                <div class="input-row" style="margin-top:0;">
+                    <input id="parent-set-input" type="number" min="0" max="99999" class="text-input" placeholder="Например, 300">
+                    <button id="btn-parent-set" type="button" class="btn btn-blue" style="padding:9px 14px;">Установить точный баланс</button>
+                </div>
+            </div>
+
+            <div class="parent-box" style="background:#F8FAFC; border-color:#CBD5E1;">
+                <div class="parent-box-title" style="color:#334155;">Перенос прогресса (Base64)</div>
+                <textarea id="parent-code" rows="2" class="text-input" style="width:100%; font-family:monospace; font-size:12px;" placeholder="Код переноса..."></textarea>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+                    <button id="btn-parent-copy" type="button" class="btn btn-blue" style="font-size:13px; padding:8px;">📋 Скопировать код</button>
+                    <button id="btn-parent-import" type="button" class="btn btn-green" style="font-size:13px; padding:8px;">📥 Загрузить код</button>
+                </div>
+            </div>
+
+            <div class="parent-box" style="background:#F0F9FF; border-color:#BAE6FD;">
+                <div class="parent-box-title" style="color:#0369A1;">Пользовательский словарь английского</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button id="btn-parent-dict-import" type="button" class="btn btn-blue" style="font-size:12px; padding:8px;">📂 Импорт JSON</button>
+                    <button id="btn-parent-dict-reset" type="button" class="btn btn-soft" style="font-size:12px; padding:8px;">🔄 Базовый словарь</button>
+                </div>
+            </div>
+
+            <div class="parent-box" style="background:#FEF2F2; border-color:#FECACA; margin-bottom:0;">
+                <button id="btn-reset-ask" type="button" class="btn" style="width:100%; background:#fff; border-color:#FCA5A5; color:#DC2626;">
+                    🗑️ Сбросить весь прогресс
+                </button>
+                <div id="reset-confirm-box" class="hidden">
+                    <div style="font-size:13px; font-weight:800; color:#991B1B; text-align:center; margin-bottom:8px;">
+                        Точно обнулить рыбки и купленных котиков?
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <button id="btn-reset-cancel" type="button" class="btn btn-soft" style="padding:8px;">Отмена</button>
+                        <button id="btn-reset-yes" type="button" class="btn btn-red" style="padding:8px;">Да, сбросить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+    /* =========================================================================
+       КОНФИГУРАЦИЯ СТАРТОВОГО КАПИТАЛА И СЛОВАРЬ АНГЛИЙСКОГО
+       ========================================================================= */
+    const APP_CONFIG = {
+        STARTING_FISH: 0
+    };
+
+    const DEFAULT_ENGLISH_DATA = {
+        words: {
+            id: 'words', title: 'Слова', badge: 'Лёгкий', icon: '🌱', reward: 3, desc: 'Отдельные слова',
+            topics: {
+                animals: {
+                    title: 'Животные', icon: '🐾',
+                    items: [
+                        { en: 'cat', ru: 'кот', emoji: '🐱' }, { en: 'dog', ru: 'собака', emoji: '🐶' },
+                        { en: 'fox', ru: 'лиса', emoji: '🦊' }, { en: 'bear', ru: 'медведь', emoji: '🐻' },
+                        { en: 'rabbit', ru: 'кролик', emoji: '🐰' }, { en: 'tiger', ru: 'тигр', emoji: '🐯' },
+                        { en: 'elephant', ru: 'слон', emoji: '🐘' }, { en: 'monkey', ru: 'обезьяна', emoji: '🐵' },
+                        { en: 'frog', ru: 'лягушка', emoji: '🐸' }, { en: 'owl', ru: 'сова', emoji: '🦉' },
+                        { en: 'fish', ru: 'рыба', emoji: '🐟' }
+                    ]
+                },
+                food: {
+                    title: 'Еда', icon: '🍎',
+                    items: [
+                        { en: 'apple', ru: 'яблоко', emoji: '🍎' }, { en: 'bread', ru: 'хлеб', emoji: '🍞' },
+                        { en: 'cheese', ru: 'сыр', emoji: '🧀' }, { en: 'milk', ru: 'молоко', emoji: '🥛' },
+                        { en: 'banana', ru: 'банан', emoji: '🍌' }, { en: 'cake', ru: 'торт', emoji: '🎂' },
+                        { en: 'soup', ru: 'суп', emoji: '🍲' }, { en: 'pizza', ru: 'пицца', emoji: '🍕' },
+                        { en: 'juice', ru: 'сок', emoji: '🧃' }, { en: 'egg', ru: 'яйцо', emoji: '🥚' },
+                        { en: 'water', ru: 'вода', emoji: '💧' }
+                    ]
+                },
+                nature: {
+                    title: 'Природа и цвета', icon: '🌦️',
+                    items: [
+                        { en: 'sun', ru: 'солнце', emoji: '☀️' }, { en: 'rain', ru: 'дождь', emoji: '🌧️' },
+                        { en: 'snow', ru: 'снег', emoji: '❄️' }, { en: 'tree', ru: 'дерево', emoji: '🌳' },
+                        { en: 'flower', ru: 'цветок', emoji: '🌸' }, { en: 'star', ru: 'звезда', emoji: '⭐' },
+                        { en: 'moon', ru: 'луна', emoji: '🌙' }, { en: 'red', ru: 'красный', emoji: '🔴' },
+                        { en: 'blue', ru: 'синий', emoji: '🔵' }, { en: 'green', ru: 'зелёный', emoji: '🟢' },
+                        { en: 'yellow', ru: 'жёлтый', emoji: '🟡' }
+                    ]
+                },
+                school: {
+                    title: 'Школа и дом', icon: '🎒',
+                    items: [
+                        { en: 'book', ru: 'книга', emoji: '📖' }, { en: 'pen', ru: 'ручка', emoji: '🖊️' },
+                        { en: 'pencil', ru: 'карандаш', emoji: '✏️' }, { en: 'bag', ru: 'рюкзак', emoji: '🎒' },
+                        { en: 'desk', ru: 'парта', emoji: '🪑' }, { en: 'house', ru: 'дом', emoji: '🏠' },
+                        { en: 'room', ru: 'комната', emoji: '🚪' }, { en: 'bed', ru: 'кровать', emoji: '🛏️' },
+                        { en: 'table', ru: 'стол', emoji: '🪵' }, { en: 'window', ru: 'окно', emoji: '🪟' },
+                        { en: 'clock', ru: 'часы', emoji: '🕒' }
+                    ]
+                },
+                family: {
+                    title: 'Семья и тело', icon: '👨‍👩‍👧',
+                    items: [
+                        { en: 'mother', ru: 'мама', emoji: '👩' }, { en: 'father', ru: 'папа', emoji: '👨' },
+                        { en: 'sister', ru: 'сестра', emoji: '👧' }, { en: 'brother', ru: 'брат', emoji: '👦' },
+                        { en: 'friend', ru: 'друг', emoji: '🤝' }, { en: 'hand', ru: 'рука', emoji: '✋' },
+                        { en: 'eye', ru: 'глаз', emoji: '👁️' }, { en: 'nose', ru: 'нос', emoji: '👃' },
+                        { en: 'ear', ru: 'ухо', emoji: '👂' }, { en: 'head', ru: 'голова', emoji: '🙂' },
+                        { en: 'heart', ru: 'сердце', emoji: '❤️' }
+                    ]
+                },
+                actions: {
+                    title: 'Действия', icon: '🏃',
+                    items: [
+                        { en: 'run', ru: 'бежать', emoji: '🏃' }, { en: 'jump', ru: 'прыгать', emoji: '🦘' },
+                        { en: 'swim', ru: 'плавать', emoji: '🏊' }, { en: 'read', ru: 'читать', emoji: '📖' },
+                        { en: 'write', ru: 'писать', emoji: '✍️' }, { en: 'sleep', ru: 'спать', emoji: '😴' },
+                        { en: 'play', ru: 'играть', emoji: '🎮' }, { en: 'draw', ru: 'рисовать', emoji: '🎨' },
+                        { en: 'sing', ru: 'петь', emoji: '🎤' }, { en: 'dance', ru: 'танцевать', emoji: '💃' },
+                        { en: 'fly', ru: 'летать', emoji: '🕊️' }
+                    ]
+                }
+            }
+        },
+        phrases: {
+            id: 'phrases', title: 'Словосочетания', badge: 'Средний', icon: '⭐', reward: 4, desc: 'Фразы из 2–3 слов',
+            topics: {
+                nature_animals: {
+                    title: 'Животные и природа', icon: '🌍',
+                    items: [
+                        { en: 'a big cat', ru: 'большой кот', emoji: '🐱' },
+                        { en: 'a small dog', ru: 'маленькая собака', emoji: '🐶' },
+                        { en: 'sunny day', ru: 'солнечный день', emoji: '☀️' },
+                        { en: 'blue sky', ru: 'голубое небо', emoji: '☁️' },
+                        { en: 'green tree', ru: 'зелёное дерево', emoji: '🌳' },
+                        { en: 'warm summer', ru: 'тёплое лето', emoji: '🌻' },
+                        { en: 'cold winter', ru: 'холодная зима', emoji: '❄️' },
+                        { en: 'bright sun', ru: 'яркое солнце', emoji: '🌞' },
+                        { en: 'cute rabbit', ru: 'милый кролик', emoji: '🐰' }
+                    ]
+                },
+                food_tastes: {
+                    title: 'Еда и вкусы', icon: '🍕',
+                    items: [
+                        { en: 'red apple', ru: 'красное яблоко', emoji: '🍎' },
+                        { en: 'hot tea', ru: 'горячий чай', emoji: '🍵' },
+                        { en: 'cold water', ru: 'холодная вода', emoji: '💧' },
+                        { en: 'fresh milk', ru: 'свежее молоко', emoji: '🥛' },
+                        { en: 'sweet cake', ru: 'сладкий торт', emoji: '🎂' },
+                        { en: 'tasty pizza', ru: 'вкусная пицца', emoji: '🍕' },
+                        { en: 'ice cream', ru: 'мороженое', emoji: '🍦' },
+                        { en: 'drink juice', ru: 'пить сок', emoji: '🧃' },
+                        { en: 'eat breakfast', ru: 'завтракать', emoji: '🥞' }
+                    ]
+                },
+                school_games: {
+                    title: 'Школа и игры', icon: '⚽',
+                    items: [
+                        { en: 'play football', ru: 'играть в футбол', emoji: '⚽' },
+                        { en: 'play tennis', ru: 'играть в теннис', emoji: '🎾' },
+                        { en: 'ride a bike', ru: 'кататься на велосипеде', emoji: '🚲' },
+                        { en: 'read a book', ru: 'читать книгу', emoji: '📖' },
+                        { en: 'draw a cat', ru: 'рисовать кота', emoji: '🎨' },
+                        { en: 'go to school', ru: 'идти в школу', emoji: '🏫' },
+                        { en: 'do homework', ru: 'делать уроки', emoji: '📝' },
+                        { en: 'play games', ru: 'играть в игры', emoji: '🎮' },
+                        { en: 'swim fast', ru: 'быстро плавать', emoji: '🏊' }
+                    ]
+                },
+                everyday: {
+                    title: 'Повседневные фразы', icon: '☀️',
+                    items: [
+                        { en: 'good morning', ru: 'доброе утро', emoji: '🌅' },
+                        { en: 'good night', ru: 'спокойной ночи', emoji: '🌙' },
+                        { en: 'thank you', ru: 'спасибо', emoji: '🙏' },
+                        { en: 'my best friend', ru: 'мой лучший друг', emoji: '🤝' },
+                        { en: 'wash hands', ru: 'мыть руки', emoji: '🧼' },
+                        { en: 'brush teeth', ru: 'чистить зубы', emoji: '🪥' },
+                        { en: 'come home', ru: 'приходить домой', emoji: '🏠' },
+                        { en: 'wake up early', ru: 'вставать рано', emoji: '⏰' },
+                        { en: 'see you soon', ru: 'скоро увидимся', emoji: '👋' }
+                    ]
+                }
+            }
+        },
+        sentences: {
+            id: 'sentences', title: 'Предложения', badge: 'Сложный', icon: '🚀', reward: 5, desc: 'Живые предложения',
+            topics: {
+                about_me: {
+                    title: 'О себе и семье', icon: '❤️',
+                    items: [
+                        { en: 'I love you', ru: 'Я люблю тебя', emoji: '❤️' },
+                        { en: 'I am happy', ru: 'Я счастлив', emoji: '😊' },
+                        { en: 'I have a cat', ru: 'У меня есть кот', emoji: '🐱' },
+                        { en: 'I love my family', ru: 'Я люблю свою семью', emoji: '👨‍👩‍👧' },
+                        { en: 'You are my friend', ru: 'Ты мой друг', emoji: '🤝' },
+                        { en: 'She is very kind', ru: 'Она очень добрая', emoji: '🌸' },
+                        { en: 'We are at home', ru: 'Мы дома', emoji: '🏠' },
+                        { en: 'My mom is nice', ru: 'Моя мама хорошая', emoji: '👩' },
+                        { en: 'He is my brother', ru: 'Он мой брат', emoji: '👦' }
+                    ]
+                },
+                hobbies: {
+                    title: 'Хобби и спорт', icon: '🏆',
+                    items: [
+                        { en: 'I like to play tennis', ru: 'Мне нравится играть в теннис', emoji: '🎾' },
+                        { en: 'I like to play football', ru: 'Мне нравится играть в футбол', emoji: '⚽' },
+                        { en: 'I can swim well', ru: 'Я умею хорошо плавать', emoji: '🏊' },
+                        { en: 'She likes to draw', ru: 'Ей нравится рисовать', emoji: '🎨' },
+                        { en: 'He can ride a bike', ru: 'Он умеет кататься на велосипеде', emoji: '🚲' },
+                        { en: 'I like to read books', ru: 'Мне нравится читать книги', emoji: '📚' },
+                        { en: 'We play in the park', ru: 'Мы играем в парке', emoji: '🌳' },
+                        { en: 'I want to run fast', ru: 'Я хочу быстро бегать', emoji: '🏃' },
+                        { en: 'Let us play together', ru: 'Давай играть вместе', emoji: '🎉' }
+                    ]
+                },
+                world: {
+                    title: 'Животные и мир', icon: '🌿',
+                    items: [
+                        { en: 'The sun is bright', ru: 'Солнце яркое', emoji: '☀️' },
+                        { en: 'The cat is very cute', ru: 'Кот очень милый', emoji: '🐱' },
+                        { en: 'The dog can run fast', ru: 'Собака умеет быстро бегать', emoji: '🐶' },
+                        { en: 'Birds fly in the sky', ru: 'Птицы летают в небе', emoji: '🐦' },
+                        { en: 'Fish swim in the water', ru: 'Рыбы плавают в воде', emoji: '🐟' },
+                        { en: 'The sky is blue', ru: 'Небо голубое', emoji: '☁️' },
+                        { en: 'It is a sunny day', ru: 'Сегодня солнечный день', emoji: '🌤️' },
+                        { en: 'The cat likes fish', ru: 'Кот любит рыбу', emoji: '🐟' },
+                        { en: 'Winter is very cold', ru: 'Зима очень холодная', emoji: '❄️' }
+                    ]
+                },
+                my_day: {
+                    title: 'Мой день', icon: '⏰',
+                    items: [
+                        { en: 'We go to school', ru: 'Мы идём в школу', emoji: '🏫' },
+                        { en: 'I do my homework', ru: 'Я делаю домашнюю работу', emoji: '📝' },
+                        { en: 'I like ice cream', ru: 'Я люблю мороженое', emoji: '🍦' },
+                        { en: 'She eats an apple', ru: 'Она ест яблоко', emoji: '🍎' },
+                        { en: 'He drinks warm milk', ru: 'Он пьёт тёплое молоко', emoji: '🥛' },
+                        { en: 'I want to drink water', ru: 'Я хочу пить воду', emoji: '💧' },
+                        { en: 'I wake up at seven', ru: 'Я просыпаюсь в семь', emoji: '⏰' },
+                        { en: 'My mom makes pizza', ru: 'Моя мама готовит пиццу', emoji: '🍕' },
+                        { en: 'I sleep in my bed', ru: 'Я сплю в своей кровати', emoji: '🛏️' }
+                    ]
+                }
+            }
+        }
+    };
+
+    let ENGLISH_DATA = JSON.parse(JSON.stringify(DEFAULT_ENGLISH_DATA));
+
+    (function () {
+        'use strict';
+
+        /* =========================================================================
+           1. КОНФИГУРАЦИЯ 20 КОТИКОВ И РЕЖИМОВ
+           ========================================================================= */
+        const STORAGE_KEY = 'koto_academy_v2';
+        const LEGACY_KEYS = ['koto_academy_v1', 'koto_umnozhator_v2', 'koto_umnozhator_v3'];
+        const CUSTOM_DICT_LS_KEY = 'koto_academy_custom_en_v1';
+        const IDB_NAME = 'KotoAcademyDB';
+        const IDB_STORE = 'kv';
+        const IDB_PROGRESS_KEY = 'progress_v2';
+        const IDB_DICT_KEY = 'custom_en_v1';
+        const COOKIE_NAME = 'koto_academy_v2';
+
+        const RARITY_LABELS = {
+            common: 'Обычный',
+            rare: 'Редкий',
+            epic: 'Эпический',
+            legendary: 'Легендарный'
+        };
+
+        const CATS = [
+            { id: 'ginger', name: 'Рыжик', rarity: 'common', cost: 0, fur: '#FFA94D', ear: '#FFD8A8', eye: '#2F241F', pattern: 'stripes', stripe: '#D96B16', acc: 'none', desc: 'Весёлый рыжий друг, всегда готов учиться!' },
+            { id: 'snow', name: 'Снежок', rarity: 'common', cost: 40, fur: '#FFFFFF', ear: '#FFCAD4', eye: '#2563EB', pattern: 'none', stripe: '', acc: 'scarf', desc: 'Пушистый белый котик в тёплом шарфике.' },
+            { id: 'coal', name: 'Уголёк', rarity: 'common', cost: 70, fur: '#374151', ear: '#6B7280', eye: '#FACC15', pattern: 'tuxedo', stripe: '', acc: 'bowtie', desc: 'Элегантный чёрный котик в красной бабочке.' },
+            { id: 'spotty', name: 'Пятнышко', rarity: 'common', cost: 100, fur: '#FFF7ED', ear: '#FDBA74', eye: '#15803D', pattern: 'calico', stripe: '', acc: 'none', desc: 'Трёхцветный котик, приносящий удачу.' },
+            { id: 'smart', name: 'Профессор', rarity: 'common', cost: 140, fur: '#D6B89C', ear: '#F3D5B5', eye: '#1F2937', pattern: 'stripes', stripe: '#9C7858', acc: 'glasses', desc: 'Знает всю таблицу умножения назубок!' },
+
+            { id: 'dj', name: 'Диджей Мур', rarity: 'rare', cost: 190, fur: '#93C5FD', ear: '#BFDBFE', eye: '#1E3A8A', pattern: 'none', stripe: '', acc: 'headphones', desc: 'Слушает ритмы и быстро решает примеры.' },
+            { id: 'pirate', name: 'Капитан Лапа', rarity: 'rare', cost: 240, fur: '#F59E0B', ear: '#FDE68A', eye: '#1F2937', pattern: 'stripes', stripe: '#B45309', acc: 'pirate', desc: 'Ищет сокровища из золотых рыбок!' },
+            { id: 'flower', name: 'Ромашка', rarity: 'rare', cost: 290, fur: '#FBCFE8', ear: '#F9A8D4', eye: '#6D28D9', pattern: 'none', stripe: '', acc: 'flowers', desc: 'Нежный весенний котик в цветочном венке.' },
+            { id: 'tiger', name: 'Тигрёнок', rarity: 'rare', cost: 340, fur: '#FB923C', ear: '#FED7AA', eye: '#14532D', pattern: 'tiger', stripe: '#7C2D12', acc: 'none', desc: 'Смелый полосатый охотник за знаниями.' },
+            { id: 'ninja', name: 'Кото-Ниндзя', rarity: 'rare', cost: 400, fur: '#1F2937', ear: '#4B5563', eye: '#EF4444', pattern: 'none', stripe: '', acc: 'ninja', desc: 'Молниеносно находит правильный ответ!' },
+
+            { id: 'wizard', name: 'Волшебник', rarity: 'epic', cost: 480, fur: '#A78BFA', ear: '#DDD6FE', eye: '#FDE047', pattern: 'stars', stripe: '', acc: 'wizard', desc: 'Превращает сложные задачи в лёгкие.' },
+            { id: 'astro', name: 'Космонавт', rarity: 'epic', cost: 560, fur: '#E0F2FE', ear: '#BAE6FD', eye: '#0284C7', pattern: 'none', stripe: '', acc: 'astro', desc: 'Покоряет галактику английских слов!' },
+            { id: 'cyber', name: 'Кибер-Кот', rarity: 'epic', cost: 640, fur: '#94A3B8', ear: '#CBD5E1', eye: '#06B6D4', pattern: 'glow', stripe: '', acc: 'cyber', desc: 'Оснащён супер-визором будущего.' },
+            { id: 'hero', name: 'Супер-Кот', rarity: 'epic', cost: 720, fur: '#FBBF24', ear: '#FDE68A', eye: '#1D4ED8', pattern: 'none', stripe: '', acc: 'hero', desc: 'Спасает от ошибок в любую секунду!' },
+            { id: 'rainbow', name: 'Радужный Кот', rarity: 'epic', cost: 800, fur: '#FDF2F8', ear: '#FBCFE8', eye: '#7C3AED', pattern: 'rainbow', stripe: '', acc: 'unicorn', desc: 'Дарит яркое настроение каждый день.' },
+
+            { id: 'king', name: 'Король Мяу', rarity: 'legendary', cost: 900, fur: '#FDE047', ear: '#FEF08A', eye: '#991B1B', pattern: 'none', stripe: '', acc: 'king', desc: 'Правитель всей Кото-Академии!' },
+            { id: 'dragon', name: 'Кото-Дракон', rarity: 'legendary', cost: 980, fur: '#34D399', ear: '#A7F3D0', eye: '#FACC15', pattern: 'scales', stripe: '', acc: 'dragon', desc: 'Легендарный хранитель мудрости.' },
+            { id: 'angel', name: 'Ангелок', rarity: 'legendary', cost: 1050, fur: '#FFFBEB', ear: '#FDE68A', eye: '#38BDF8', pattern: 'glow', stripe: '', acc: 'halo', desc: 'Светлый котик с золотым нимбом.' },
+            { id: 'diamond', name: 'Алмазный Кот', rarity: 'legendary', cost: 1120, fur: '#67E8F9', ear: '#CFFAFE', eye: '#1E3A8A', pattern: 'glow', stripe: '', acc: 'king', desc: 'Сияет ярче всех звёзд на небе!' },
+            { id: 'galaxy', name: 'Галактический Золотой', rarity: 'legendary', cost: 1200, fur: '#F59E0B', ear: '#FEF08A', eye: '#4C1D95', pattern: 'galaxy', stripe: '', acc: 'galaxy', desc: 'Самый редкий котик во Вселенной!' }
+        ];
+
+        const MATH_MODES = [
+            { id: 'mix', icon: '🎲', title: 'Микс', desc: 'Все 4 типа' },
+            { id: 'tricky', icon: '🎯', title: 'Хитрые ответы', desc: 'Похожие числа' },
+            { id: 'find_error', icon: '🕵️', title: 'Найди ошибку', desc: '1 из 3 неверный' },
+            { id: 'missing', icon: '🧩', title: 'Спрятанное', desc: '6 × ? = 42' },
+            { id: 'battle', icon: '⚔️', title: 'Битва котиков', desc: 'Знаки <, =, >' }
+        ];
+
+        const EN_MODES = [
+            { id: 'mix', icon: '🎲', title: 'Микс', desc: 'Все задания' },
+            { id: 'en_to_ru', icon: '🔊', title: 'EN → RU', desc: 'С озвучкой' },
+            { id: 'ru_to_en', icon: '🇬🇧', title: 'RU → EN', desc: 'Выбери перевод' },
+            { id: 'en_error', icon: '🕵️', title: 'Найди ошибку', desc: '1 из 3 пар' },
+            { id: 'spell', icon: '🔤', title: 'Собери', desc: 'Буквы / слова' }
+        ];
+
+        const PHRASES_OK = ['Мур-молодец!', 'Так держать!', 'Супер-умница!', 'Рыбка твоя!', 'Блестяще!'];
+        const PHRASES_ERR = ['Ничего, запомни это!', 'В следующий раз получится!', 'Ошибки помогают учиться!'];
+        const PET_SPEECHES = [
+            'Муррр! Спасибо, мне приятно!',
+            'Погнали ловить рыбки умом!',
+            'Ты сегодня просто супер!',
+            'Давай откроем нового котика в магазине!'
+        ];
+
+        /* =========================================================================
+           2. СОСТОЯНИЕ И ТРОЙНОЕ СОХРАНЕНИЕ (localStorage + IndexedDB + Cookie)
+           ========================================================================= */
+        function defaultTopicsByLevel() {
+            return {
+                words: Object.keys(ENGLISH_DATA.words.topics),
+                phrases: Object.keys(ENGLISH_DATA.phrases.topics),
+                sentences: Object.keys(ENGLISH_DATA.sentences.topics)
+            };
+        }
+
+        const state = {
+            subject: 'math',
+            selectedNumbers: [4, 5, 6, 7, 8, 9],
+            mathMode: 'mix',
+            enLevel: 'words',
+            selectedTopics: defaultTopicsByLevel(),
+            enMode: 'mix',
+            soundOn: true,
+            fish: 0,
+            unlockedCats: ['ginger'],
+            activeCat: 'ginger',
+            rarityFilter: 'all',
+            previewCatId: null,
+            previewMood: 'normal',
+            // Раунд
+            tasks: [],
+            idx: 0,
+            correct: 0,
+            streak: 0,
+            roundFish: 0,
+            mistakes: [],
+            isMistakeRound: false,
+            answered: false,
+            spellSelected: [],
+            isCustomDict: false,
+            customDictCount: 0
+        };
+
+        function serializeState() {
+            return {
+                fish: state.fish,
+                soundOn: state.soundOn,
+                unlockedCats: state.unlockedCats,
+                activeCat: state.activeCat,
+                subject: state.subject,
+                selectedNumbers: state.selectedNumbers,
+                mathMode: state.mathMode,
+                enLevel: state.enLevel,
+                selectedTopics: state.selectedTopics,
+                enMode: state.enMode,
+                updatedAt: Date.now()
+            };
+        }
+
+        function writeCookie(str) {
+            try {
+                document.cookie = `${COOKIE_NAME}=${encodeURIComponent(str)}; max-age=31536000; path=/; SameSite=Lax`;
+            } catch (e) {}
+        }
+
+        function readCookie() {
+            try {
+                const parts = document.cookie ? document.cookie.split('; ') : [];
+                for (let i = 0; i < parts.length; i++) {
+                    const eq = parts[i].indexOf('=');
+                    if (eq > 0 && parts[i].slice(0, eq) === COOKIE_NAME) {
+                        return JSON.parse(decodeURIComponent(parts[i].slice(eq + 1)));
+                    }
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function openIDB() {
+            return new Promise((resolve, reject) => {
+                let settled = false;
+                const fail = () => { if (!settled) { settled = true; reject(); } };
+                const timer = setTimeout(fail, 800);
+                try {
+                    if (!window.indexedDB) { clearTimeout(timer); return fail(); }
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+                            req.result.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => {
+                        clearTimeout(timer);
+                        if (!settled) { settled = true; resolve(req.result); }
+                    };
+                    req.onerror = () => { clearTimeout(timer); fail(); };
+                    req.onblocked = () => { clearTimeout(timer); fail(); };
+                } catch (e) { clearTimeout(timer); fail(); }
+            });
+        }
+
+        async function writeIDB(obj, key) {
+            try {
+                const db = await openIDB();
+                await new Promise((res, rej) => {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put(obj, key || IDB_PROGRESS_KEY);
+                    tx.oncomplete = res;
+                    tx.onerror = rej;
+                });
+                db.close();
+            } catch (e) {}
+        }
+
+        async function readIDB(key) {
+            try {
+                const db = await openIDB();
+                const res = await new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(key || IDB_PROGRESS_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject();
+                });
+                db.close();
+                return res;
+            } catch (e) { return null; }
+        }
+
+        async function deleteIDB(key) {
+            try {
+                const db = await openIDB();
+                await new Promise((res, rej) => {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).delete(key);
+                    tx.oncomplete = res;
+                    tx.onerror = rej;
+                });
+                db.close();
+            } catch (e) {}
+        }
+
+        /* =========================================================================
+           2.1. ИНТЕГРАЦИЯ С ПОЛЬЗОВАТЕЛЬСКИМ СЛОВАРЁМ (koto_words_editor.html и A2 JSON)
+           ========================================================================= */
+        function parseIncomingTopics(raw) {
+            if (!raw || typeof raw !== 'object') return null;
+            const parsed = { words: {}, phrases: {}, sentences: {} };
+            let importedTopicsCount = 0;
+            let importedItemsCount = 0;
+
+            const addTopicList = (lvlKey, listOrObj) => {
+                if (!listOrObj) return;
+                const entries = Array.isArray(listOrObj)
+                    ? listOrObj.map((t, i) => [t && t.id ? String(t.id).trim() : `custom_${lvlKey}_${i}`, t])
+                    : Object.entries(listOrObj);
+
+                entries.forEach(([tid, t]) => {
+                    if (!t || !Array.isArray(t.items)) return;
+                    const cleanItems = t.items
+                        .filter(it => it && typeof it.en === 'string' && typeof it.ru === 'string' && it.en.trim() && it.ru.trim())
+                        .map(it => ({
+                            en: it.en.trim(),
+                            ru: it.ru.trim(),
+                            emoji: (it.emoji || t.emoji || t.icon || '📝').trim()
+                        }));
+                    if (!cleanItems.length) return;
+                    parsed[lvlKey][tid] = {
+                        title: (t.name || t.title || tid).trim(),
+                        icon: (t.emoji || t.icon || '📚').trim(),
+                        items: cleanItems
+                    };
+                    importedTopicsCount++;
+                    importedItemsCount += cleanItems.length;
+                });
+            };
+
+            // Формат 1: из koto_words_editor.html ({ levels: { '1': { topics: [...] }, '2': ..., '3': ... } })
+            if (raw.levels && typeof raw.levels === 'object') {
+                const map = { '1': 'words', '2': 'phrases', '3': 'sentences' };
+                Object.keys(map).forEach(numKey => {
+                    const src = raw.levels[numKey];
+                    if (src && Array.isArray(src.topics)) addTopicList(map[numKey], src.topics);
+                });
+            }
+            // Формат 2: koto_academy_a2_expressions.json ({ words: [...], phrases: [...], sentences: [...] }) или объекты тем
+            ['words', 'phrases', 'sentences'].forEach(lvlKey => {
+                if (raw[lvlKey]) {
+                    const src = raw[lvlKey].topics ? raw[lvlKey].topics : raw[lvlKey];
+                    addTopicList(lvlKey, src);
+                }
+            });
+
+            if (importedItemsCount === 0) return null;
+            return { parsed, importedTopicsCount, importedItemsCount };
+        }
+
+        function countAllDictItems(dictObj) {
+            let total = 0;
+            ['words', 'phrases', 'sentences'].forEach(k => {
+                Object.values(dictObj[k].topics).forEach(t => { total += t.items.length; });
+            });
+            return total;
+        }
+
+        function exportDictForStorage(dictObj) {
+            const toLevelTopics = (lvlKey) => Object.entries(dictObj[lvlKey].topics).map(([id, t]) => ({
+                id, name: t.title, icon: t.icon, items: t.items
+            }));
+            return {
+                version: 1,
+                updatedAt: Date.now(),
+                levels: {
+                    '1': { title: 'Слова', topics: toLevelTopics('words') },
+                    '2': { title: 'Словосочетания', topics: toLevelTopics('phrases') },
+                    '3': { title: 'Предложения', topics: toLevelTopics('sentences') }
+                }
+            };
+        }
+
+        function syncSelectedTopicsWithDict() {
+            ['words', 'phrases', 'sentences'].forEach(lvlKey => {
+                const available = Object.keys(ENGLISH_DATA[lvlKey].topics);
+                const cur = (state.selectedTopics[lvlKey] || []).filter(k => available.includes(k));
+                state.selectedTopics[lvlKey] = cur.length ? cur : available;
+            });
+        }
+
+        async function loadCustomDict(silent) {
+            let lsDict = null;
+            try {
+                const raw = localStorage.getItem(CUSTOM_DICT_LS_KEY);
+                if (raw) lsDict = JSON.parse(raw);
+            } catch (e) {}
+
+            const idbDict = await readIDB(IDB_DICT_KEY);
+            let chosen = lsDict;
+            if (idbDict && (!lsDict || (idbDict.updatedAt || 0) > (lsDict.updatedAt || 0))) {
+                chosen = idbDict;
+            }
+
+            const res = parseIncomingTopics(chosen);
+            if (res) {
+                const merged = JSON.parse(JSON.stringify(DEFAULT_ENGLISH_DATA));
+                ['words', 'phrases', 'sentences'].forEach(lvlKey => {
+                    const incomingTopics = res.parsed[lvlKey];
+                    if (Object.keys(incomingTopics).length > 0) {
+                        Object.assign(merged[lvlKey].topics, incomingTopics);
+                    }
+                });
+                ENGLISH_DATA = merged;
+                state.isCustomDict = true;
+                state.customDictCount = countAllDictItems(ENGLISH_DATA);
+            } else {
+                ENGLISH_DATA = JSON.parse(JSON.stringify(DEFAULT_ENGLISH_DATA));
+                state.isCustomDict = false;
+                state.customDictCount = 0;
+            }
+            syncSelectedTopicsWithDict();
+            if (!silent) renderHome();
+        }
+
+        async function applyImportedDict(rawObj) {
+            const res = parseIncomingTopics(rawObj);
+            if (!res) {
+                playSound('wrong');
+                showToast('Ошибка: неверный формат JSON словаря или нет выражений!');
+                return false;
+            }
+
+            // Умное слияние (merge): пустые разделы не стирают существующие темы
+            let firstImportedLevel = null;
+            ['words', 'phrases', 'sentences'].forEach(lvlKey => {
+                const incoming = res.parsed[lvlKey];
+                const newIds = Object.keys(incoming);
+                if (newIds.length > 0) {
+                    if (!firstImportedLevel) firstImportedLevel = lvlKey;
+                    Object.assign(ENGLISH_DATA[lvlKey].topics, incoming);
+                    // Автоматически выбираем импортированные темы
+                    state.selectedTopics[lvlKey] = newIds;
+                }
+            });
+
+            if (firstImportedLevel) {
+                state.enLevel = firstImportedLevel;
+            }
+
+            const toSave = exportDictForStorage(ENGLISH_DATA);
+            try { localStorage.setItem(CUSTOM_DICT_LS_KEY, JSON.stringify(toSave)); } catch (e) {}
+            await writeIDB(toSave, IDB_DICT_KEY);
+
+            state.isCustomDict = true;
+            state.customDictCount = countAllDictItems(ENGLISH_DATA);
+            syncSelectedTopicsWithDict();
+            saveProgress();
+            playSound('win');
+            renderHome();
+            showToast(`Импортировано: ${res.importedTopicsCount} тем, ${res.importedItemsCount} выражений! 🎉`);
+            return true;
+        }
+
+        async function resetCustomDict() {
+            try { localStorage.removeItem(CUSTOM_DICT_LS_KEY); } catch (e) {}
+            await deleteIDB(IDB_DICT_KEY);
+            ENGLISH_DATA = JSON.parse(JSON.stringify(DEFAULT_ENGLISH_DATA));
+            state.isCustomDict = false;
+            state.customDictCount = 0;
+            state.selectedTopics = defaultTopicsByLevel();
+            saveProgress();
+            playSound('click');
+            renderHome();
+            showToast('Восстановлен встроенный словарь!');
+        }
+
+        function saveProgress() {
+            const obj = serializeState();
+            const json = JSON.stringify(obj);
+            try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+            writeCookie(json);
+            writeIDB(obj, IDB_PROGRESS_KEY);
+        }
+
+        function applyData(d) {
+            if (!d || typeof d !== 'object') return false;
+            if (typeof d.fish === 'number' && Number.isFinite(d.fish) && d.fish >= 0) state.fish = Math.floor(d.fish);
+            if (typeof d.soundOn === 'boolean') state.soundOn = d.soundOn;
+            if (Array.isArray(d.unlockedCats)) {
+                const valid = new Set(CATS.map(c => c.id));
+                const list = d.unlockedCats.filter(id => typeof id === 'string' && valid.has(id));
+                if (!list.includes('ginger')) list.unshift('ginger');
+                state.unlockedCats = Array.from(new Set(list));
+            }
+            if (typeof d.activeCat === 'string' && state.unlockedCats.includes(d.activeCat)) {
+                state.activeCat = d.activeCat;
+            } else {
+                state.activeCat = 'ginger';
+            }
+            if (d.subject === 'math' || d.subject === 'english') state.subject = d.subject;
+            if (Array.isArray(d.selectedNumbers)) {
+                const nums = d.selectedNumbers.map(Number).filter(n => Number.isInteger(n) && n >= 4 && n <= 9);
+                if (nums.length) state.selectedNumbers = Array.from(new Set(nums)).sort((a, b) => a - b);
+            }
+            if (typeof d.mathMode === 'string' && MATH_MODES.some(m => m.id === d.mathMode)) state.mathMode = d.mathMode;
+            const lvl = d.enLevel || d.englishLevel;
+            if (typeof lvl === 'string' && ENGLISH_DATA[lvl]) state.enLevel = lvl;
+            const topicsObj = d.selectedTopics || d.selectedTopicsByLevel;
+            if (topicsObj && typeof topicsObj === 'object' && !Array.isArray(topicsObj)) {
+                ['words', 'phrases', 'sentences'].forEach(k => {
+                    if (Array.isArray(topicsObj[k])) {
+                        const valid = topicsObj[k].filter(t => Boolean(ENGLISH_DATA[k].topics[t]));
+                        if (valid.length) state.selectedTopics[k] = Array.from(new Set(valid));
+                    }
+                });
+            }
+            const em = d.enMode || d.englishMode;
+            if (typeof em === 'string' && EN_MODES.some(m => m.id === em)) state.enMode = em;
+            return true;
+        }
+
+        async function loadProgress() {
+            let loaded = null;
+            try {
+                let raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    for (const k of LEGACY_KEYS) {
+                        raw = localStorage.getItem(k);
+                        if (raw) break;
+                    }
+                }
+                if (raw) loaded = JSON.parse(raw);
+            } catch (e) {}
+
+            const idb = await readIDB();
+            if (idb && (!loaded || (idb.updatedAt || 0) > (loaded.updatedAt || 0))) {
+                loaded = idb;
+            }
+            if (!loaded) {
+                const ck = readCookie();
+                if (ck) loaded = ck;
+            }
+
+            const isFirst = !loaded;
+            if (loaded) {
+                applyData(loaded);
+            } else {
+                state.fish = Math.max(0, Math.floor(Number(APP_CONFIG.STARTING_FISH) || 0));
+            }
+
+            // URL-параметры ?fish= и ?addFish=
+            try {
+                const url = new URL(window.location.href);
+                let dirty = false;
+                if (url.searchParams.has('fish')) {
+                    const f = Math.floor(Number(url.searchParams.get('fish')));
+                    if (Number.isFinite(f) && f >= 0 && (isFirst || state.fish < f)) {
+                        state.fish = f;
+                    }
+                }
+                if (url.searchParams.has('addFish')) {
+                    const add = Math.floor(Number(url.searchParams.get('addFish')));
+                    if (Number.isFinite(add) && add > 0) {
+                        state.fish += add;
+                        showToast(`Начислено +${add} 🐟 по ссылке!`);
+                    }
+                    url.searchParams.delete('addFish');
+                    dirty = true;
+                }
+                if (dirty && window.history && typeof window.history.replaceState === 'function') {
+                    window.history.replaceState({}, document.title, url.toString());
+                }
+            } catch (e) {}
+
+            saveProgress();
+        }
+
+        function encodeBase64() {
+            const bytes = new TextEncoder().encode(JSON.stringify(serializeState()));
+            let bin = '';
+            bytes.forEach(b => { bin += String.fromCharCode(b); });
+            return btoa(bin);
+        }
+
+        function decodeBase64(str) {
+            const bin = atob(str.trim());
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return JSON.parse(new TextDecoder().decode(bytes));
+        }
+
+        /* =========================================================================
+           3. ЗВУКИ (AudioContext) И ОЗВУЧКА АНГЛИЙСКОГО (speechSynthesis)
+           ========================================================================= */
+        let audioCtx = null;
+
+        function playSound(type) {
+            if (!state.soundOn) return;
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+
+                const tone = (freq, start, dur, wave, gainVal) => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = wave || 'sine';
+                    osc.frequency.setValueAtTime(freq, now + start);
+                    g.gain.setValueAtTime(gainVal || 0.12, now + start);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(now + start);
+                    osc.stop(now + start + dur);
+                };
+
+                if (type === 'click') tone(520, 0, 0.06, 'triangle', 0.08);
+                else if (type === 'correct') { tone(523, 0, 0.11, 'sine', 0.13); tone(659, 0.08, 0.14, 'sine', 0.13); }
+                else if (type === 'wrong') { tone(240, 0, 0.16, 'sawtooth', 0.09); tone(190, 0.12, 0.2, 'sawtooth', 0.08); }
+                else if (type === 'win') {
+                    [523, 659, 784, 1046].forEach((f, i) => tone(f, i * 0.09, 0.2, 'triangle', 0.13));
+                }
+            } catch (e) {}
+        }
+
+        function speakEnglish(text) {
+            if (!state.soundOn || !text) return;
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                u.rate = 0.88;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        /* =========================================================================
+           4. ЕДИНАЯ ПАРАМЕТРИЧЕСКАЯ ФУНКЦИЯ ГЕНЕРАЦИИ 20 SVG-КОТИКОВ
+           ========================================================================= */
+        let svgUid = 0;
+
+        function renderCatSVG(catOrId, emotion) {
+            const cat = typeof catOrId === 'string'
+                ? (CATS.find(c => c.id === catOrId) || CATS[0])
+                : (catOrId || CATS[0]);
+            const emo = emotion || 'normal';
+            const st = '#4A3B32';
+            const uid = 'g' + (++svgUid);
+
+            // Фон / крылья / плащ
+            let back = '';
+            if (cat.acc === 'hero') {
+                back = `<path d="M18 72 L7 96 L93 96 L82 72 Z" fill="#EF4444" stroke="${st}" stroke-width="2.5" stroke-linejoin="round"/>`;
+            } else if (cat.acc === 'king') {
+                back = `<path d="M16 74 L9 96 L91 96 L84 74 Z" fill="#DC2626" stroke="${st}" stroke-width="2.5"/><path d="M22 76 Q50 86 78 76" fill="none" stroke="#FEF3C7" stroke-width="5" stroke-linecap="round"/>`;
+            } else if (cat.acc === 'dragon') {
+                back = `<path d="M18 60 L4 40 L10 72 Z M82 60 L96 40 L90 72 Z" fill="#059669" stroke="${st}" stroke-width="2.2" stroke-linejoin="round"/>`;
+            } else if (cat.pattern === 'galaxy' || cat.pattern === 'glow') {
+                const c1 = cat.pattern === 'galaxy' ? '#FDE047' : '#67E8F9';
+                const c2 = cat.pattern === 'galaxy' ? '#F59E0B' : '#06B6D4';
+                back = `<defs><radialGradient id="${uid}"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="54" r="46" fill="url(#${uid})" opacity="0.55"/>`;
+            }
+
+            // Узоры на мордочке
+            let pat = '';
+            if (cat.pattern === 'stripes' || cat.pattern === 'tiger') {
+                pat += `<path d="M44 26 V35 M50 25 V37 M56 26 V35" stroke="${cat.stripe}" stroke-width="2.8" stroke-linecap="round" opacity="0.75"/>`;
+                if (cat.pattern === 'tiger') {
+                    pat += `<path d="M19 50 L29 52 M19 58 L28 58 M81 50 L71 52 M81 58 L72 58" stroke="${cat.stripe}" stroke-width="3" stroke-linecap="round"/>`;
+                }
+            } else if (cat.pattern === 'tuxedo') {
+                pat = `<path d="M35 76 Q50 66 65 76 Q50 85 35 76 Z" fill="#FFF" opacity="0.92"/>`;
+            } else if (cat.pattern === 'calico') {
+                pat = `<circle cx="31" cy="40" r="10" fill="#F97316" opacity="0.75"/><circle cx="69" cy="64" r="9" fill="#374151" opacity="0.7"/>`;
+            } else if (cat.pattern === 'rainbow') {
+                pat = `<path d="M34 29 Q50 20 66 29" fill="none" stroke="#F43F5E" stroke-width="3" stroke-linecap="round"/><path d="M37 33 Q50 25 63 33" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/><path d="M40 37 Q50 31 60 37" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>`;
+            } else if (cat.pattern === 'stars') {
+                pat = `<circle cx="30" cy="40" r="2" fill="#FDE047"/><circle cx="70" cy="40" r="2.2" fill="#FDE047"/>`;
+            } else if (cat.pattern === 'scales') {
+                pat = `<path d="M42 30 Q46 35 50 30 Q54 35 58 30" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round"/>`;
+            }
+
+            // Глаза и рот по эмоции
+            let eyes = '';
+            let mouth = '';
+            if (emo === 'happy') {
+                eyes = `<path d="M32 52 Q38 44 44 52 M56 52 Q62 44 68 52" fill="none" stroke="${st}" stroke-width="3.2" stroke-linecap="round"/>`;
+                mouth = `<path d="M41 61 Q50 70 59 61" fill="none" stroke="${st}" stroke-width="2.6" stroke-linecap="round"/>`;
+            } else if (emo === 'surprised') {
+                eyes = `<circle cx="38" cy="51" r="6" fill="#FFF" stroke="${st}" stroke-width="2"/><circle cx="38" cy="51" r="3" fill="${cat.eye}"/><circle cx="62" cy="51" r="6" fill="#FFF" stroke="${st}" stroke-width="2"/><circle cx="62" cy="51" r="3" fill="${cat.eye}"/>`;
+                mouth = `<circle cx="50" cy="65" r="3.8" fill="#F472B6" stroke="${st}" stroke-width="2"/>`;
+            } else {
+                eyes = `<circle cx="38" cy="51" r="4.8" fill="${cat.eye}"/><circle cx="39.6" cy="49.2" r="1.7" fill="#FFF"/><circle cx="62" cy="51" r="4.8" fill="${cat.eye}"/><circle cx="63.6" cy="49.2" r="1.7" fill="#FFF"/>`;
+                mouth = `<path d="M42 61 Q46 66 50 61 Q54 66 58 61" fill="none" stroke="${st}" stroke-width="2.5" stroke-linecap="round"/>`;
+            }
+
+            // Аксессуары
+            let acc = '';
+            const A = cat.acc;
+            if (A === 'scarf') {
+                acc = `<path d="M27 77 Q50 87 73 77 L75 85 Q50 94 25 85 Z" fill="#EF4444" stroke="${st}" stroke-width="2"/><rect x="59" y="81" width="9" height="13" rx="3" fill="#EF4444" stroke="${st}" stroke-width="2"/>`;
+            } else if (A === 'glasses') {
+                acc = `<circle cx="38" cy="51" r="9.5" fill="rgba(255,255,255,0.28)" stroke="${st}" stroke-width="2.4"/><circle cx="62" cy="51" r="9.5" fill="rgba(255,255,255,0.28)" stroke="${st}" stroke-width="2.4"/><line x1="47.5" y1="51" x2="52.5" y2="51" stroke="${st}" stroke-width="2.4"/>`;
+            } else if (A === 'bowtie') {
+                acc = `<g transform="translate(50,84)"><path d="M0 0 L-11 -6 V6 Z M0 0 L11 -6 V6 Z" fill="#E11D48" stroke="${st}" stroke-width="1.8"/><circle r="3" fill="#FDA4AF" stroke="${st}" stroke-width="1.5"/></g>`;
+            } else if (A === 'headphones') {
+                acc = `<path d="M16 54 A34 34 0 0 1 84 54" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/><rect x="10" y="45" width="10" height="19" rx="5" fill="#EC4899" stroke="${st}" stroke-width="2"/><rect x="80" y="45" width="10" height="19" rx="5" fill="#EC4899" stroke="${st}" stroke-width="2"/>`;
+            } else if (A === 'pirate') {
+                acc = `<line x1="24" y1="43" x2="72" y2="54" stroke="#1F2937" stroke-width="2.6"/><circle cx="38" cy="51" r="8" fill="#1F2937" stroke="${st}" stroke-width="2"/><path d="M22 32 Q50 12 78 32 L72 20 Q50 8 28 20 Z" fill="#1F2937" stroke="${st}" stroke-width="2.4"/><circle cx="50" cy="22" r="3" fill="#FDE047"/>`;
+            } else if (A === 'flowers') {
+                acc = `<circle cx="35" cy="28" r="6" fill="#F472B6" stroke="${st}" stroke-width="1.6"/><circle cx="50" cy="24" r="6.5" fill="#FB7185" stroke="${st}" stroke-width="1.6"/><circle cx="65" cy="28" r="6" fill="#F472B6" stroke="${st}" stroke-width="1.6"/><circle cx="35" cy="28" r="2" fill="#FEF08A"/><circle cx="50" cy="24" r="2.2" fill="#FEF08A"/><circle cx="65" cy="28" r="2" fill="#FEF08A"/>`;
+            } else if (A === 'ninja') {
+                acc = `<path d="M20 38 Q50 32 80 38 V45 Q50 39 20 45 Z" fill="#DC2626" stroke="${st}" stroke-width="2"/><rect x="43" y="34" width="14" height="8" rx="2" fill="#CBD5E1" stroke="${st}" stroke-width="1.6"/>`;
+            } else if (A === 'wizard') {
+                acc = `<path d="M22 33 Q50 26 78 33 Q50 39 22 33 Z" fill="#4C1D95" stroke="${st}" stroke-width="2.2"/><path d="M32 30 L52 4 L68 30 Z" fill="#5B21B6" stroke="${st}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="51" cy="18" r="2.6" fill="#FDE047"/>`;
+            } else if (A === 'astro') {
+                acc = `<circle cx="50" cy="53" r="41" fill="rgba(186,230,253,0.22)" stroke="#38BDF8" stroke-width="3.5"/><path d="M24 34 Q32 24 44 22" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>`;
+            } else if (A === 'cyber') {
+                acc = `<rect x="24" y="45" width="52" height="12" rx="6" fill="rgba(34,211,238,0.45)" stroke="#06B6D4" stroke-width="2.6"/><line x1="30" y1="51" x2="70" y2="51" stroke="#A5F3FC" stroke-width="2" stroke-dasharray="6 4"/>`;
+            } else if (A === 'hero') {
+                acc = `<path d="M24 46 Q38 42 50 48 Q62 42 76 46 L74 56 Q62 59 50 53 Q38 59 26 56 Z" fill="#EF4444" stroke="${st}" stroke-width="2" opacity="0.9"/><circle cx="38" cy="51" r="3.6" fill="#FFF"/><circle cx="62" cy="51" r="3.6" fill="#FFF"/>`;
+            } else if (A === 'king') {
+                acc = `<path d="M34 28 L38 11 L50 20 L62 11 L66 28 Z" fill="#FACC15" stroke="${st}" stroke-width="2.3" stroke-linejoin="round"/><circle cx="50" cy="22" r="2.4" fill="#EF4444"/>`;
+            } else if (A === 'dragon') {
+                acc = `<path d="M34 29 L28 11 L42 25 Z M66 29 L72 11 L58 25 Z" fill="#FACC15" stroke="${st}" stroke-width="2.2" stroke-linejoin="round"/>`;
+            } else if (A === 'halo') {
+                acc = `<ellipse cx="50" cy="14" rx="18" ry="5" fill="none" stroke="#FACC15" stroke-width="3.5"/>`;
+            } else if (A === 'unicorn') {
+                acc = `<path d="M45 27 L50 5 L55 27 Z" fill="#FDE047" stroke="${st}" stroke-width="2" stroke-linejoin="round"/>`;
+            } else if (A === 'galaxy') {
+                acc = `<polygon points="50,9 52,15 58,15 53,19 55,25 50,21 45,25 47,19 42,15 48,15" fill="#FEF08A" stroke="${st}" stroke-width="1.5"/><circle cx="19" cy="24" r="3" fill="#FDE047"/><circle cx="82" cy="26" r="2.5" fill="#38BDF8"/>`;
+            }
+
+            return `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                ${back}
+                <path d="M22 45 L18 16 L42 30 Z" fill="${cat.fur}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M24 38 L22 22 L36 31 Z" fill="${cat.ear}"/>
+                <path d="M78 45 L82 16 L58 30 Z" fill="${cat.fur}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M76 38 L78 22 L64 31 Z" fill="${cat.ear}"/>
+                <ellipse cx="50" cy="55" rx="34" ry="30" fill="${cat.fur}" stroke="${st}" stroke-width="3"/>
+                ${pat}
+                <ellipse cx="29" cy="59" rx="5" ry="3" fill="#FDA4AF" opacity="0.65"/>
+                <ellipse cx="71" cy="59" rx="5" ry="3" fill="#FDA4AF" opacity="0.65"/>
+                <path d="M12 54 L25 56 M11 61 H25 M88 54 L75 56 M89 61 H75" stroke="${st}" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="46,56 54,56 50,60" fill="#F472B6" stroke="${st}" stroke-width="1.5" stroke-linejoin="round"/>
+                ${eyes}${mouth}${acc}
+            </svg>`;
+        }
+
+        /* =========================================================================
+           5. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И НАВИГАЦИЯ
+           ========================================================================= */
+        const $ = (id) => document.getElementById(id);
+        const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = $('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+        function showScreen(id) {
+            ['screen-home', 'screen-game', 'screen-result', 'screen-shop'].forEach(s => {
+                $(s).classList.toggle('hidden', s !== id);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHeader() {
+            $('header-fish').textContent = String(state.fish);
+            $('header-cats-count').textContent = `${state.unlockedCats.length}/${CATS.length}`;
+            $('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
+            $('header-cat-mini').innerHTML = renderCatSVG(state.activeCat, 'normal');
+        }
+
+        /* =========================================================================
+           6. ОТРИСОВКА ГЛАВНОГО ЭКРАНА
+           ========================================================================= */
+        function renderHome() {
+            updateHeader();
+            $('home-cat-avatar').innerHTML = renderCatSVG(state.activeCat, 'normal');
+
+            const isMath = state.subject === 'math';
+            $('tab-math').className = 'btn subject-tab' + (isMath ? ' active-math' : '');
+            $('tab-english').className = 'btn subject-tab' + (!isMath ? ' active-english' : '');
+            $('panel-math').classList.toggle('hidden', !isMath);
+            $('panel-english').classList.toggle('hidden', isMath);
+
+            // Числа 4-9
+            $('math-nums-grid').innerHTML = [4, 5, 6, 7, 8, 9].map(n => {
+                const on = state.selectedNumbers.includes(n);
+                return `<button type="button" data-num="${n}" class="btn chip-btn ${on ? 'active-amber' : ''}">×${n}</button>`;
+            }).join('');
+
+            // Режимы умножения
+            $('math-modes-grid').innerHTML = MATH_MODES.map(m => `
+                <button type="button" data-math-mode="${m.id}" class="btn mode-btn ${state.mathMode === m.id ? 'active' : ''}">
+                    <span class="mode-icon">${m.icon}</span>
+                    <span class="mode-title">${m.title}</span>
+                    <span class="mode-desc">${m.desc}</span>
+                </button>
+            `).join('');
+
+            // Уровни английского
+            $('en-levels-grid').innerHTML = ['words', 'phrases', 'sentences'].map(k => {
+                const lvl = ENGLISH_DATA[k];
+                const on = state.enLevel === k;
+                return `
+                    <button type="button" data-en-level="${k}" class="btn level-btn ${on ? 'active' : ''}">
+                        <span style="font-size:26px;">${lvl.icon}</span>
+                        <span style="flex:1;">
+                            <span style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                                <span style="font-weight:900; font-size:15px;">${lvl.title}</span>
+                                <span class="level-reward">+${lvl.reward} 🐟</span>
+                            </span>
+                            <span style="display:block; font-size:11px; font-weight:700; opacity:0.8; margin-top:2px;">${lvl.badge} • ${lvl.desc}</span>
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            // Темы текущего уровня
+            const topicsMap = ENGLISH_DATA[state.enLevel].topics;
+            const activeTopics = state.selectedTopics[state.enLevel] || Object.keys(topicsMap);
+            $('en-topics-grid').innerHTML = Object.keys(topicsMap).map(k => {
+                const t = topicsMap[k];
+                const on = activeTopics.includes(k);
+                return `<button type="button" data-topic="${k}" class="btn chip-btn topic-btn ${on ? 'active-blue' : ''}">${t.icon} ${t.title}</button>`;
+            }).join('');
+
+            // Бейдж статуса словаря
+            const dictBadge = $('dict-status-badge');
+            if (dictBadge) {
+                if (state.isCustomDict) {
+                    dictBadge.textContent = `Свой словарь (${state.customDictCount} записей)`;
+                    dictBadge.style.background = '#D1FAE5';
+                    dictBadge.style.color = '#065F46';
+                } else {
+                    dictBadge.textContent = 'Базовый словарь';
+                    dictBadge.style.background = '#F3E8DC';
+                    dictBadge.style.color = '#6E5647';
+                }
+            }
+
+            // Режимы английского
+            $('en-modes-grid').innerHTML = EN_MODES.map(m => {
+                const title = m.id === 'spell' ? (state.enLevel === 'words' ? 'Собери слово' : 'Собери фразу') : m.title;
+                const desc = m.id === 'spell' ? (state.enLevel === 'words' ? 'Из букв' : 'Из слов') : m.desc;
+                return `
+                    <button type="button" data-en-mode="${m.id}" class="btn mode-btn ${state.enMode === m.id ? 'active' : ''}">
+                        <span class="mode-icon">${m.icon}</span>
+                        <span class="mode-title">${title}</span>
+                        <span class="mode-desc">${desc}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================================
+           7. ГЕНЕРАТОРЫ ЗАДАНИЙ (МАТЕМАТИКА И АНГЛИЙСКИЙ)
+           ========================================================================= */
+        function pickMathPair() {
+            const a = state.selectedNumbers[randInt(0, state.selectedNumbers.length - 1)];
+            const b = randInt(4, 9);
+            return Math.random() < 0.5 ? [a, b] : [b, a];
+        }
+
+        function trickyOptions(a, b) {
+            const ans = a * b;
+            const set = new Set();
+            [a * (b - 1), a * (b + 1), (a - 1) * b, (a + 1) * b, ans - 1, ans + 1, ans - 2, ans + 2, ans - 10, ans + 10]
+                .forEach(v => { if (v > 12 && v <= 99 && v !== ans) set.add(v); });
+            const s = String(ans);
+            if (s.length === 2 && s[0] !== s[1]) set.add(Number(s[1] + s[0]));
+            set.delete(ans);
+            const list = shuffle(Array.from(set));
+            while (list.length < 3) {
+                const v = ans + randInt(3, 9);
+                if (v !== ans && !list.includes(v)) list.push(v);
+            }
+            return shuffle([ans, list[0], list[1], list[2]]);
+        }
+
+        function createMathTask(type) {
+            if (type === 'tricky') {
+                const [a, b] = pickMathPair();
+                const ans = a * b;
+                return {
+                    subject: 'math', type, baseReward: 3, badge: '🎯 Хитрые ответы',
+                    instruction: 'Выбери правильный ответ среди похожих!',
+                    a, b, answer: ans, options: trickyOptions(a, b),
+                    summary: `${a} × ${b} = ${ans}`
+                };
+            }
+            if (type === 'find_error') {
+                const used = new Set();
+                const items = [];
+                while (items.length < 3) {
+                    const [a, b] = pickMathPair();
+                    const key = `${a}x${b}`;
+                    if (used.has(key)) continue;
+                    used.add(key);
+                    items.push({ a, b, real: a * b, shown: a * b });
+                }
+                const errIdx = randInt(0, 2);
+                const t = items[errIdx];
+                t.shown = trickyOptions(t.a, t.b).find(v => v !== t.real);
+                return {
+                    subject: 'math', type, baseReward: 3, badge: '🕵️ Найди ошибку',
+                    instruction: 'Один котик ошибся! Найди НЕПРАВИЛЬНЫЙ пример:',
+                    items, answerIndex: errIdx,
+                    summary: `${t.a} × ${t.b} = ${t.real}`
+                };
+            }
+            if (type === 'missing') {
+                const [a, b] = pickMathPair();
+                const prod = a * b;
+                const hideFirst = Math.random() < 0.5;
+                const ans = hideFirst ? a : b;
+                const pool = shuffle([4, 5, 6, 7, 8, 9].filter(n => n !== ans));
+                return {
+                    subject: 'math', type, baseReward: 3, badge: '🧩 Спрятанное число',
+                    instruction: 'Какое число спряталось под лапкой?',
+                    a, b, prod, hideFirst, answer: ans,
+                    options: shuffle([ans, pool[0], pool[1], pool[2]]),
+                    summary: `${a} × ${b} = ${prod}`
+                };
+            }
+            // battle
+            const [a1, b1] = pickMathPair();
+            let [a2, b2] = pickMathPair();
+            for (let g = 0; g < 12 && a1 === a2 && b1 === b2; g++) [a2, b2] = pickMathPair();
+            const l = a1 * b1, r = a2 * b2;
+            const ans = l < r ? '<' : (l > r ? '>' : '=');
+            return {
+                subject: 'math', type: 'battle', baseReward: 3, badge: '⚔️ Битва котиков',
+                instruction: 'Сравни два примера и выбери знак <, = или >',
+                a1, b1, a2, b2, answer: ans,
+                summary: `${a1}×${b1} (${l}) ${ans} ${a2}×${b2} (${r})`
+            };
+        }
+
+        function getEnPool(lvlKey) {
+            const lvl = ENGLISH_DATA[lvlKey] || ENGLISH_DATA.words;
+            const chosen = state.selectedTopics[lvlKey] || Object.keys(lvl.topics);
+            const pool = [];
+            chosen.forEach(k => { if (lvl.topics[k]) pool.push(...lvl.topics[k].items); });
+            if (pool.length) return pool;
+            const all = [];
+            Object.values(lvl.topics).forEach(t => all.push(...t.items));
+            return all;
+        }
+
+        function getEnDistractors(word, lvlKey, needed) {
+            const seen = new Set([word.en.toLowerCase()]);
+            const res = [];
+            const addFrom = (items) => {
+                for (const w of shuffle(items)) {
+                    if (res.length >= needed) break;
+                    const key = w.en.toLowerCase();
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        res.push(w);
+                    }
+                }
+            };
+            // 1. Сначала из выбранных тем текущего уровня
+            addFrom(getEnPool(lvlKey));
+            // 2. Если в теме мало слов — добираем из остальных тем того же уровня
+            if (res.length < needed) {
+                const sameLvl = [];
+                Object.values(ENGLISH_DATA[lvlKey].topics).forEach(t => sameLvl.push(...t.items));
+                addFrom(sameLvl);
+            }
+            // 3. Если и этого мало — из всей базы
+            if (res.length < needed) {
+                const allItems = [];
+                ['words', 'phrases', 'sentences'].forEach(k => {
+                    Object.values(ENGLISH_DATA[k].topics).forEach(t => allItems.push(...t.items));
+                });
+                addFrom(allItems);
+            }
+            return res;
+        }
+
+        function createEnTask(type, forcedWord, lvlOverride) {
+            const lvlKey = lvlOverride || state.enLevel;
+            const baseReward = ENGLISH_DATA[lvlKey].reward;
+            const pool = getEnPool(lvlKey);
+            const word = forcedWord || pool[randInt(0, pool.length - 1)];
+            const others = getEnDistractors(word, lvlKey, 4);
+            const isPhrase = lvlKey !== 'words';
+
+            if (type === 'en_to_ru') {
+                const opts = [word.ru, ...others.slice(0, 3).map(w => w.ru)];
+                return {
+                    subject: 'english', level: lvlKey, type, baseReward, badge: '🔊 EN → RU',
+                    instruction: isPhrase ? 'Как переводится эта фраза?' : 'Как переводится это слово?',
+                    word, answer: word.ru,
+                    options: shuffle(opts),
+                    summary: `${word.en} — ${word.ru} ${word.emoji}`
+                };
+            }
+            if (type === 'ru_to_en') {
+                const opts = [word.en, ...others.slice(0, 3).map(w => w.en)];
+                return {
+                    subject: 'english', level: lvlKey, type, baseReward, badge: '🇬🇧 RU → EN',
+                    instruction: isPhrase ? 'Выбери правильный перевод на английский:' : 'Выбери правильное английское слово:',
+                    word, answer: word.en,
+                    options: shuffle(opts),
+                    summary: `${word.ru} — ${word.en} ${word.emoji}`
+                };
+            }
+            if (type === 'en_error') {
+                const picked = [word, ...others.slice(0, 2)];
+                const errIdx = randInt(0, picked.length - 1);
+                const fakeRu = (others[3] || others[2] || others[0] || { ru: 'кот' }).ru;
+                const items = picked.map((w, i) => ({
+                    en: w.en, emoji: w.emoji, realRu: w.ru,
+                    shownRu: i === errIdx ? fakeRu : w.ru
+                }));
+                const target = picked[errIdx];
+                return {
+                    subject: 'english', level: lvlKey, type, baseReward, badge: '🕵️ Найди ошибку',
+                    instruction: 'Одна пара переведена НЕПРАВИЛЬНО! Найди её:',
+                    word: target, items, answerIndex: errIdx,
+                    summary: `${target.en} — ${target.ru} ${target.emoji}`
+                };
+            }
+            // spell
+            if (isPhrase) {
+                const tokens = word.en.split(/\s+/);
+                let tiles = shuffle(tokens);
+                if (tiles.join(' ') === tokens.join(' ') && tokens.length > 1) tiles.reverse();
+                return {
+                    subject: 'english', level: lvlKey, type: 'spell', spellMode: 'phrase', baseReward,
+                    badge: '🔤 Собери фразу', instruction: 'Собери английскую фразу из слов по порядку:',
+                    word, answer: tokens.join(' '), answerLen: tokens.length, tiles,
+                    summary: `${word.ru} — ${word.en} ${word.emoji}`
+                };
+            }
+            const letters = word.en.toUpperCase().split('');
+            let tiles = shuffle(letters);
+            if (tiles.join('') === letters.join('') && letters.length > 1) tiles.reverse();
+            return {
+                subject: 'english', level: lvlKey, type: 'spell', spellMode: 'word', baseReward,
+                badge: '🔤 Собери слово', instruction: 'Собери английское слово из букв:',
+                word, answer: word.en.toUpperCase(), answerLen: letters.length, tiles,
+                summary: `${word.ru} — ${word.en} ${word.emoji}`
+            };
+        }
+
+        function startGame(customTasks) {
+            playSound('click');
+            state.idx = 0;
+            state.correct = 0;
+            state.streak = 0;
+            state.roundFish = 0;
+            state.mistakes = [];
+            state.answered = false;
+            state.spellSelected = [];
+
+            if (Array.isArray(customTasks) && customTasks.length) {
+                state.isMistakeRound = true;
+                state.tasks = customTasks;
+            } else {
+                state.isMistakeRound = false;
+                const list = [];
+                if (state.subject === 'math') {
+                    const types = ['tricky', 'find_error', 'missing', 'battle'];
+                    for (let i = 0; i < 10; i++) {
+                        list.push(createMathTask(state.mathMode === 'mix' ? types[i % types.length] : state.mathMode));
+                    }
+                } else {
+                    const types = ['en_to_ru', 'ru_to_en', 'en_error', 'spell'];
+                    const pool = shuffle(getEnPool(state.enLevel));
+                    for (let i = 0; i < 10; i++) {
+                        const t = state.enMode === 'mix' ? types[i % types.length] : state.enMode;
+                        list.push(createEnTask(t, pool[i % pool.length], state.enLevel));
+                    }
+                }
+                state.tasks = shuffle(list);
+            }
+            showScreen('screen-game');
+            renderTask();
+        }
+
+        /* =========================================================================
+           8. ОТРИСОВКА ЗАДАНИЯ И ПРОВЕРКА ОТВЕТА
+           ========================================================================= */
+        function renderTask() {
+            const task = state.tasks[state.idx];
+            state.answered = false;
+            state.spellSelected = [];
+
+            $('game-badge').textContent = state.isMistakeRound ? '🛠️ Работа над ошибками' : task.badge;
+            $('game-progress-text').textContent = `${state.idx + 1} / ${state.tasks.length}`;
+            $('game-progress-bar').style.width = `${Math.round((state.idx / state.tasks.length) * 100)}%`;
+            $('round-fish').textContent = String(state.roundFish);
+            $('task-instruction').textContent = task.instruction;
+            $('mascot-phrase').textContent = 'Подумай внимательно — у тебя получится!';
+            $('game-mascot').innerHTML = renderCatSVG(state.activeCat, 'normal');
+            $('feedback-box').classList.add('hidden');
+
+            const stEl = $('game-streak');
+            if (state.streak >= 2) {
+                stEl.textContent = `🔥 Серия: ${state.streak}`;
+                stEl.classList.remove('hidden');
+            } else {
+                stEl.classList.add('hidden');
+            }
+
+            const box = $('task-content');
+
+            if (task.type === 'tricky') {
+                box.innerHTML = `
+                    <div class="prompt-box">${task.a} × ${task.b} = ?</div>
+                    <div class="options-2">
+                        ${task.options.map(o => `<button type="button" data-ans="${o}" class="btn answer-btn">${o}</button>`).join('')}
+                    </div>`;
+            } else if (task.type === 'find_error') {
+                const mini = ['ginger', 'snow', 'coal'];
+                box.innerHTML = `
+                    <div class="options-1">
+                        ${task.items.map((it, i) => `
+                            <button type="button" data-ans="${i}" class="btn answer-btn" style="justify-content:flex-start; padding:12px 18px;">
+                                <span style="width:46px; height:46px; flex-shrink:0;">${renderCatSVG(mini[i % 3], 'normal')}</span>
+                                <span>${it.a} × ${it.b} = ${it.shown}</span>
+                            </button>`).join('')}
+                    </div>`;
+            } else if (task.type === 'missing') {
+                const paw = `<span style="padding:2px 12px; border-radius:12px; background:#FEF3C7; border:2px solid #F59E0B;">🐾</span>`;
+                const eq = task.hideFirst ? `${paw} × ${task.b} = ${task.prod}` : `${task.a} × ${paw} = ${task.prod}`;
+                box.innerHTML = `
+                    <div class="prompt-box">${eq}</div>
+                    <div class="options-2">
+                        ${task.options.map(o => `<button type="button" data-ans="${o}" class="btn answer-btn">${o}</button>`).join('')}
+                    </div>`;
+            } else if (task.type === 'battle') {
+                box.innerHTML = `
+                    <div class="battle-row">
+                        <div class="battle-card">
+                            <div class="battle-cat">${renderCatSVG(state.activeCat, 'normal')}</div>
+                            <div class="battle-expr">${task.a1} × ${task.b1}</div>
+                        </div>
+                        <div style="font-size:28px; font-weight:900; color:#D97706;">?</div>
+                        <div class="battle-card">
+                            <div class="battle-cat">${renderCatSVG('pirate', 'normal')}</div>
+                            <div class="battle-expr">${task.a2} × ${task.b2}</div>
+                        </div>
+                    </div>
+                    <div class="options-3">
+                        ${['<', '=', '>'].map(s => `<button type="button" data-ans="${s}" class="btn answer-btn" style="font-size:28px;">${s}</button>`).join('')}
+                    </div>`;
+            } else if (task.type === 'en_to_ru') {
+                box.innerHTML = `
+                    <div class="prompt-box text-md">
+                        <span>${task.word.emoji}</span>
+                        <span>${task.word.en}</span>
+                        <button type="button" data-speak="${task.word.en}" class="btn btn-blue speak-btn" style="padding:8px 12px; font-size:18px;" title="Озвучить">🔊</button>
+                    </div>
+                    <div class="options-2">
+                        ${task.options.map(o => `<button type="button" data-ans="${o}" class="btn answer-btn text-sm">${o}</button>`).join('')}
+                    </div>`;
+                speakEnglish(task.word.en);
+            } else if (task.type === 'ru_to_en') {
+                box.innerHTML = `
+                    <div class="prompt-box text-md">
+                        <span>${task.word.emoji}</span>
+                        <span>${task.word.ru}</span>
+                    </div>
+                    <div class="options-2">
+                        ${task.options.map(o => `<button type="button" data-ans="${o}" class="btn answer-btn text-sm">${o}</button>`).join('')}
+                    </div>`;
+            } else if (task.type === 'en_error') {
+                box.innerHTML = `
+                    <div class="options-1">
+                        ${task.items.map((it, i) => `
+                            <button type="button" data-ans="${i}" class="btn answer-btn text-sm" style="justify-content:flex-start; padding:14px 18px;">
+                                <span style="font-size:26px;">${it.emoji}</span>
+                                <span><strong>${it.en}</strong> = ${it.shownRu}</span>
+                            </button>`).join('')}
+                    </div>`;
+            } else if (task.type === 'spell') {
+                renderSpellUI(task);
+            }
+        }
+
+        function renderSpellUI(task) {
+            const slots = Array.from({ length: task.answerLen }, (_, pos) => {
+                const tIdx = state.spellSelected[pos];
+                const filled = tIdx !== undefined;
+                const txt = filled ? task.tiles[tIdx] : (task.spellMode === 'phrase' ? '___' : '_');
+                return `<button type="button" data-slot="${pos}" ${!filled || state.answered ? 'disabled' : ''} class="btn spell-slot ${filled ? 'filled' : ''}">${txt}</button>`;
+            }).join('');
+
+            const tiles = task.tiles.map((txt, i) => {
+                const used = state.spellSelected.includes(i);
+                return `<button type="button" data-tile="${i}" ${used || state.answered ? 'disabled' : ''} class="btn spell-tile ${used ? 'used' : ''}">${txt}</button>`;
+            }).join('');
+
+            const canCheck = !state.answered && state.spellSelected.length === task.answerLen;
+            $('task-content').innerHTML = `
+                <div class="prompt-box text-md">
+                    <span>${task.word.emoji}</span>
+                    <span>${task.word.ru}</span>
+                    <button type="button" data-speak="${task.word.en}" class="btn btn-blue speak-btn" style="padding:7px 11px; font-size:16px;" title="Подсказка: озвучить">🔊</button>
+                </div>
+                <div class="spell-slots">${slots}</div>
+                <div class="spell-tiles">${tiles}</div>
+                <div class="spell-controls">
+                    <button type="button" id="btn-spell-back" ${state.answered || !state.spellSelected.length ? 'disabled' : ''} class="btn btn-soft">⌫ Стереть</button>
+                    <button type="button" id="btn-spell-clear" ${state.answered || !state.spellSelected.length ? 'disabled' : ''} class="btn" style="background:#FEE2E2; border-color:#FCA5A5; color:#B91C1C;">✕ Очистить</button>
+                    <button type="button" id="btn-spell-check" ${!canCheck ? 'disabled' : ''} class="btn btn-green">✓ Проверить</button>
+                </div>`;
+        }
+
+        function handleChoice(val, btn) {
+            if (state.answered) return;
+            state.answered = true;
+            const task = state.tasks[state.idx];
+
+            let expected = '';
+            let ok = false;
+            if (task.type === 'find_error' || task.type === 'en_error') {
+                expected = String(task.answerIndex);
+                ok = val === expected;
+            } else {
+                expected = String(task.answer);
+                ok = val === expected;
+            }
+
+            document.querySelectorAll('#task-content .answer-btn').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.ans === expected) b.classList.add('correct');
+                else if (b === btn && !ok) b.classList.add('wrong');
+            });
+
+            finishAnswer(ok, task);
+        }
+
+        function finishAnswer(ok, task) {
+            const fb = $('feedback-box');
+            if (ok) {
+                playSound('correct');
+                if (task.subject === 'english' && (task.type === 'ru_to_en' || task.type === 'spell') && task.word) {
+                    speakEnglish(task.word.en);
+                }
+                state.correct++;
+                state.streak++;
+                const earned = (task.baseReward || 3) + (state.streak >= 3 ? 2 : 0);
+                state.roundFish += earned;
+                state.fish += earned;
+                saveProgress();
+                updateHeader();
+                $('round-fish').textContent = String(state.roundFish);
+                $('game-mascot').innerHTML = renderCatSVG(state.activeCat, 'happy');
+                $('mascot-phrase').textContent = PHRASES_OK[randInt(0, PHRASES_OK.length - 1)];
+
+                const fl = $('floating-reward');
+                fl.textContent = `+${earned} 🐟`;
+                fl.classList.remove('hidden', 'float-up');
+                void fl.offsetWidth;
+                fl.classList.add('float-up');
+
+                fb.className = 'feedback-box ok';
+                $('feedback-icon').textContent = state.streak >= 3 ? '🔥' : '🎉';
+                $('feedback-title').textContent = state.streak >= 3 ? `Супер-серия! +${earned} 🐟` : `Верно! +${earned} 🐟`;
+                $('feedback-detail').textContent = task.summary;
+            } else {
+                playSound('wrong');
+                state.streak = 0;
+                state.mistakes.push(task);
+                $('game-mascot').innerHTML = renderCatSVG(state.activeCat, 'surprised');
+                $('mascot-phrase').textContent = PHRASES_ERR[randInt(0, PHRASES_ERR.length - 1)];
+
+                const card = $('task-card');
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+
+                fb.className = 'feedback-box err';
+                $('feedback-icon').textContent = '🙀';
+                $('feedback-title').textContent = 'Почти! Правильный ответ:';
+                $('feedback-detail').textContent = task.summary;
+            }
+
+            const stEl = $('game-streak');
+            if (state.streak >= 2) {
+                stEl.textContent = `🔥 Серия: ${state.streak}`;
+                stEl.classList.remove('hidden');
+            } else {
+                stEl.classList.add('hidden');
+            }
+
+            fb.classList.remove('hidden');
+            $('btn-next').textContent = state.idx + 1 >= state.tasks.length ? 'Итоги 🏁' : 'Дальше ➜';
+        }
+
+        function showResults() {
+            playSound('win');
+            const total = state.tasks.length;
+            const acc = Math.round((state.correct / total) * 100);
+            let bonus = 0;
+            if (!state.isMistakeRound && state.mistakes.length === 0 && total >= 10) {
+                bonus = 15;
+                state.roundFish += bonus;
+                state.fish += bonus;
+                saveProgress();
+                updateHeader();
+            }
+
+            $('result-cat').innerHTML = renderCatSVG(state.activeCat, acc >= 70 ? 'happy' : 'normal');
+            $('res-score').textContent = `${state.correct}/${total}`;
+            $('res-fish').textContent = `+${state.roundFish} 🐟`;
+            $('res-acc').textContent = `${acc}%`;
+
+            if (acc === 100) {
+                $('result-title').textContent = 'Идеально! Ни одной ошибки!';
+                $('result-subtitle').textContent = bonus ? `Бонус за идеальный раунд: +${bonus} 🐟!` : 'Котики аплодируют лапками!';
+            } else if (acc >= 70) {
+                $('result-title').textContent = 'Отличная тренировка!';
+                $('result-subtitle').textContent = 'Котики очень довольны твоими успехами!';
+            } else {
+                $('result-title').textContent = 'Хорошая попытка!';
+                $('result-subtitle').textContent = 'Повтори сложные задания — и всё получится!';
+            }
+
+            const hasErr = state.mistakes.length > 0;
+            $('res-mistakes-box').classList.toggle('hidden', !hasErr);
+            $('btn-fix-mistakes').classList.toggle('hidden', !hasErr);
+            if (hasErr) {
+                $('res-mistakes-list').innerHTML = state.mistakes.map(m => `<span class="mistake-pill">${m.summary}</span>`).join('');
+            }
+            showScreen('screen-result');
+        }
+
+        /* =========================================================================
+           9. МАГАЗИН КОТИКОВ И МОДАЛЬНОЕ ОКНО ПРЕДПРОСМОТРА
+           ========================================================================= */
+        function renderShop() {
+            updateHeader();
+            const filters = [
+                { k: 'all', l: 'Все (20)' }, { k: 'common', l: 'Обычные' },
+                { k: 'rare', l: 'Редкие' }, { k: 'epic', l: 'Эпические' }, { k: 'legendary', l: 'Легендарные' }
+            ];
+            $('shop-filters').innerHTML = filters.map(f =>
+                `<button type="button" data-rarity="${f.k}" class="btn filter-btn ${state.rarityFilter === f.k ? 'active' : ''}">${f.l}</button>`
+            ).join('');
+
+            const list = state.rarityFilter === 'all' ? CATS : CATS.filter(c => c.rarity === state.rarityFilter);
+            $('shop-grid').innerHTML = list.map(cat => {
+                const unlocked = state.unlockedCats.includes(cat.id);
+                const active = state.activeCat === cat.id;
+                const canBuy = state.fish >= cat.cost;
+                let st = '';
+                if (active) st = `<div class="cat-status" style="background:#10B981; color:#fff;">✓ Выбран</div>`;
+                else if (unlocked) st = `<div class="cat-status" style="background:#E0F2FE; color:#0369A1;">Открыт</div>`;
+                else st = `<div class="cat-status" style="background:${canBuy ? '#FEF3C7' : '#F3F4F6'}; color:${canBuy ? '#B45309' : '#6B7280'};">🐟 ${cat.cost}</div>`;
+
+                return `
+                    <div data-cat-id="${cat.id}" class="cat-card rarity-${cat.rarity} ${active ? 'selected' : ''}">
+                        ${!unlocked ? '<div class="lock-badge" title="Скин закрыт">🔒</div>' : ''}
+                        <span class="badge-pill rbadge-${cat.rarity}" style="font-size:10px; padding:2px 8px;">${RARITY_LABELS[cat.rarity]}</span>
+                        <div class="cat-svg-wrap">${renderCatSVG(cat, active ? 'happy' : 'normal')}</div>
+                        <div class="cat-name">${cat.name}</div>
+                        ${st}
+                    </div>`;
+            }).join('');
+        }
+
+        function openSkinModal(catId) {
+            playSound('click');
+            state.previewCatId = catId;
+            state.previewMood = 'normal';
+            renderSkinModal();
+            $('skin-modal').classList.remove('hidden');
+        }
+
+        function renderSkinModal() {
+            const cat = CATS.find(c => c.id === state.previewCatId);
+            if (!cat) return;
+            const unlocked = state.unlockedCats.includes(cat.id);
+            const active = state.activeCat === cat.id;
+
+            $('modal-rarity-badge').textContent = RARITY_LABELS[cat.rarity];
+            $('modal-rarity-badge').className = `badge-pill rbadge-${cat.rarity}`;
+            $('modal-cat-svg').innerHTML = renderCatSVG(cat, state.previewMood);
+            $('modal-cat-name').textContent = cat.name;
+            $('modal-cat-desc').textContent = cat.desc;
+
+            document.querySelectorAll('#modal-mood-row .mood-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.mood === state.previewMood);
+            });
+
+            if (unlocked) {
+                $('modal-progress-wrap').classList.add('hidden');
+                $('modal-action-wrap').innerHTML = active
+                    ? `<button type="button" disabled class="btn" style="width:100%; background:#D1FAE5; border-color:#A7F3D0; color:#065F46; padding:14px;">✓ Этот котик уже выбран</button>`
+                    : `<button type="button" data-skin-act="select" class="btn btn-green" style="width:100%; padding:14px; font-size:17px;">Выбрать котика 🐱</button>`;
+            } else {
+                $('modal-progress-wrap').classList.remove('hidden');
+                const pct = Math.min(100, Math.round((state.fish / cat.cost) * 100));
+                const left = Math.max(0, cat.cost - state.fish);
+                $('modal-prog-label').textContent = `Накоплено: ${state.fish} / ${cat.cost} 🐟`;
+                $('modal-prog-left').textContent = left > 0 ? `Ещё ${left} 🐟` : 'Хватает на покупку! 🎉';
+                $('modal-prog-bar').style.width = `${pct}%`;
+                $('modal-action-wrap').innerHTML = left === 0
+                    ? `<button type="button" data-skin-act="buy" class="btn btn-primary" style="width:100%; padding:14px; font-size:17px;">Купить за ${cat.cost} 🐟</button>`
+                    : `<button type="button" data-skin-act="buy" class="btn" style="width:100%; padding:14px; font-size:17px; background:#E5E7EB; color:#6B7280; border-color:#D1D5DB;">Купить за ${cat.cost} 🐟</button>`;
+            }
+        }
+
+        function launchConfetti() {
+            const box = $('modal-confetti');
+            box.innerHTML = '';
+            const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#EF4444'];
+            for (let i = 0; i < 34; i++) {
+                const p = document.createElement('div');
+                p.className = 'confetti-piece';
+                p.style.left = `${randInt(8, 92)}%`;
+                p.style.top = `${randInt(4, 22)}%`;
+                p.style.backgroundColor = colors[randInt(0, colors.length - 1)];
+                p.style.animationDelay = `${(Math.random() * 0.25).toFixed(2)}s`;
+                box.appendChild(p);
+            }
+            setTimeout(() => { box.innerHTML = ''; }, 1400);
+        }
+
+        /* =========================================================================
+           10. ПАНЕЛЬ РОДИТЕЛЯ И ПРИВЯЗКА ВСЕХ СОБЫТИЙ
+           ========================================================================= */
+        function refreshAllUI() {
+            updateHeader();
+            renderHome();
+            if (!$('screen-shop').classList.contains('hidden')) renderShop();
+            if (!$('skin-modal').classList.contains('hidden')) renderSkinModal();
+            $('parent-fish-now').textContent = `${state.fish} 🐟`;
+            $('parent-code').value = encodeBase64();
+        }
+
+        function openParentModal() {
+            playSound('win');
+            $('reset-confirm-box').classList.add('hidden');
+            $('btn-reset-ask').classList.remove('hidden');
+            $('parent-add-input').value = '';
+            $('parent-set-input').value = String(state.fish);
+            refreshAllUI();
+            $('parent-modal').classList.remove('hidden');
+        }
+
+        let fishClicks = 0;
+        let fishClickTimer = null;
+
+        function bindEvents() {
+            $('btn-home').addEventListener('click', () => { playSound('click'); renderHome(); showScreen('screen-home'); });
+            $('btn-header-shop').addEventListener('click', () => { playSound('click'); renderShop(); showScreen('screen-shop'); });
+            $('btn-home-shop').addEventListener('click', () => { playSound('click'); renderShop(); showScreen('screen-shop'); });
+            $('btn-shop-back').addEventListener('click', () => { playSound('click'); renderHome(); showScreen('screen-home'); });
+
+            $('btn-sound').addEventListener('click', () => {
+                state.soundOn = !state.soundOn;
+                saveProgress();
+                updateHeader();
+                if (state.soundOn) playSound('click');
+            });
+            // 5 быстрых кликов по рыбкам -> Панель родителя (окно 3 секунды)
+            const fishBtn = $('fishCounterBtn');
+            fishBtn.addEventListener('click', () => {
+                fishBtn.classList.remove('fish-pulse');
+                void fishBtn.offsetWidth;
+                fishBtn.classList.add('fish-pulse');
+                playSound('click');
+
+                fishClicks++;
+                if (fishClickTimer) clearTimeout(fishClickTimer);
+                if (fishClicks >= 5) {
+                    fishClicks = 0;
+                    openParentModal();
+                    return;
+                }
+                fishClickTimer = setTimeout(() => { fishClicks = 0; }, 3000);
+            });
+
+            // Погладить котика
+            $('home-cat-avatar').addEventListener('click', () => {
+                playSound('correct');
+                $('home-cat-avatar').innerHTML = renderCatSVG(state.activeCat, 'happy');
+                $('home-cat-speech').textContent = PET_SPEECHES[randInt(0, PET_SPEECHES.length - 1)];
+                setTimeout(() => { $('home-cat-avatar').innerHTML = renderCatSVG(state.activeCat, 'normal'); }, 900);
+            });
+
+            // Переключение предметов
+            $('tab-math').addEventListener('click', () => { playSound('click'); state.subject = 'math'; saveProgress(); renderHome(); });
+            $('tab-english').addEventListener('click', () => { playSound('click'); state.subject = 'english'; saveProgress(); renderHome(); });
+
+            // Настройки математики
+            $('btn-all-nums').addEventListener('click', () => { playSound('click'); state.selectedNumbers = [4, 5, 6, 7, 8, 9]; saveProgress(); renderHome(); });
+            $('math-nums-grid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-num]');
+                if (!btn) return;
+                const n = Number(btn.dataset.num);
+                const i = state.selectedNumbers.indexOf(n);
+                if (i >= 0) {
+                    if (state.selectedNumbers.length === 1) { playSound('wrong'); showToast('Нужно оставить хотя бы одно число!'); return; }
+                    state.selectedNumbers.splice(i, 1);
+                } else {
+                    state.selectedNumbers.push(n);
+                    state.selectedNumbers.sort((a, b) => a - b);
+                }
+                playSound('click'); saveProgress(); renderHome();
+            });
+            $('math-modes-grid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-math-mode]');
+                if (!btn) return;
+                playSound('click'); state.mathMode = btn.dataset.mathMode; saveProgress(); renderHome();
+            });
+
+            // Настройки английского
+            $('en-levels-grid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-en-level]');
+                if (!btn) return;
+                playSound('click');
+                state.enLevel = btn.dataset.enLevel;
+                syncSelectedTopicsWithDict();
+                saveProgress();
+                renderHome();
+            });
+            $('btn-all-topics').addEventListener('click', () => {
+                playSound('click');
+                state.selectedTopics[state.enLevel] = Object.keys(ENGLISH_DATA[state.enLevel].topics);
+                saveProgress();
+                renderHome();
+            });
+            $('en-topics-grid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-topic]');
+                if (!btn) return;
+                const key = btn.dataset.topic;
+                const list = state.selectedTopics[state.enLevel] || [];
+                const idx = list.indexOf(key);
+                if (idx >= 0) {
+                    if (list.length === 1) { playSound('wrong'); showToast('Нужно оставить хотя бы одну тему!'); return; }
+                    list.splice(idx, 1);
+                } else {
+                    list.push(key);
+                }
+                state.selectedTopics[state.enLevel] = list;
+                playSound('click');
+                saveProgress();
+                renderHome();
+            });
+            $('en-modes-grid').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-en-mode]');
+                if (!btn) return;
+                playSound('click');
+                state.enMode = btn.dataset.enMode;
+                saveProgress();
+                renderHome();
+            });
+
+            // Импорт и сброс пользовательского словаря (JSON)
+            const triggerDictImport = () => {
+                playSound('click');
+                $('dict-file-input').value = '';
+                $('dict-file-input').click();
+            };
+            $('btn-dict-import').addEventListener('click', triggerDictImport);
+            $('btn-parent-dict-import').addEventListener('click', triggerDictImport);
+
+            let resetDictPending = false;
+            let resetDictTimer = null;
+            const handleDictResetClick = (btn) => {
+                if (!resetDictPending) {
+                    resetDictPending = true;
+                    playSound('click');
+                    const orig = btn.textContent;
+                    btn.textContent = 'Точно сбросить?';
+                    showToast('Нажми ещё раз, чтобы сбросить словарь');
+                    if (resetDictTimer) clearTimeout(resetDictTimer);
+                    resetDictTimer = setTimeout(() => {
+                        resetDictPending = false;
+                        btn.textContent = orig;
+                    }, 3500);
+                } else {
+                    resetDictPending = false;
+                    if (resetDictTimer) clearTimeout(resetDictTimer);
+                    $('btn-dict-reset').textContent = '↺ Сбросить словарь';
+                    $('btn-parent-dict-reset').textContent = '🔄 Базовый словарь';
+                    resetCustomDict();
+                }
+            };
+            $('btn-dict-reset').addEventListener('click', () => handleDictResetClick($('btn-dict-reset')));
+            $('btn-parent-dict-reset').addEventListener('click', () => handleDictResetClick($('btn-parent-dict-reset')));
+
+            $('dict-file-input').addEventListener('change', (e) => {
+                const input = e.target;
+                const file = input.files && input.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async () => {
+                    try {
+                        const parsed = JSON.parse(String(reader.result || ''));
+                        await applyImportedDict(parsed);
+                    } catch (err) {
+                        playSound('wrong');
+                        showToast('Ошибка: файл не является корректным JSON!');
+                    } finally {
+                        input.value = '';
+                    }
+                };
+                reader.onerror = () => {
+                    input.value = '';
+                    playSound('wrong');
+                    showToast('Не удалось прочитать файл!');
+                };
+                reader.readAsText(file);
+            });
+
+            // Автообновление словаря при сохранении в открытой рядом вкладке редактора
+            window.addEventListener('storage', (e) => {
+                if (e.key === CUSTOM_DICT_LS_KEY) loadCustomDict(false);
+            });
+
+            $('btn-start').addEventListener('click', () => startGame());
+
+            // Игровые взаимодействия (делегирование)
+            $('task-content').addEventListener('click', (e) => {
+                const sp = e.target.closest('.speak-btn');
+                if (sp) { speakEnglish(sp.dataset.speak); return; }
+
+                const ansBtn = e.target.closest('.answer-btn');
+                if (ansBtn && !ansBtn.disabled) { handleChoice(ansBtn.dataset.ans, ansBtn); return; }
+
+                const task = state.tasks[state.idx];
+                if (!task || task.type !== 'spell' || state.answered) return;
+
+                const slot = e.target.closest('[data-slot]');
+                if (slot && !slot.disabled) {
+                    playSound('click');
+                    state.spellSelected.splice(Number(slot.dataset.slot), 1);
+                    renderSpellUI(task);
+                    return;
+                }
+                const tile = e.target.closest('[data-tile]');
+                if (tile && !tile.disabled) {
+                    playSound('click');
+                    state.spellSelected.push(Number(tile.dataset.tile));
+                    renderSpellUI(task);
+                    return;
+                }
+                if (e.target.id === 'btn-spell-back') {
+                    playSound('click');
+                    state.spellSelected.pop();
+                    renderSpellUI(task);
+                } else if (e.target.id === 'btn-spell-clear') {
+                    playSound('click');
+                    state.spellSelected = [];
+                    renderSpellUI(task);
+                } else if (e.target.id === 'btn-spell-check') {
+                    state.answered = true;
+                    const sep = task.spellMode === 'phrase' ? ' ' : '';
+                    const built = state.spellSelected.map(i => task.tiles[i]).join(sep);
+                    renderSpellUI(task);
+                    finishAnswer(built === task.answer, task);
+                }
+            });
+
+            $('btn-next').addEventListener('click', () => {
+                playSound('click');
+                state.idx++;
+                if (state.idx >= state.tasks.length) showResults();
+                else renderTask();
+            });
+
+            // Итоги
+            $('btn-fix-mistakes').addEventListener('click', () => {
+                const retry = state.mistakes.map(m =>
+                    m.subject === 'math' ? createMathTask(m.type) : createEnTask(m.type, m.word, m.level)
+                );
+                startGame(retry);
+            });
+            $('btn-play-again').addEventListener('click', () => startGame());
+            $('btn-result-home').addEventListener('click', () => { playSound('click'); renderHome(); showScreen('screen-home'); });
+
+            // Магазин и модалка котика
+            $('shop-filters').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-rarity]');
+                if (!b) return;
+                playSound('click'); state.rarityFilter = b.dataset.rarity; renderShop();
+            });
+            $('shop-grid').addEventListener('click', (e) => {
+                const c = e.target.closest('[data-cat-id]');
+                if (c) openSkinModal(c.dataset.catId);
+            });
+            $('btn-skin-close').addEventListener('click', () => { playSound('click'); $('skin-modal').classList.add('hidden'); });
+            $('skin-modal').addEventListener('click', (e) => { if (e.target.id === 'skin-modal') $('skin-modal').classList.add('hidden'); });
+
+            $('modal-mood-row').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-mood]');
+                if (!b) return;
+                playSound('click'); state.previewMood = b.dataset.mood; renderSkinModal();
+            });
+            $('modal-action-wrap').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-skin-act]');
+                if (!b) return;
+                const cat = CATS.find(c => c.id === state.previewCatId);
+                if (!cat) return;
+                if (b.dataset.skinAct === 'select') {
+                    playSound('click');
+                    state.activeCat = cat.id;
+                    saveProgress(); renderShop(); renderSkinModal(); updateHeader();
+                    showToast(`Котик «${cat.name}» выбран! 🐱`);
+                } else {
+                    if (state.fish < cat.cost) {
+                        playSound('wrong');
+                        showToast(`Нужно ещё ${cat.cost - state.fish} 🐟!`);
+                        return;
+                    }
+                    playSound('win');
+                    state.fish -= cat.cost;
+                    state.unlockedCats.push(cat.id);
+                    state.activeCat = cat.id;
+                    state.previewMood = 'happy';
+                    saveProgress(); renderShop(); renderSkinModal(); updateHeader();
+                    launchConfetti();
+                    showToast(`Ура! Котик «${cat.name}» теперь твой! 🎉`);
+                }
+            });
+
+            // Панель родителя
+            $('btn-parent-close').addEventListener('click', () => { playSound('click'); $('parent-modal').classList.add('hidden'); });
+            $('parent-modal').addEventListener('click', (e) => { if (e.target.id === 'parent-modal') $('parent-modal').classList.add('hidden'); });
+
+            document.querySelectorAll('.parent-add-btn').forEach(b => {
+                b.addEventListener('click', () => {
+                    const v = Number(b.dataset.add);
+                    playSound('correct'); state.fish += v; saveProgress(); refreshAllUI();
+                    showToast(`Добавлено +${v} 🐟`);
+                });
+            });
+            $('btn-parent-add').addEventListener('click', () => {
+                const v = Math.floor(Number($('parent-add-input').value));
+                if (!Number.isFinite(v) || v <= 0) { playSound('wrong'); showToast('Введите число больше 0'); return; }
+                playSound('correct'); state.fish += v; $('parent-add-input').value = ''; saveProgress(); refreshAllUI();
+                showToast(`Добавлено +${v} 🐟`);
+            });
+            $('btn-parent-set').addEventListener('click', () => {
+                const v = Math.floor(Number($('parent-set-input').value));
+                if (!Number.isFinite(v) || v < 0) { playSound('wrong'); showToast('Введите число от 0'); return; }
+                playSound('correct'); state.fish = v; saveProgress(); refreshAllUI();
+                showToast(`Баланс установлен: ${v} 🐟`);
+            });
+            $('btn-parent-copy').addEventListener('click', () => {
+                const area = $('parent-code');
+                area.value = encodeBase64();
+                area.select();
+                area.setSelectionRange(0, area.value.length);
+                try { document.execCommand('copy'); playSound('correct'); showToast('Код скопирован! 📋'); }
+                catch (err) { showToast('Скопируйте код вручную'); }
+            });
+            $('btn-parent-import').addEventListener('click', () => {
+                try {
+                    const parsed = decodeBase64($('parent-code').value);
+                    if (!applyData(parsed)) throw new Error();
+                    playSound('win'); saveProgress(); refreshAllUI();
+                    showToast('Прогресс загружен! 🎉');
+                } catch (err) {
+                    playSound('wrong'); showToast('Неверный код переноса!');
+                }
+            });
+            $('btn-reset-ask').addEventListener('click', () => {
+                playSound('click');
+                $('btn-reset-ask').classList.add('hidden');
+                $('reset-confirm-box').classList.remove('hidden');
+            });
+            $('btn-reset-cancel').addEventListener('click', () => {
+                playSound('click');
+                $('reset-confirm-box').classList.add('hidden');
+                $('btn-reset-ask').classList.remove('hidden');
+            });
+            $('btn-reset-yes').addEventListener('click', () => {
+                playSound('wrong');
+                state.fish = Math.max(0, Math.floor(Number(APP_CONFIG.STARTING_FISH) || 0));
+                state.unlockedCats = ['ginger'];
+                state.activeCat = 'ginger';
+                state.selectedNumbers = [4, 5, 6, 7, 8, 9];
+                state.selectedTopics = defaultTopicsByLevel();
+                saveProgress(); refreshAllUI();
+                $('parent-modal').classList.add('hidden');
+                showToast('Прогресс сброшен!');
+            });
+        }
+
+        /* =========================================================================
+           11. ЗАПУСК ПРИЛОЖЕНИЯ
+           ========================================================================= */
+        document.addEventListener('DOMContentLoaded', async () => {
+            bindEvents();
+            renderHome();
+            showScreen('screen-home');
+            await loadCustomDict(true);
+            await loadProgress();
+            renderHome();
+        });
+    })();
+    </script>
+</body>
+</html>

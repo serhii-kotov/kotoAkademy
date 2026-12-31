@@ -1,0 +1,279 @@
+{
+ "version": 2,
+ "levels": {
+  "1": {
+   "title": "Слова",
+   "topics": [
+    {
+     "id": "animals",
+     "name": "Животные",
+     "icon": "🐾",
+     "items": [
+      { "en": "cat", "ru": "кот", "emoji": "🐱" },
+      { "en": "dog", "ru": "собака", "emoji": "🐶" },
+      { "en": "fox", "ru": "лиса", "emoji": "🦊" },
+      { "en": "bear", "ru": "медведь", "emoji": "🐻" },
+      { "en": "rabbit", "ru": "кролик", "emoji": "🐰" },
+      { "en": "tiger", "ru": "тигр", "emoji": "🐯" },
+      { "en": "elephant", "ru": "слон", "emoji": "🐘" },
+      { "en": "monkey", "ru": "обезьяна", "emoji": "🐵" },
+      { "en": "frog", "ru": "лягушка", "emoji": "🐸" },
+      { "en": "owl", "ru": "сова", "emoji": "🦉" },
+      { "en": "fish", "ru": "рыба", "emoji": "🐟" }
+     ]
+    },
+    {
+     "id": "food",
+     "name": "Еда",
+     "icon": "🍎",
+     "items": [
+      { "en": "apple", "ru": "яблоко", "emoji": "🍎" },
+      { "en": "bread", "ru": "хлеб", "emoji": "🍞" },
+      { "en": "cheese", "ru": "сыр", "emoji": "🧀" },
+      { "en": "milk", "ru": "молоко", "emoji": "🥛" },
+      { "en": "banana", "ru": "банан", "emoji": "🍌" },
+      { "en": "cake", "ru": "торт", "emoji": "🎂" },
+      { "en": "soup", "ru": "суп", "emoji": "🍲" },
+      { "en": "pizza", "ru": "пицца", "emoji": "🍕" },
+      { "en": "juice", "ru": "сок", "emoji": "🧃" },
+      { "en": "egg", "ru": "яйцо", "emoji": "🥚" },
+      { "en": "water", "ru": "вода", "emoji": "💧" }
+     ]
+    },
+    {
+     "id": "nature",
+     "name": "Природа и цвета",
+     "icon": "🌦️",
+     "items": [
+      { "en": "sun", "ru": "солнце", "emoji": "☀️" },
+      { "en": "rain", "ru": "дождь", "emoji": "🌧️" },
+      { "en": "snow", "ru": "снег", "emoji": "❄️" },
+      { "en": "tree", "ru": "дерево", "emoji": "🌳" },
+      { "en": "flower", "ru": "цветок", "emoji": "🌸" },
+      { "en": "star", "ru": "звезда", "emoji": "⭐" },
+      { "en": "moon", "ru": "луна", "emoji": "🌙" },
+      { "en": "red", "ru": "красный", "emoji": "🔴" },
+      { "en": "blue", "ru": "синий", "emoji": "🔵" },
+      { "en": "green", "ru": "зелёный", "emoji": "🟢" },
+      { "en": "yellow", "ru": "жёлтый", "emoji": "🟡" }
+     ]
+    },
+    {
+     "id": "school",
+     "name": "Школа и дом",
+     "icon": "🎒",
+     "items": [
+      { "en": "book", "ru": "книга", "emoji": "📖" },
+      { "en": "pen", "ru": "ручка", "emoji": "🖊️" },
+      { "en": "pencil", "ru": "карандаш", "emoji": "✏️" },
+      { "en": "bag", "ru": "рюкзак", "emoji": "🎒" },
+      { "en": "desk", "ru": "парта", "emoji": "🪑" },
+      { "en": "house", "ru": "дом", "emoji": "🏠" },
+      { "en": "room", "ru": "комната", "emoji": "🚪" },
+      { "en": "bed", "ru": "кровать", "emoji": "🛏️" },
+      { "en": "table", "ru": "стол", "emoji": "🪵" },
+      { "en": "window", "ru": "окно", "emoji": "🪟" },
+      { "en": "clock", "ru": "часы", "emoji": "🕒" }
+     ]
+    },
+    {
+     "id": "family",
+     "name": "Семья и тело",
+     "icon": "👨‍👩‍👧",
+     "items": [
+      { "en": "mother", "ru": "мама", "emoji": "👩" },
+      { "en": "father", "ru": "папа", "emoji": "👨" },
+      { "en": "sister", "ru": "сестра", "emoji": "👧" },
+      { "en": "brother", "ru": "брат", "emoji": "👦" },
+      { "en": "friend", "ru": "друг", "emoji": "🤝" },
+      { "en": "hand", "ru": "рука", "emoji": "✋" },
+      { "en": "eye", "ru": "глаз", "emoji": "👁️" },
+      { "en": "nose", "ru": "нос", "emoji": "👃" },
+      { "en": "ear", "ru": "ухо", "emoji": "👂" },
+      { "en": "head", "ru": "голова", "emoji": "🙂" },
+      { "en": "heart", "ru": "сердце", "emoji": "❤️" }
+     ]
+    },
+    {
+     "id": "actions",
+     "name": "Действия",
+     "icon": "🏃",
+     "items": [
+      { "en": "run", "ru": "бежать", "emoji": "🏃" },
+      { "en": "jump", "ru": "прыгать", "emoji": "🦘" },
+      { "en": "swim", "ru": "плавать", "emoji": "🏊" },
+      { "en": "read", "ru": "читать", "emoji": "📖" },
+      { "en": "write", "ru": "писать", "emoji": "✍️" },
+      { "en": "sleep", "ru": "спать", "emoji": "😴" },
+      { "en": "play", "ru": "играть", "emoji": "🎮" },
+      { "en": "draw", "ru": "рисовать", "emoji": "🎨" },
+      { "en": "sing", "ru": "петь", "emoji": "🎤" },
+      { "en": "dance", "ru": "танцевать", "emoji": "💃" },
+      { "en": "fly", "ru": "летать", "emoji": "🕊️" }
+     ]
+    },
+    {
+     "id": "numbers",
+     "name": "Числа",
+     "icon": "🔢",
+     "items": [
+      { "en": "one", "ru": "один", "emoji": "1️⃣" },
+      { "en": "two", "ru": "два", "emoji": "2️⃣" },
+      { "en": "three", "ru": "три", "emoji": "3️⃣" },
+      { "en": "four", "ru": "четыре", "emoji": "4️⃣" },
+      { "en": "five", "ru": "пять", "emoji": "5️⃣" },
+      { "en": "six", "ru": "шесть", "emoji": "6️⃣" },
+      { "en": "seven", "ru": "семь", "emoji": "7️⃣" },
+      { "en": "eight", "ru": "восемь", "emoji": "8️⃣" },
+      { "en": "nine", "ru": "девять", "emoji": "9️⃣" },
+      { "en": "ten", "ru": "десять", "emoji": "🔟" }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "title": "Словосочетания",
+   "topics": [
+    {
+     "id": "nature_animals",
+     "name": "Животные и природа",
+     "icon": "🌍",
+     "items": [
+      { "en": "a big cat", "ru": "большой кот", "emoji": "🐱" },
+      { "en": "a small dog", "ru": "маленькая собака", "emoji": "🐶" },
+      { "en": "sunny day", "ru": "солнечный день", "emoji": "☀️" },
+      { "en": "blue sky", "ru": "голубое небо", "emoji": "☁️" },
+      { "en": "green tree", "ru": "зелёное дерево", "emoji": "🌳" },
+      { "en": "warm summer", "ru": "тёплое лето", "emoji": "🌻" },
+      { "en": "cold winter", "ru": "холодная зима", "emoji": "❄️" },
+      { "en": "bright sun", "ru": "яркое солнце", "emoji": "🌞" },
+      { "en": "cute rabbit", "ru": "милый кролик", "emoji": "🐰" },
+      { "en": "big dog", "ru": "большая собака", "emoji": "🐶" },
+      { "en": "funny cat", "ru": "весёлый кот", "emoji": "🐱" }
+     ]
+    },
+    {
+     "id": "food_tastes",
+     "name": "Еда и вкусы",
+     "icon": "🍕",
+     "items": [
+      { "en": "red apple", "ru": "красное яблоко", "emoji": "🍎" },
+      { "en": "hot tea", "ru": "горячий чай", "emoji": "🍵" },
+      { "en": "cold water", "ru": "холодная вода", "emoji": "💧" },
+      { "en": "fresh milk", "ru": "свежее молоко", "emoji": "🥛" },
+      { "en": "sweet cake", "ru": "сладкий торт", "emoji": "🎂" },
+      { "en": "tasty pizza", "ru": "вкусная пицца", "emoji": "🍕" },
+      { "en": "ice cream", "ru": "мороженое", "emoji": "🍦" },
+      { "en": "drink juice", "ru": "пить сок", "emoji": "🧃" },
+      { "en": "eat breakfast", "ru": "завтракать", "emoji": "🥞" },
+      { "en": "warm milk", "ru": "тёплое молоко", "emoji": "🥛" }
+     ]
+    },
+    {
+     "id": "school_games",
+     "name": "Школа и игры",
+     "icon": "⚽",
+     "items": [
+      { "en": "play football", "ru": "играть в футбол", "emoji": "⚽" },
+      { "en": "play tennis", "ru": "играть в теннис", "emoji": "🎾" },
+      { "en": "ride a bike", "ru": "кататься на велосипеде", "emoji": "🚲" },
+      { "en": "read a book", "ru": "читать книгу", "emoji": "📖" },
+      { "en": "draw a cat", "ru": "рисовать кота", "emoji": "🎨" },
+      { "en": "go to school", "ru": "идти в школу", "emoji": "🏫" },
+      { "en": "do homework", "ru": "делать уроки", "emoji": "📝" },
+      { "en": "play games", "ru": "играть в игры", "emoji": "🎮" },
+      { "en": "swim fast", "ru": "быстро плавать", "emoji": "🏊" }
+     ]
+    },
+    {
+     "id": "everyday",
+     "name": "Повседневные фразы",
+     "icon": "☀️",
+     "items": [
+      { "en": "good morning", "ru": "доброе утро", "emoji": "🌅" },
+      { "en": "good night", "ru": "спокойной ночи", "emoji": "🌙" },
+      { "en": "thank you", "ru": "спасибо", "emoji": "🙏" },
+      { "en": "my best friend", "ru": "мой лучший друг", "emoji": "🤝" },
+      { "en": "wash hands", "ru": "мыть руки", "emoji": "🧼" },
+      { "en": "brush teeth", "ru": "чистить зубы", "emoji": "🪥" },
+      { "en": "come home", "ru": "приходить домой", "emoji": "🏠" },
+      { "en": "wake up early", "ru": "вставать рано", "emoji": "⏰" },
+      { "en": "see you soon", "ru": "скоро увидимся", "emoji": "👋" },
+      { "en": "drink milk", "ru": "пить молоко", "emoji": "🥛" }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "title": "Предложения",
+   "topics": [
+    {
+     "id": "about_me",
+     "name": "О себе и семье",
+     "icon": "❤️",
+     "items": [
+      { "en": "I love you", "ru": "Я люблю тебя", "emoji": "❤️" },
+      { "en": "I am happy", "ru": "Я счастлив", "emoji": "😊" },
+      { "en": "I have a cat", "ru": "У меня есть кот", "emoji": "🐱" },
+      { "en": "I love my family", "ru": "Я люблю свою семью", "emoji": "👨‍👩‍👧" },
+      { "en": "You are my friend", "ru": "Ты мой друг", "emoji": "🤝" },
+      { "en": "She is very kind", "ru": "Она очень добрая", "emoji": "🌸" },
+      { "en": "We are at home", "ru": "Мы дома", "emoji": "🏠" },
+      { "en": "My mom is nice", "ru": "Моя мама хорошая", "emoji": "👩" },
+      { "en": "He is my brother", "ru": "Он мой брат", "emoji": "👦" },
+      { "en": "I am very happy", "ru": "Я очень счастлив", "emoji": "😊" },
+      { "en": "You are my best friend", "ru": "Ты мой лучший друг", "emoji": "🤝" }
+     ]
+    },
+    {
+     "id": "hobbies",
+     "name": "Хобби и спорт",
+     "icon": "🏆",
+     "items": [
+      { "en": "I like to play tennis", "ru": "Мне нравится играть в теннис", "emoji": "🎾" },
+      { "en": "I like to play football", "ru": "Мне нравится играть в футбол", "emoji": "⚽" },
+      { "en": "I can swim well", "ru": "Я умею хорошо плавать", "emoji": "🏊" },
+      { "en": "She likes to draw", "ru": "Ей нравится рисовать", "emoji": "🎨" },
+      { "en": "He can ride a bike", "ru": "Он умеет кататься на велосипеде", "emoji": "🚲" },
+      { "en": "I like to read books", "ru": "Мне нравится читать книги", "emoji": "📚" },
+      { "en": "We play in the park", "ru": "Мы играем в парке", "emoji": "🌳" },
+      { "en": "I want to run fast", "ru": "Я хочу быстро бегать", "emoji": "🏃" },
+      { "en": "Let us play together", "ru": "Давай играть вместе", "emoji": "🎉" }
+     ]
+    },
+    {
+     "id": "world",
+     "name": "Животные и мир",
+     "icon": "🌿",
+     "items": [
+      { "en": "The sun is bright", "ru": "Солнце яркое", "emoji": "☀️" },
+      { "en": "The cat is very cute", "ru": "Кот очень милый", "emoji": "🐱" },
+      { "en": "The dog can run fast", "ru": "Собака умеет быстро бегать", "emoji": "🐶" },
+      { "en": "Birds fly in the sky", "ru": "Птицы летают в небе", "emoji": "🐦" },
+      { "en": "Fish swim in the water", "ru": "Рыбы плавают в воде", "emoji": "🐟" },
+      { "en": "The sky is blue", "ru": "Небо голубое", "emoji": "☁️" },
+      { "en": "It is a sunny day", "ru": "Сегодня солнечный день", "emoji": "🌤️" },
+      { "en": "The cat likes fish", "ru": "Кот любит рыбу", "emoji": "🐟" },
+      { "en": "Winter is very cold", "ru": "Зима очень холодная", "emoji": "❄️" }
+     ]
+    },
+    {
+     "id": "my_day",
+     "name": "Мой день",
+     "icon": "⏰",
+     "items": [
+      { "en": "We go to school", "ru": "Мы идём в школу", "emoji": "🏫" },
+      { "en": "I do my homework", "ru": "Я делаю домашнюю работу", "emoji": "📝" },
+      { "en": "I like ice cream", "ru": "Я люблю мороженое", "emoji": "🍦" },
+      { "en": "She eats an apple", "ru": "Она ест яблоко", "emoji": "🍎" },
+      { "en": "He drinks warm milk", "ru": "Он пьёт тёплое молоко", "emoji": "🥛" },
+      { "en": "I want to drink water", "ru": "Я хочу пить воду", "emoji": "💧" },
+      { "en": "I wake up at seven", "ru": "Я просыпаюсь в семь", "emoji": "⏰" },
+      { "en": "My mom makes pizza", "ru": "Моя мама готовит пиццу", "emoji": "🍕" },
+      { "en": "I sleep in my bed", "ru": "Я сплю в своей кровати", "emoji": "🛏️" }
+     ]
+    }
+   ]
+  }
+ }
+}

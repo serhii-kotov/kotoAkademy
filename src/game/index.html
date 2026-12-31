@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FFF9F0">
+    <title>Кото-Академия — Умножение и Английский</title>
+    <!-- build:css -->
+</head>
+<body>
+
+    <header class="header">
+        <button id="btn-home" type="button" class="btn logo-btn" title="На главную" aria-label="На главную">
+            <span id="header-cat-mini" class="logo-avatar"></span>
+            <span class="logo-title">Кото-Академия</span>
+        </button>
+
+        <div class="header-actions">
+            <button id="fishCounterBtn" type="button" class="btn fish-btn" title="Баланс рыбок">
+                <span aria-hidden="true">🐟</span>
+                <span id="header-fish" aria-label="Рыбок">0</span>
+            </button>
+            <button id="btn-header-shop" type="button" class="btn shop-btn" aria-label="Магазин котиков">
+                <span aria-hidden="true">🛍️</span>
+                <span class="shop-label">Магазин котиков</span>
+                <span id="header-cats-count" class="shop-count">1/20</span>
+            </button>
+            <button id="btn-sound" type="button" class="btn sound-btn" aria-label="Звуки">🔊</button>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- ===== Главный экран ===== -->
+        <section id="screen-home" class="screen">
+            <div class="card hero">
+                <button id="home-cat-avatar" type="button" class="hero-cat" aria-label="Погладить котика"></button>
+                <div class="hero-text">
+                    <h1>Привет! Выбирай предмет и лови рыбки!</h1>
+                    <p id="home-cat-speech" aria-live="polite">Зарабатывай рыбки и открывай 20 котиков!</p>
+                    <div class="goal">
+                        <div class="goal-top">
+                            <span id="goal-label">Цель дня</span>
+                            <span id="goal-streak"></span>
+                        </div>
+                        <div class="progress-track"><div id="goal-bar" class="progress-fill"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subject-tabs">
+                <button id="tab-math" type="button" class="btn subject-tab">
+                    <span class="subject-icon" aria-hidden="true">✖️</span>
+                    <span>
+                        <span class="subject-name">Умножение</span>
+                        <span id="math-range" class="subject-sub"></span>
+                    </span>
+                </button>
+                <button id="tab-english" type="button" class="btn subject-tab">
+                    <span class="subject-icon" aria-hidden="true">🇬🇧</span>
+                    <span>
+                        <span class="subject-name">Английский</span>
+                        <span class="subject-sub">слова, фразы, предложения</span>
+                    </span>
+                </button>
+            </div>
+
+            <div id="panel-math" class="panel">
+                <details class="card settings" open>
+                    <summary><span class="section-title">Какие числа тренируем?</span><span id="sum-nums" class="settings-value"></span></summary>
+                    <div id="math-nums-grid" class="grid-nums"></div>
+                    <button id="btn-all-nums" type="button" class="link-btn">Выбрать все</button>
+                </details>
+                <details class="card settings">
+                    <summary><span class="section-title">Режим игры</span><span id="sum-math-mode" class="settings-value"></span></summary>
+                    <div id="math-modes-grid" class="grid-modes"></div>
+                </details>
+            </div>
+
+            <div id="panel-english" class="panel hidden">
+                <details class="card settings" open>
+                    <summary><span class="section-title">Уровень</span><span id="sum-level" class="settings-value"></span></summary>
+                    <div id="en-levels-grid" class="grid-levels"></div>
+                </details>
+                <details class="card settings">
+                    <summary><span class="section-title">Темы</span><span id="sum-topics" class="settings-value"></span></summary>
+                    <div id="en-topics-grid" class="grid-topics"></div>
+                    <button id="btn-all-topics" type="button" class="link-btn">Все темы</button>
+                </details>
+                <details class="card settings">
+                    <summary><span class="section-title">Режим игры</span><span id="sum-en-mode" class="settings-value"></span></summary>
+                    <div id="en-modes-grid" class="grid-modes"></div>
+                </details>
+                <button id="btn-speech" type="button" class="btn btn-soft speech-toggle"></button>
+            </div>
+
+            <div class="start-row">
+                <button id="btn-start" type="button" class="btn btn-primary start-btn">Начать тренировку! 🚀</button>
+                <button id="btn-home-shop" type="button" class="btn btn-green start-btn">🛍️ Магазин</button>
+            </div>
+            <button id="btn-parent-open" type="button" class="link-btn parent-link">🔐 Для взрослых: успехи и настройки</button>
+        </section>
+
+        <!-- ===== Тренировка ===== -->
+        <section id="screen-game" class="screen hidden">
+            <div class="card round-card">
+                <div class="progress-top">
+                    <div class="row">
+                        <span id="game-badge" class="badge-pill badge-purple"></span>
+                        <span id="game-progress-text" class="muted"></span>
+                    </div>
+                    <div class="row">
+                        <span id="game-streak" class="badge-pill badge-streak hidden"></span>
+                        <span class="round-fish">🐟 +<span id="round-fish">0</span></span>
+                    </div>
+                </div>
+                <div class="progress-track"><div id="game-progress-bar" class="progress-fill"></div></div>
+            </div>
+
+            <div id="task-card" class="card task-card">
+                <div id="floating-reward" class="floating-reward hidden" aria-hidden="true"></div>
+                <div class="task-header">
+                    <div id="game-mascot" class="mascot-box"></div>
+                    <div>
+                        <h2 id="task-instruction" class="task-instruction" tabindex="-1"></h2>
+                        <p id="mascot-phrase" class="mascot-phrase"></p>
+                    </div>
+                </div>
+                <div id="task-content" class="task-content"></div>
+                <div id="feedback-box" class="feedback-box hidden">
+                    <div class="feedback-left" role="status">
+                        <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+                        <div>
+                            <div id="feedback-title" class="feedback-title"></div>
+                            <div id="feedback-detail" class="feedback-detail"></div>
+                        </div>
+                    </div>
+                    <button id="btn-next" type="button" class="btn next-btn">Дальше ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Итоги ===== -->
+        <section id="screen-result" class="hidden">
+            <div class="card result-center">
+                <div id="result-cat" class="result-cat"></div>
+                <h2 id="result-title" class="result-title" tabindex="-1"></h2>
+                <p id="result-subtitle" class="result-subtitle"></p>
+                <div class="stats-grid">
+                    <div class="stat-box green"><div class="stat-label">Верно</div><div id="res-score" class="stat-val"></div></div>
+                    <div class="stat-box amber"><div class="stat-label">Рыбки</div><div id="res-fish" class="stat-val"></div></div>
+                    <div class="stat-box purple"><div class="stat-label">Точность</div><div id="res-acc" class="stat-val"></div></div>
+                </div>
+                <div id="res-mistakes-box" class="mistakes-box hidden">
+                    <div class="mistakes-title">📝 Запомни эти задания:</div>
+                    <div id="res-mistakes-list" class="mistakes-list"></div>
+                </div>
+                <div class="result-actions">
+                    <button id="btn-fix-mistakes" type="button" class="btn btn-red hidden">🛠️ Работа над ошибками</button>
+                    <button id="btn-play-again" type="button" class="btn btn-green">🔄 Ещё раунд</button>
+                    <button id="btn-result-home" type="button" class="btn btn-soft">🏠 В меню</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Магазин ===== -->
+        <section id="screen-shop" class="hidden">
+            <div class="card">
+                <div class="section-head shop-head">
+                    <div>
+                        <h2 class="shop-title" tabindex="-1">🛍️ Магазин котиков</h2>
+                        <div class="muted small">Открывай котиков и прокачивай их звёздами ⭐</div>
+                    </div>
+                    <button id="btn-shop-back" type="button" class="btn btn-soft">← Назад</button>
+                </div>
+                <div id="shop-filters" class="filters-row"></div>
+                <div id="shop-grid" class="shop-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Котик ===== -->
+    <div id="skin-modal" class="modal-backdrop hidden">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-cat-name">
+            <div id="modal-confetti" class="confetti-layer"></div>
+            <button type="button" data-close class="btn modal-close" aria-label="Закрыть">✕</button>
+            <div class="center"><span id="modal-rarity-badge" class="badge-pill"></span></div>
+            <div id="modal-cat-svg" class="modal-cat-big"></div>
+            <div class="center">
+                <h3 id="modal-cat-name" class="modal-title"></h3>
+                <p id="modal-cat-desc" class="muted small"></p>
+            </div>
+            <div class="parent-box">
+                <div class="parent-box-title center">Примерить эмоции</div>
+                <div id="modal-mood-row" class="mood-row">
+                    <button type="button" data-mood="normal" class="btn mood-btn">😺 Обычный</button>
+                    <button type="button" data-mood="happy" class="btn mood-btn">😻 Радуется</button>
+                    <button type="button" data-mood="surprised" class="btn mood-btn">🙀 Удивился</button>
+                </div>
+            </div>
+            <div id="modal-progress-wrap" class="modal-progress">
+                <div class="modal-progress-top"><span id="modal-prog-label"></span><span id="modal-prog-left"></span></div>
+                <div class="progress-track"><div id="modal-prog-bar" class="progress-fill"></div></div>
+            </div>
+            <div id="modal-action-wrap" class="stack"></div>
+        </div>
+    </div>
+
+    <!-- ===== Проверка взрослого ===== -->
+    <div id="gate-modal" class="modal-backdrop hidden">
+        <form id="gate-form" class="modal-card narrow" role="dialog" aria-modal="true" aria-labelledby="gate-title" autocomplete="off">
+            <button type="button" data-close class="btn modal-close" aria-label="Закрыть">✕</button>
+            <h3 id="gate-title" class="modal-title">🔐 Раздел для взрослых</h3>
+            <label for="gate-input" class="gate-label">Сколько будет <strong id="gate-question"></strong>?</label>
+            <div class="input-row">
+                <input id="gate-input" class="text-input" type="text" inputmode="numeric" maxlength="5">
+                <button type="submit" class="btn btn-green">Войти</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ===== Панель родителя ===== -->
+    <div id="parent-modal" class="modal-backdrop hidden">
+        <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="parent-title">
+            <button type="button" data-close class="btn modal-close" aria-label="Закрыть">✕</button>
+            <h3 id="parent-title" class="modal-title" tabindex="-1">Панель родителя</h3>
+
+            <div class="parent-box">
+                <div class="parent-box-title">Последние 7 дней</div>
+                <div id="report-days" class="days-chart"></div>
+            </div>
+            <div class="parent-box">
+                <div class="parent-box-title">Таблица умножения: точность ответов</div>
+                <div id="report-heatmap" class="table-scroll"></div>
+                <div class="legend">
+                    <span><i class="cell-new"></i>ещё не было</span><span><i class="cell-weak"></i>трудно</span>
+                    <span><i class="cell-learning"></i>учится</span><span><i class="cell-strong"></i>знает</span>
+                </div>
+            </div>
+            <div class="parent-box">
+                <div class="parent-box-title">Что повторить в первую очередь</div>
+                <div id="report-weak" class="mistakes-list"></div>
+            </div>
+
+            <div class="parent-box">
+                <div class="parent-box-title">Настройки</div>
+                <label class="check-row"><input id="set-extra" type="checkbox"> Добавить таблицы на 2, 3 и 10</label>
+                <label class="check-row"><input id="set-speech" type="checkbox"> Озвучка английского</label>
+                <label class="check-row">Цель дня (верных ответов): <select id="set-goal" class="text-input"></select></label>
+            </div>
+
+            <details class="parent-box">
+                <summary class="parent-box-title">Словарь английского: <span id="dict-status"></span></summary>
+                <div class="grid-2">
+                    <a href="./koto_words_editor.html" target="_blank" rel="noopener" class="btn btn-soft">✏️ Редактор</a>
+                    <button id="btn-dict-a2" type="button" class="btn btn-blue">➕ Набор A2</button>
+                    <button id="btn-dict-import" type="button" class="btn btn-soft">📂 Импорт JSON</button>
+                    <button id="btn-dict-reset" type="button" class="btn btn-soft">↺ Базовый словарь</button>
+                </div>
+                <input id="dict-file-input" type="file" accept=".json,application/json" class="hidden" aria-label="Файл словаря">
+            </details>
+
+            <details class="parent-box">
+                <summary class="parent-box-title">Рыбки: <span id="parent-fish-now"></span></summary>
+                <div class="grid-3">
+                    <button type="button" data-add="50" class="btn parent-add-btn">+50 🐟</button>
+                    <button type="button" data-add="100" class="btn parent-add-btn">+100 🐟</button>
+                    <button type="button" data-add="500" class="btn parent-add-btn">+500 🐟</button>
+                </div>
+                <div class="input-row">
+                    <input id="parent-set-input" type="number" min="0" max="9999999" class="text-input" aria-label="Точный баланс">
+                    <button id="btn-parent-set" type="button" class="btn btn-blue">Установить баланс</button>
+                </div>
+            </details>
+
+            <details class="parent-box">
+                <summary class="parent-box-title">Перенос на другое устройство</summary>
+                <p class="muted small">Код содержит прогресс, статистику и свой словарь.</p>
+                <textarea id="parent-code" rows="3" class="text-input code-input" aria-label="Код переноса" spellcheck="false"></textarea>
+                <div class="grid-2">
+                    <button id="btn-parent-copy" type="button" class="btn btn-blue">📋 Скопировать код</button>
+                    <button id="btn-parent-import" type="button" class="btn btn-green">📥 Загрузить код</button>
+                </div>
+            </details>
+
+            <button id="btn-reset-ask" type="button" class="btn danger-btn">🗑️ Сбросить весь прогресс</button>
+        </div>
+    </div>
+
+    <!-- ===== Подтверждение ===== -->
+    <div id="confirm-modal" class="modal-backdrop hidden">
+        <div class="modal-card narrow" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+            <h3 id="confirm-title" class="modal-title"></h3>
+            <p id="confirm-message" class="muted"></p>
+            <div class="grid-2">
+                <button id="btn-confirm-cancel" type="button" data-close class="btn btn-soft">Отмена</button>
+                <button id="btn-confirm-yes" type="button" class="btn btn-red"></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <!-- build:js -->
+</body>
+</html>

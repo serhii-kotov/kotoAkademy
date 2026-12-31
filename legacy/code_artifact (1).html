@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кото-Академия: Редактор словаря</title>
+    <style>
+        :root {
+            --bg: #FFF8F0;
+            --card: #FFFFFF;
+            --border: #F0DCC6;
+            --text: #4A3B32;
+            --muted: #7D6658;
+            --accent: #FF8C42;
+            --accent-dark: #D66820;
+            --green: #10B981;
+            --green-dark: #047857;
+            --blue: #3B82F6;
+            --blue-dark: #1D4ED8;
+            --red: #EF4444;
+            --red-dark: #B91C1C;
+            --soft: #F6ECE1;
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(#F3E0C8 1.4px, transparent 1.4px),
+                radial-gradient(#F3E0C8 1.4px, var(--bg) 1.4px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Кнопки */
+        .btn {
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 9px 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.08s ease, filter 0.15s ease, background-color 0.15s ease;
+            user-select: none;
+        }
+        .btn:hover:not(:disabled) { filter: brightness(0.97); }
+        .btn:active:not(:disabled) { transform: translateY(2px); }
+        .btn:disabled { opacity: 0.5; cursor: default; }
+
+        .btn-accent {
+            background: linear-gradient(180deg, #FFA25E, var(--accent));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 0 var(--accent-dark);
+        }
+        .btn-accent:active:not(:disabled) { box-shadow: 0 1px 0 var(--accent-dark); }
+
+        .btn-green {
+            background: linear-gradient(180deg, #34D399, var(--green));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 0 var(--green-dark);
+        }
+        .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 var(--green-dark); }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #60A5FA, var(--blue));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 0 var(--blue-dark);
+        }
+        .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 var(--blue-dark); }
+
+        .btn-red {
+            background: linear-gradient(180deg, #F87171, var(--red));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 0 var(--red-dark);
+        }
+
+        .btn-soft {
+            background: var(--soft);
+            border-color: #E5D2BE;
+            color: #5C4334;
+        }
+
+        .btn-icon {
+            padding: 7px 10px;
+            min-width: 38px;
+            min-height: 38px;
+            font-size: 16px;
+            border-radius: 12px;
+        }
+
+        /* Поля ввода */
+        .input {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 13px;
+            border: 2px solid #E6D4C1;
+            background: #FFFDF9;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 700;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+        }
+        textarea.input {
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        /* Контейнер */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 16px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            box-shadow: 0 6px 20px rgba(92, 67, 52, 0.06);
+        }
+
+        /* Шапка */
+        .header-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: #FFF0DF;
+            border: 2px solid #F6C89F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+        .brand h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .stats-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+        .stat-pill {
+            background: #FFF6EB;
+            border: 1px solid #F1D8BE;
+            padding: 2px 9px;
+            border-radius: 99px;
+        }
+
+        .header-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Индикатор сохранения */
+        .save-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ECFDF5;
+            border: 1.5px solid #A7F3D0;
+            color: #065F46;
+            padding: 6px 11px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .storage-tag {
+            background: #fff;
+            border: 1px solid #A7F3D0;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 11px;
+        }
+        .storage-tag.err {
+            background: #FEF2F2;
+            border-color: #FCA5A5;
+            color: #B91C1C;
+        }
+
+        /* Подсказка file:// */
+        .file-notice {
+            background: #FFFBEB;
+            border: 2px solid #FDE68A;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #92400E;
+        }
+        .file-notice summary {
+            cursor: pointer;
+            font-weight: 900;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .file-notice summary::-webkit-details-marker { display: none; }
+        .file-notice p {
+            margin: 8px 0 0;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        /* Переключатель уровней */
+        .level-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .level-tab {
+            padding: 13px 14px;
+            border-radius: 18px;
+            background: #fff;
+            border: 2px solid var(--border);
+            justify-content: space-between;
+            text-align: left;
+            font-size: 15px;
+        }
+        .level-tab.active {
+            background: #FFF0DF;
+            border-color: var(--accent);
+            color: #9A4109;
+            box-shadow: 0 4px 0 var(--accent-dark);
+        }
+        .level-count {
+            background: #F4E9DD;
+            color: #6E5647;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+        .level-tab.active .level-count {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* Двухколоночный макет */
+        .workspace {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        /* Колонка тем */
+        .topics-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .topics-head h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 900;
+        }
+        .topics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .topic-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 10px 10px 10px 12px;
+            border-radius: 14px;
+            border: 2px solid #EFE2D2;
+            background: #FFFDF9;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .topic-item:hover { background: #FFF6EB; }
+        .topic-item.active {
+            background: #FFF0DF;
+            border-color: var(--accent);
+        }
+        .topic-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .topic-icon { font-size: 20px; flex-shrink: 0; }
+        .topic-name {
+            font-weight: 800;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .topic-badge {
+            background: #F4E9DD;
+            color: #6E5647;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 99px;
+            flex-shrink: 0;
+        }
+        .topic-item.active .topic-badge {
+            background: var(--accent);
+            color: #fff;
+        }
+        .topic-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .mini-btn {
+            border: 1px solid #E5D2BE;
+            background: #fff;
+            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 0;
+        }
+        .mini-btn:hover { background: #FFF3E5; }
+
+        /* Основная область темы */
+        .editor-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #F2E2D0;
+        }
+        .editor-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Форма быстрого добавления */
+        .quick-add {
+            background: #FFF9F2;
+            border: 2px solid #F2DEC6;
+            border-radius: 16px;
+            padding: 13px;
+            margin-bottom: 14px;
+        }
+        .quick-add-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 92px auto auto;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Блок пакетного добавления */
+        .bulk-box {
+            background: #F0F9FF;
+            border: 2px solid #BAE6FD;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .bulk-hint {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0369A1;
+            margin-bottom: 8px;
+        }
+        .bulk-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* Поиск */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .search-count {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        /* Список записей */
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .entry-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 2px solid #F2E4D4;
+            background: #FFFDFB;
+        }
+        .entry-row:hover { border-color: #E8CAA8; }
+        .entry-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        .entry-emoji {
+            font-size: 22px;
+            width: 32px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .entry-texts {
+            min-width: 0;
+            flex: 1;
+        }
+        .entry-en {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text);
+            word-break: break-word;
+        }
+        .entry-ru {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+            word-break: break-word;
+        }
+        .entry-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Встроенное редактирование строки */
+        .edit-inline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 78px auto auto;
+            gap: 8px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--muted);
+            font-weight: 700;
+            background: #FFFBF6;
+            border: 2px dashed #EBD8C3;
+            border-radius: 16px;
+        }
+
+        /* Модальные окна */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(35, 25, 18, 0.5);
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+        .modal-card {
+            background: #fff;
+            border: 3px solid var(--border);
+            border-radius: 22px;
+            padding: 20px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .modal-head h3 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 900;
+        }
+        .modal-foot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .emoji-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .emoji-pick {
+            border: 1.5px solid #E5D2BE;
+            background: #FFFDF9;
+            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .emoji-pick:hover { background: #FFF0DF; border-color: var(--accent); }
+
+        /* Тост */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4A3B32;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+            z-index: 100;
+            text-align: center;
+            max-width: 92vw;
+        }
+        .toast.show { opacity: 1; }
+
+        /* Адаптивность */
+        @media (max-width: 860px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+            .topics-list {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 6px;
+            }
+            .topic-item {
+                flex-shrink: 0;
+                min-width: 190px;
+            }
+            .quick-add-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .edit-inline-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .level-tabs {
+                grid-template-columns: 1fr;
+            }
+            .quick-add-grid, .edit-inline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ==================== ШАПКА ==================== -->
+        <header class="card header-card">
+            <div class="brand">
+                <div class="brand-logo">🐱</div>
+                <div>
+                    <h1>Кото-Академия: Редактор словаря</h1>
+                    <div id="global-stats" class="stats-line">
+                        <span class="stat-pill">Слова: 0</span>
+                        <span class="stat-pill">Словосочетания: 0</span>
+                        <span class="stat-pill">Предложения: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div id="save-status" class="save-status" title="Статус сохранения в localStorage и IndexedDB">
+                    <span id="save-text">✓ Сохранено</span>
+                    <span id="tag-ls" class="storage-tag">LS</span>
+                    <span id="tag-idb" class="storage-tag">IDB</span>
+                </div>
+                <button id="btn-export" type="button" class="btn btn-blue">📤 Экспорт JSON</button>
+                <button id="btn-import" type="button" class="btn btn-soft">📥 Импорт JSON</button>
+                <button id="btn-reset" type="button" class="btn" style="border-color:#FCA5A5; color:#B91C1C;">🔄 Сброс</button>
+            </div>
+        </header>
+
+        <!-- ==================== ПОДСКАЗКА ДЛЯ file:// ==================== -->
+        <details id="file-protocol-notice" class="file-notice hidden">
+            <summary>
+                <span>⚠️ Вы открыли файл локально (file://) — нажмите, чтобы прочитать важную подсказку</span>
+                <span style="font-size:12px; opacity:0.8;">▼</span>
+            </summary>
+            <p>
+                Некоторые браузеры изолируют <code>localStorage</code> и <code>IndexedDB</code> между разными локальными HTML-файлами.
+                Чтобы гарантированно перенести обновлённый словарь в основную игру «Кото-Академия» или на другое устройство, используйте кнопку
+                <strong>«Экспорт JSON» / «Импорт JSON»</strong>, либо открывайте оба файла с одного адреса (например, через <code>localhost</code> или GitHub Pages).
+            </p>
+        </details>
+
+        <!-- ==================== ПЕРЕКЛЮЧАТЕЛЬ 3 УРОВНЕЙ ==================== -->
+        <nav id="level-tabs" class="level-tabs" aria-label="Уровни сложности"></nav>
+
+        <!-- ==================== РАБОЧАЯ ОБЛАСТЬ ==================== -->
+        <div class="workspace">
+            <!-- Левая колонка: Темы -->
+            <aside class="card">
+                <div class="topics-head">
+                    <h2>Темы уровня</h2>
+                    <button id="btn-new-topic" type="button" class="btn btn-accent" style="padding:7px 11px; font-size:13px;">+ Новая тема</button>
+                </div>
+                <div id="topics-list" class="topics-list"></div>
+            </aside>
+
+            <!-- Правая колонка: Записи выбранной темы -->
+            <main class="card">
+                <div class="editor-top">
+                    <h2 id="active-topic-title" class="editor-title">Выберите тему</h2>
+                    <button id="btn-toggle-bulk" type="button" class="btn btn-soft">📋 Добавить списком</button>
+                </div>
+
+                <!-- Форма быстрого добавления одной записи -->
+                <form id="quick-add-form" class="quick-add">
+                    <div class="quick-add-grid">
+                        <input id="in-en" type="text" class="input" placeholder="Английский (EN), напр. I love you" autocomplete="off">
+                        <input id="in-ru" type="text" class="input" placeholder="Перевод (RU), напр. Я тебя люблю" autocomplete="off">
+                        <input id="in-emoji" type="text" class="input" placeholder="Эмодзи" maxlength="8" autocomplete="off" style="text-align:center;">
+                        <button id="btn-preview-speak" type="button" class="btn btn-blue btn-icon" title="Проверить произношение (en-US)">🔊</button>
+                        <button type="submit" class="btn btn-green">Добавить</button>
+                    </div>
+                </form>
+
+                <!-- Блок пакетного добавления списком -->
+                <div id="bulk-box" class="bulk-box hidden">
+                    <div class="bulk-hint">
+                        Вставьте строки в формате <code>word - перевод</code> или <code>phrase = перевод</code> (поддерживаются разделители: <code>-</code>, <code>—</code>, <code>=</code>, <code>;</code>, табуляция). Можно указать эмодзи в конце через ещё один разделитель.
+                    </div>
+                    <textarea id="bulk-textarea" rows="5" class="input" placeholder="sunny day - солнечный день&#10;I like to read = Мне нравится читать&#10;cat ; кот ; 🐱"></textarea>
+                    <div class="bulk-actions">
+                        <span id="bulk-report" style="font-size:13px; font-weight:800; color:#0369A1;"></span>
+                        <div style="display:flex; gap:8px;">
+                            <button id="btn-bulk-cancel" type="button" class="btn btn-soft">Скрыть</button>
+                            <button id="btn-bulk-add" type="button" class="btn btn-blue">Добавить все строки</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Поиск по теме -->
+                <div class="search-bar">
+                    <input id="in-search" type="search" class="input" placeholder="🔍 Поиск по английскому или русскому в этой теме...">
+                    <span id="search-count" class="search-count">0 записей</span>
+                </div>
+
+                <!-- Список записей -->
+                <div id="items-list" class="items-list"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛКА: СОЗДАНИЕ / ПЕРЕИМЕНОВАНИЕ ТЕМЫ ==================== -->
+    <div id="topic-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="topic-modal-title">Новая тема</h3>
+                <button id="btn-topic-modal-close" type="button" class="btn btn-soft btn-icon">✕</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">Название темы</label>
+                    <input id="topic-name-input" type="text" class="input" placeholder="Например: Спорт и игры">
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">Иконка (эмодзи)</label>
+                    <input id="topic-icon-input" type="text" class="input" placeholder="📚" maxlength="8">
+                    <div id="emoji-presets" class="emoji-presets"></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button id="btn-topic-cancel" type="button" class="btn btn-soft">Отмена</button>
+                <button id="btn-topic-save" type="button" class="btn btn-accent">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛКА: ИМПОРТ JSON ==================== -->
+    <div id="import-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>📥 Импорт словаря (JSON)</h3>
+                <button id="btn-import-close" type="button" class="btn btn-soft btn-icon">✕</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">Вариант 1: выберите файл .json</label>
+                    <input id="import-file-input" type="file" accept=".json,application/json" class="input" style="padding:8px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">Вариант 2: вставьте JSON-текст</label>
+                    <textarea id="import-textarea" rows="6" class="input" style="font-family:monospace; font-size:12px;" placeholder='{"version": 1, "levels": { ... }}'></textarea>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button id="btn-import-cancel" type="button" class="btn btn-soft">Отмена</button>
+                <button id="btn-import-apply" type="button" class="btn btn-green">Импортировать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛКА: ПОДТВЕРЖДЕНИЕ (УДАЛЕНИЕ / СБРОС) ==================== -->
+    <div id="confirm-modal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width:400px;">
+            <div class="modal-head">
+                <h3 id="confirm-title">Подтверждение</h3>
+                <button id="btn-confirm-close" type="button" class="btn btn-soft btn-icon">✕</button>
+            </div>
+            <p id="confirm-message" style="margin:0; font-weight:700; color:var(--muted); line-height:1.45;"></p>
+            <div class="modal-foot">
+                <button id="btn-confirm-cancel" type="button" class="btn btn-soft">Отмена</button>
+                <button id="btn-confirm-yes" type="button" class="btn btn-red">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =========================================================================
+           1. КОНСТАНТЫ ХРАНИЛИЩА И СТАРТОВАЯ БАЗА ПО УМОЛЧАНИЮ
+           ========================================================================= */
+        const LS_KEY = 'koto_academy_custom_en_v1';
+        const IDB_NAME = 'KotoAcademyDB';
+        const IDB_VERSION = 1;
+        const IDB_STORE = 'kv';
+        const IDB_KEY = 'custom_en_v1';
+
+        const EMOJI_PRESETS = ['🐾', '🍎', '🎨', '🎒', '✨', '🏃', '❤️', '☀️', '⚽', '🎵', '🌍', '🚀', '📚', '🐱'];
+
+        function createDefaultDB() {
+            return {
+                version: 1,
+                updatedAt: Date.now(),
+                levels: {
+                    '1': {
+                        title: 'Слова',
+                        topics: [
+                            {
+                                id: 'animals', name: 'Животные', icon: '🐾',
+                                items: [
+                                    { en: 'cat', ru: 'кот', emoji: '🐱' },
+                                    { en: 'dog', ru: 'собака', emoji: '🐶' },
+                                    { en: 'fox', ru: 'лиса', emoji: '🦊' },
+                                    { en: 'bear', ru: 'медведь', emoji: '🐻' },
+                                    { en: 'rabbit', ru: 'кролик', emoji: '🐰' },
+                                    { en: 'tiger', ru: 'тигр', emoji: '🐯' },
+                                    { en: 'elephant', ru: 'слон', emoji: '🐘' },
+                                    { en: 'monkey', ru: 'обезьяна', emoji: '🐵' },
+                                    { en: 'frog', ru: 'лягушка', emoji: '🐸' },
+                                    { en: 'fish', ru: 'рыба', emoji: '🐟' }
+                                ]
+                            },
+                            {
+                                id: 'food', name: 'Еда', icon: '🍎',
+                                items: [
+                                    { en: 'apple', ru: 'яблоко', emoji: '🍎' },
+                                    { en: 'bread', ru: 'хлеб', emoji: '🍞' },
+                                    { en: 'cheese', ru: 'сыр', emoji: '🧀' },
+                                    { en: 'milk', ru: 'молоко', emoji: '🥛' },
+                                    { en: 'banana', ru: 'банан', emoji: '🍌' },
+                                    { en: 'cake', ru: 'торт', emoji: '🎂' },
+                                    { en: 'pizza', ru: 'пицца', emoji: '🍕' },
+                                    { en: 'juice', ru: 'сок', emoji: '🧃' }
+                                ]
+                            },
+                            {
+                                id: 'colors_numbers', name: 'Цвета и числа', icon: '🎨',
+                                items: [
+                                    { en: 'red', ru: 'красный', emoji: '🔴' },
+                                    { en: 'blue', ru: 'синий', emoji: '🔵' },
+                                    { en: 'green', ru: 'зелёный', emoji: '🟢' },
+                                    { en: 'yellow', ru: 'жёлтый', emoji: '🟡' },
+                                    { en: 'five', ru: 'пять', emoji: '5️⃣' },
+                                    { en: 'seven', ru: 'семь', emoji: '7️⃣' },
+                                    { en: 'eight', ru: 'восемь', emoji: '8️⃣' },
+                                    { en: 'ten', ru: 'десять', emoji: '🔟' }
+                                ]
+                            },
+                            {
+                                id: 'school_home', name: 'Школа и дом', icon: '🎒',
+                                items: [
+                                    { en: 'book', ru: 'книга', emoji: '📖' },
+                                    { en: 'pen', ru: 'ручка', emoji: '🖊️' },
+                                    { en: 'pencil', ru: 'карандаш', emoji: '✏️' },
+                                    { en: 'bag', ru: 'рюкзак', emoji: '🎒' },
+                                    { en: 'house', ru: 'дом', emoji: '🏠' },
+                                    { en: 'room', ru: 'комната', emoji: '🚪' },
+                                    { en: 'table', ru: 'стол', emoji: '🪑' },
+                                    { en: 'window', ru: 'окно', emoji: '🪟' }
+                                ]
+                            }
+                        ]
+                    },
+                    '2': {
+                        title: 'Словосочетания',
+                        topics: [
+                            {
+                                id: 'description', name: 'Описание', icon: '✨',
+                                items: [
+                                    { en: 'big dog', ru: 'большая собака', emoji: '🐶' },
+                                    { en: 'red apple', ru: 'красное яблоко', emoji: '🍎' },
+                                    { en: 'funny cat', ru: 'весёлый кот', emoji: '🐱' },
+                                    { en: 'sunny day', ru: 'солнечный день', emoji: '☀️' },
+                                    { en: 'blue sky', ru: 'голубое небо', emoji: '☁️' },
+                                    { en: 'green tree', ru: 'зелёное дерево', emoji: '🌳' },
+                                    { en: 'warm milk', ru: 'тёплое молоко', emoji: '🥛' },
+                                    { en: 'sweet cake', ru: 'сладкий торт', emoji: '🎂' }
+                                ]
+                            },
+                            {
+                                id: 'actions', name: 'Действия', icon: '🏃',
+                                items: [
+                                    { en: 'play football', ru: 'играть в футбол', emoji: '⚽' },
+                                    { en: 'read a book', ru: 'читать книгу', emoji: '📖' },
+                                    { en: 'drink milk', ru: 'пить молоко', emoji: '🥛' },
+                                    { en: 'play tennis', ru: 'играть в теннис', emoji: '🎾' },
+                                    { en: 'ride a bike', ru: 'кататься на велосипеде', emoji: '🚲' },
+                                    { en: 'draw a cat', ru: 'рисовать кота', emoji: '🎨' },
+                                    { en: 'go to school', ru: 'идти в школу', emoji: '🏫' },
+                                    { en: 'do homework', ru: 'делать уроки', emoji: '📝' }
+                                ]
+                            }
+                        ]
+                    },
+                    '3': {
+                        title: 'Предложения',
+                        topics: [
+                            {
+                                id: 'about_hobby', name: 'О себе и хобби', icon: '❤️',
+                                items: [
+                                    { en: 'I love you', ru: 'Я тебя люблю', emoji: '❤️' },
+                                    { en: 'I like to play tennis', ru: 'Мне нравится играть в теннис', emoji: '🎾' },
+                                    { en: 'I have a cat', ru: 'У меня есть кот', emoji: '🐱' },
+                                    { en: 'I am very happy', ru: 'Я очень счастлив', emoji: '😊' },
+                                    { en: 'I like to read books', ru: 'Мне нравится читать книги', emoji: '📚' },
+                                    { en: 'I can swim well', ru: 'Я умею хорошо плавать', emoji: '🏊' },
+                                    { en: 'You are my best friend', ru: 'Ты мой лучший друг', emoji: '🤝' },
+                                    { en: 'I love my family', ru: 'Я люблю свою семью', emoji: '👨‍👩‍👧' }
+                                ]
+                            },
+                            {
+                                id: 'every_day', name: 'Каждый день', icon: '☀️',
+                                items: [
+                                    { en: 'We go to school', ru: 'Мы идём в школу', emoji: '🏫' },
+                                    { en: 'I do my homework', ru: 'Я делаю домашнюю работу', emoji: '📝' },
+                                    { en: 'She eats an apple', ru: 'Она ест яблоко', emoji: '🍎' },
+                                    { en: 'He drinks warm milk', ru: 'Он пьёт тёплое молоко', emoji: '🥛' },
+                                    { en: 'The sun is bright', ru: 'Солнце яркое', emoji: '☀️' },
+                                    { en: 'We play in the park', ru: 'Мы играем в парке', emoji: '🌳' },
+                                    { en: 'I wake up at seven', ru: 'Я просыпаюсь в семь', emoji: '⏰' },
+                                    { en: 'I sleep in my bed', ru: 'Я сплю в своей кровати', emoji: '🛏️' }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            };
+        }
+
+        /* =========================================================================
+           2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+           ========================================================================= */
+        const state = {
+            db: createDefaultDB(),
+            activeLevel: '1',
+            activeTopicId: 'animals',
+            searchQuery: '',
+            editingIndex: -1,
+            topicModalMode: 'new', // 'new' | 'rename'
+            topicModalTargetId: null,
+            confirmAction: null,
+            lsOk: false,
+            idbOk: false
+        };
+
+        const $ = (id) => document.getElementById(id);
+
+        /* =========================================================================
+           3. ХРАНИЛИЩЕ (localStorage + IndexedDB)
+           ========================================================================= */
+        function openIDB() {
+            return new Promise((resolve, reject) => {
+                try {
+                    if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+                    const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
+        async function writeIDB(data) {
+            try {
+                const db = await openIDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put(data, IDB_KEY);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+                db.close();
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function readIDB() {
+            try {
+                const db = await openIDB();
+                const res = await new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+                db.close();
+                return res;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function isValidDB(obj) {
+            if (!obj || typeof obj !== 'object' || !obj.levels) return false;
+            return ['1', '2', '3'].every(k => obj.levels[k] && Array.isArray(obj.levels[k].topics));
+        }
+
+        function updateSaveIndicator(saving) {
+            const text = $('save-text');
+            const tagLs = $('tag-ls');
+            const tagIdb = $('tag-idb');
+            text.textContent = saving ? '⏳ Сохранение...' : '✓ Сохранено';
+            tagLs.textContent = state.lsOk ? 'LS ✓' : 'LS ✕';
+            tagLs.classList.toggle('err', !state.lsOk);
+            tagIdb.textContent = state.idbOk ? 'IDB ✓' : 'IDB ✕';
+            tagIdb.classList.toggle('err', !state.idbOk);
+        }
+
+        async function saveDB() {
+            state.db.updatedAt = Date.now();
+            updateSaveIndicator(true);
+
+            try {
+                localStorage.setItem(LS_KEY, JSON.stringify(state.db));
+                state.lsOk = true;
+            } catch (err) {
+                state.lsOk = false;
+            }
+
+            state.idbOk = await writeIDB(state.db);
+            updateSaveIndicator(false);
+        }
+
+        async function loadDB() {
+            let lsData = null;
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (isValidDB(parsed)) lsData = parsed;
+                }
+            } catch (err) {}
+
+            const idbRaw = await readIDB();
+            const idbData = isValidDB(idbRaw) ? idbRaw : null;
+
+            if (lsData && idbData) {
+                state.db = (idbData.updatedAt || 0) > (lsData.updatedAt || 0) ? idbData : lsData;
+            } else if (lsData) {
+                state.db = lsData;
+            } else if (idbData) {
+                state.db = idbData;
+            } else {
+                state.db = createDefaultDB();
+            }
+
+            ensureValidSelection();
+            await saveDB();
+        }
+
+        /* =========================================================================
+           4. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И ОЗВУЧКА
+           ========================================================================= */
+        function speakEN(text) {
+            const clean = String(text || '').trim();
+            if (!clean) {
+                showToast('Сначала введите английский текст');
+                return;
+            }
+            try {
+                if (!('speechSynthesis' in window)) {
+                    showToast('Озвучка не поддерживается этим браузером');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(clean);
+                u.lang = 'en-US';
+                u.rate = 0.88;
+                window.speechSynthesis.speak(u);
+            } catch (err) {
+                showToast('Не удалось воспроизвести звук');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = $('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getActiveLevelObj() {
+            return state.db.levels[state.activeLevel];
+        }
+
+        function getActiveTopic() {
+            const lvl = getActiveLevelObj();
+            return lvl.topics.find(t => t.id === state.activeTopicId) || null;
+        }
+
+        function ensureValidSelection() {
+            const lvl = getActiveLevelObj();
+            if (!lvl.topics.some(t => t.id === state.activeTopicId)) {
+                state.activeTopicId = lvl.topics.length ? lvl.topics[0].id : null;
+            }
+            state.editingIndex = -1;
+        }
+
+        function countLevelItems(levelKey) {
+            return state.db.levels[levelKey].topics.reduce((sum, t) => sum + t.items.length, 0);
+        }
+
+        /* =========================================================================
+           5. ОТРИСОВКА ИНТЕРФЕЙСА
+           ========================================================================= */
+        function renderAll() {
+            ensureValidSelection();
+            renderStats();
+            renderLevelTabs();
+            renderTopicsList();
+            renderTopicEditor();
+        }
+
+        function renderStats() {
+            const c1 = countLevelItems('1');
+            const c2 = countLevelItems('2');
+            const c3 = countLevelItems('3');
+            $('global-stats').innerHTML = `
+                <span class="stat-pill">Слова: <strong>${c1}</strong></span>
+                <span class="stat-pill">Словосочетания: <strong>${c2}</strong></span>
+                <span class="stat-pill">Предложения: <strong>${c3}</strong></span>
+                <span class="stat-pill">Всего: <strong>${c1 + c2 + c3}</strong></span>
+            `;
+        }
+
+        function renderLevelTabs() {
+            const defs = [
+                { key: '1', label: 'Уровень 1: Слова', icon: '🌱' },
+                { key: '2', label: 'Уровень 2: Словосочетания', icon: '⭐' },
+                { key: '3', label: 'Уровень 3: Предложения', icon: '🚀' }
+            ];
+            $('level-tabs').innerHTML = defs.map(d => {
+                const active = state.activeLevel === d.key;
+                const cnt = countLevelItems(d.key);
+                return `
+                    <button type="button" data-level="${d.key}" class="btn level-tab ${active ? 'active' : ''}">
+                        <span>${d.icon} ${d.label}</span>
+                        <span class="level-count">${cnt}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderTopicsList() {
+            const lvl = getActiveLevelObj();
+            const box = $('topics-list');
+            if (!lvl.topics.length) {
+                box.innerHTML = `<div class="empty-state" style="padding:16px;">Нет тем.<br>Нажмите «+ Новая тема»</div>`;
+                return;
+            }
+            box.innerHTML = lvl.topics.map(t => {
+                const active = t.id === state.activeTopicId;
+                return `
+                    <div data-topic-id="${escapeHTML(t.id)}" class="topic-item ${active ? 'active' : ''}">
+                        <div class="topic-main">
+                            <span class="topic-icon">${escapeHTML(t.icon || '📚')}</span>
+                            <span class="topic-name" title="${escapeHTML(t.name)}">${escapeHTML(t.name)}</span>
+                            <span class="topic-badge">${t.items.length}</span>
+                        </div>
+                        <div class="topic-actions">
+                            <button type="button" data-topic-rename="${escapeHTML(t.id)}" class="mini-btn" title="Переименовать тему">✏️</button>
+                            <button type="button" data-topic-delete="${escapeHTML(t.id)}" class="mini-btn" title="Удалить тему">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTopicEditor() {
+            const topic = getActiveTopic();
+            const form = $('quick-add-form');
+            const listBox = $('items-list');
+
+            if (!topic) {
+                $('active-topic-title').innerHTML = '<span>📂</span><span>Создайте или выберите тему</span>';
+                form.classList.add('hidden');
+                $('search-count').textContent = '0 записей';
+                listBox.innerHTML = `<div class="empty-state">На этом уровне пока нет тем. Нажмите <strong>«+ Новая тема»</strong> слева.</div>`;
+                return;
+            }
+
+            form.classList.remove('hidden');
+            $('active-topic-title').innerHTML = `<span>${escapeHTML(topic.icon || '📚')}</span><span>${escapeHTML(topic.name)}</span>`;
+
+            const q = state.searchQuery.trim().toLowerCase();
+            const indexed = topic.items.map((item, idx) => ({ item, idx }));
+            const filtered = q
+                ? indexed.filter(({ item }) =>
+                    item.en.toLowerCase().includes(q) || item.ru.toLowerCase().includes(q)
+                )
+                : indexed;
+
+            $('search-count').textContent = q
+                ? `Найдено: ${filtered.length} из ${topic.items.length}`
+                : `Записей: ${topic.items.length}`;
+
+            if (!filtered.length) {
+                listBox.innerHTML = `<div class="empty-state">${q ? 'По вашему запросу ничего не найдено.' : 'В этой теме пока пусто. Добавьте первую запись выше!'}</div>`;
+                return;
+            }
+
+            listBox.innerHTML = filtered.map(({ item, idx }) => {
+                if (state.editingIndex === idx) {
+                    return `
+                        <div class="entry-row" style="background:#FFF8EE; border-color:var(--accent);">
+                            <div class="edit-inline-grid">
+                                <input id="edit-en" type="text" class="input" value="${escapeHTML(item.en)}" placeholder="Английский (EN)">
+                                <input id="edit-ru" type="text" class="input" value="${escapeHTML(item.ru)}" placeholder="Перевод (RU)">
+                                <input id="edit-emoji" type="text" class="input" value="${escapeHTML(item.emoji || '')}" placeholder="Эмодзи" maxlength="8" style="text-align:center;">
+                                <button type="button" data-save-edit="${idx}" class="btn btn-green" style="padding:9px 12px;">✓ Сохранить</button>
+                                <button type="button" data-cancel-edit="1" class="btn btn-soft" style="padding:9px 12px;">Отмена</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="entry-row">
+                        <div class="entry-info">
+                            <div class="entry-emoji">${escapeHTML(item.emoji || '📝')}</div>
+                            <div class="entry-texts">
+                                <div class="entry-en">${escapeHTML(item.en)}</div>
+                                <div class="entry-ru">${escapeHTML(item.ru)}</div>
+                            </div>
+                        </div>
+                        <div class="entry-actions">
+                            <button type="button" data-speak-idx="${idx}" class="btn btn-soft btn-icon" title="Озвучить на английском">🔊</button>
+                            <button type="button" data-edit-idx="${idx}" class="btn btn-soft btn-icon" title="Редактировать">✏️</button>
+                            <button type="button" data-del-idx="${idx}" class="btn btn-soft btn-icon" title="Удалить">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================================
+           6. МОДАЛЬНЫЕ ОКНА (ТЕМА, ИМПОРТ, ПОДТВЕРЖДЕНИЕ)
+           ========================================================================= */
+        function openTopicModal(mode, topicId) {
+            state.topicModalMode = mode;
+            state.topicModalTargetId = topicId || null;
+
+            if (mode === 'rename') {
+                const t = getActiveLevelObj().topics.find(x => x.id === topicId);
+                if (!t) return;
+                $('topic-modal-title').textContent = 'Переименовать тему';
+                $('topic-name-input').value = t.name;
+                $('topic-icon-input').value = t.icon || '📚';
+            } else {
+                $('topic-modal-title').textContent = 'Новая тема';
+                $('topic-name-input').value = '';
+                $('topic-icon-input').value = '📚';
+            }
+
+            $('topic-modal').classList.remove('hidden');
+            $('topic-name-input').focus();
+        }
+
+        function closeTopicModal() {
+            $('topic-modal').classList.add('hidden');
+        }
+
+        function openConfirm(title, message, onConfirm) {
+            $('confirm-title').textContent = title;
+            $('confirm-message').textContent = message;
+            state.confirmAction = onConfirm;
+            $('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirm() {
+            state.confirmAction = null;
+            $('confirm-modal').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           7. ПАКЕТНОЕ ДОБАВЛЕНИЕ СПИСКОМ
+           ========================================================================= */
+        function parseBulkLines(rawText) {
+            const lines = rawText.split(/\r?\n/);
+            const parsed = [];
+            for (const raw of lines) {
+                const line = raw.trim();
+                if (!line) continue;
+                // Поддержка разделителей: табуляция, ;, =, —, – или " - " / "-"
+                let parts = null;
+                if (line.includes('\t')) parts = line.split('\t');
+                else if (line.includes(';')) parts = line.split(';');
+                else if (line.includes('=')) parts = line.split('=');
+                else if (line.includes('—')) parts = line.split('—');
+                else if (line.includes('–')) parts = line.split('–');
+                else if (line.includes(' - ')) parts = line.split(' - ');
+                else if (line.includes('-')) {
+                    const idx = line.indexOf('-');
+                    parts = [line.slice(0, idx), line.slice(idx + 1)];
+                }
+
+                if (!parts || parts.length < 2) continue;
+                const en = parts[0].trim();
+                const ru = parts[1].trim();
+                const emoji = parts[2] ? parts[2].trim().slice(0, 8) : '';
+                if (en && ru) parsed.push({ en, ru, emoji });
+            }
+            return parsed;
+        }
+
+        /* =========================================================================
+           8. ПРИВЯЗКА СОБЫТИЙ
+           ========================================================================= */
+        function bindEvents() {
+            // Пресеты эмодзи в модалке темы
+            $('emoji-presets').innerHTML = EMOJI_PRESETS.map(e =>
+                `<button type="button" data-pick-emoji="${e}" class="emoji-pick">${e}</button>`
+            ).join('');
+            $('emoji-presets').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-pick-emoji]');
+                if (btn) $('topic-icon-input').value = btn.dataset.pickEmoji;
+            });
+
+            // Переключатель уровней
+            $('level-tabs').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-level]');
+                if (!btn) return;
+                state.activeLevel = btn.dataset.level;
+                state.searchQuery = '';
+                $('in-search').value = '';
+                state.editingIndex = -1;
+                ensureValidSelection();
+                renderAll();
+            });
+
+            // Список тем (выбор, переименование, удаление)
+            $('topics-list').addEventListener('click', (e) => {
+                const renBtn = e.target.closest('[data-topic-rename]');
+                if (renBtn) {
+                    e.stopPropagation();
+                    openTopicModal('rename', renBtn.dataset.topicRename);
+                    return;
+                }
+                const delBtn = e.target.closest('[data-topic-delete]');
+                if (delBtn) {
+                    e.stopPropagation();
+                    const id = delBtn.dataset.topicDelete;
+                    const t = getActiveLevelObj().topics.find(x => x.id === id);
+                    if (!t) return;
+                    openConfirm(
+                        'Удалить тему?',
+                        `Тема «${t.name}» (${t.items.length} записей) будет удалена безвозвратно.`,
+                        async () => {
+                            const lvl = getActiveLevelObj();
+                            lvl.topics = lvl.topics.filter(x => x.id !== id);
+                            await saveDB();
+                            renderAll();
+                            showToast(`Тема «${t.name}» удалена`);
+                        }
+                    );
+                    return;
+                }
+                const item = e.target.closest('[data-topic-id]');
+                if (item) {
+                    state.activeTopicId = item.dataset.topicId;
+                    state.searchQuery = '';
+                    $('in-search').value = '';
+                    state.editingIndex = -1;
+                    renderTopicsList();
+                    renderTopicEditor();
+                }
+            });
+
+            // Новая тема
+            $('btn-new-topic').addEventListener('click', () => openTopicModal('new'));
+            $('btn-topic-modal-close').addEventListener('click', closeTopicModal);
+            $('btn-topic-cancel').addEventListener('click', closeTopicModal);
+            $('topic-modal').addEventListener('click', (e) => { if (e.target.id === 'topic-modal') closeTopicModal(); });
+
+            $('btn-topic-save').addEventListener('click', async () => {
+                const name = $('topic-name-input').value.trim();
+                const icon = $('topic-icon-input').value.trim() || '📚';
+                if (!name) {
+                    showToast('Введите название темы');
+                    return;
+                }
+                const lvl = getActiveLevelObj();
+                if (state.topicModalMode === 'rename') {
+                    const t = lvl.topics.find(x => x.id === state.topicModalTargetId);
+                    if (t) {
+                        t.name = name;
+                        t.icon = icon;
+                    }
+                    showToast('Тема переименована');
+                } else {
+                    const newId = 'topic_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+                    lvl.topics.push({ id: newId, name, icon, items: [] });
+                    state.activeTopicId = newId;
+                    showToast(`Тема «${name}» создана`);
+                }
+                closeTopicModal();
+                await saveDB();
+                renderAll();
+            });
+
+            // Быстрое добавление одной записи
+            $('btn-preview-speak').addEventListener('click', () => speakEN($('in-en').value));
+
+            $('quick-add-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const topic = getActiveTopic();
+                if (!topic) return;
+                const en = $('in-en').value.trim();
+                const ru = $('in-ru').value.trim();
+                const emoji = $('in-emoji').value.trim();
+
+                if (!en || !ru) {
+                    showToast('Заполните оба поля: Английский и Перевод');
+                    return;
+                }
+                const dup = topic.items.some(it => it.en.toLowerCase() === en.toLowerCase());
+                if (dup) {
+                    showToast('Такая запись уже есть в этой теме');
+                    return;
+                }
+
+                topic.items.unshift({ en, ru, emoji });
+                $('in-en').value = '';
+                $('in-ru').value = '';
+                $('in-emoji').value = '';
+                $('in-en').focus();
+                await saveDB();
+                renderAll();
+                showToast(`Добавлено: ${en}`);
+            });
+
+            // Пакетное добавление списком
+            $('btn-toggle-bulk').addEventListener('click', () => {
+                $('bulk-box').classList.toggle('hidden');
+                $('bulk-report').textContent = '';
+            });
+            $('btn-bulk-cancel').addEventListener('click', () => $('bulk-box').classList.add('hidden'));
+
+            $('btn-bulk-add').addEventListener('click', async () => {
+                const topic = getActiveTopic();
+                if (!topic) return;
+                const raw = $('bulk-textarea').value;
+                const parsed = parseBulkLines(raw);
+                if (!parsed.length) {
+                    $('bulk-report').textContent = 'Не найдено ни одной корректной строки.';
+                    return;
+                }
+                const existing = new Set(topic.items.map(it => it.en.toLowerCase()));
+                let added = 0;
+                let skipped = 0;
+                for (const entry of parsed) {
+                    const key = entry.en.toLowerCase();
+                    if (existing.has(key)) {
+                        skipped++;
+                    } else {
+                        existing.add(key);
+                        topic.items.push(entry);
+                        added++;
+                    }
+                }
+                $('bulk-textarea').value = '';
+                $('bulk-report').textContent = `Добавлено: ${added}, пропущено дубликатов: ${skipped}`;
+                if (added > 0) {
+                    await saveDB();
+                    renderAll();
+                }
+                showToast(`Готово! Добавлено: ${added}, дубликатов: ${skipped}`);
+            });
+
+            // Поиск
+            $('in-search').addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                state.editingIndex = -1;
+                renderTopicEditor();
+            });
+
+            // Действия со строками записей
+            $('items-list').addEventListener('click', async (e) => {
+                const topic = getActiveTopic();
+                if (!topic) return;
+
+                const spBtn = e.target.closest('[data-speak-idx]');
+                if (spBtn) {
+                    const item = topic.items[Number(spBtn.dataset.speakIdx)];
+                    if (item) speakEN(item.en);
+                    return;
+                }
+
+                const editBtn = e.target.closest('[data-edit-idx]');
+                if (editBtn) {
+                    state.editingIndex = Number(editBtn.dataset.editIdx);
+                    renderTopicEditor();
+                    const inp = $('edit-en');
+                    if (inp) inp.focus();
+                    return;
+                }
+
+                const cancelBtn = e.target.closest('[data-cancel-edit]');
+                if (cancelBtn) {
+                    state.editingIndex = -1;
+                    renderTopicEditor();
+                    return;
+                }
+
+                const saveBtn = e.target.closest('[data-save-edit]');
+                if (saveBtn) {
+                    const idx = Number(saveBtn.dataset.saveEdit);
+                    const en = $('edit-en').value.trim();
+                    const ru = $('edit-ru').value.trim();
+                    const emoji = $('edit-emoji').value.trim();
+                    if (!en || !ru) {
+                        showToast('Поля EN и RU не могут быть пустыми');
+                        return;
+                    }
+                    topic.items[idx] = { en, ru, emoji };
+                    state.editingIndex = -1;
+                    await saveDB();
+                    renderAll();
+                    showToast('Запись обновлена');
+                    return;
+                }
+
+                const delBtn = e.target.closest('[data-del-idx]');
+                if (delBtn) {
+                    const idx = Number(delBtn.dataset.delIdx);
+                    const removed = topic.items.splice(idx, 1)[0];
+                    if (state.editingIndex === idx) state.editingIndex = -1;
+                    await saveDB();
+                    renderAll();
+                    if (removed) showToast(`Удалено: ${removed.en}`);
+                }
+            });
+
+            // Экспорт JSON
+            $('btn-export').addEventListener('click', () => {
+                try {
+                    const blob = new Blob([JSON.stringify(state.db, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'koto_academy_dictionary.json';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast('Словарь экспортирован в JSON 📤');
+                } catch (err) {
+                    showToast('Ошибка при экспорте файла');
+                }
+            });
+
+            // Импорт JSON
+            $('btn-import').addEventListener('click', () => {
+                $('import-file-input').value = '';
+                $('import-textarea').value = '';
+                $('import-modal').classList.remove('hidden');
+            });
+            $('btn-import-close').addEventListener('click', () => $('import-modal').classList.add('hidden'));
+            $('btn-import-cancel').addEventListener('click', () => $('import-modal').classList.add('hidden'));
+            $('import-modal').addEventListener('click', (e) => { if (e.target.id === 'import-modal') $('import-modal').classList.add('hidden'); });
+
+            $('import-file-input').addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => { $('import-textarea').value = String(reader.result || ''); };
+                reader.readAsText(file);
+            });
+
+            $('btn-import-apply').addEventListener('click', async () => {
+                try {
+                    const raw = $('import-textarea').value.trim();
+                    if (!raw) {
+                        showToast('Выберите файл или вставьте JSON');
+                        return;
+                    }
+                    const parsed = JSON.parse(raw);
+                    if (!isValidDB(parsed)) throw new Error('Invalid format');
+                    state.db = parsed;
+                    state.db.version = 1;
+                    $('import-modal').classList.add('hidden');
+                    await saveDB();
+                    renderAll();
+                    showToast('Словарь успешно импортирован! 🎉');
+                } catch (err) {
+                    showToast('Ошибка: неверный формат JSON');
+                }
+            });
+
+            // Сброс к базовому словарю
+            $('btn-reset').addEventListener('click', () => {
+                openConfirm(
+                    'Сбросить к базовому словарю?',
+                    'Все ваши добавленные слова, фразы и темы будут заменены на стартовый словарь по умолчанию.',
+                    async () => {
+                        state.db = createDefaultDB();
+                        state.activeLevel = '1';
+                        state.activeTopicId = 'animals';
+                        state.searchQuery = '';
+                        $('in-search').value = '';
+                        await saveDB();
+                        renderAll();
+                        showToast('Базовый словарь восстановлен');
+                    }
+                );
+            });
+
+            // Модалка подтверждения
+            $('btn-confirm-close').addEventListener('click', closeConfirm);
+            $('btn-confirm-cancel').addEventListener('click', closeConfirm);
+            $('confirm-modal').addEventListener('click', (e) => { if (e.target.id === 'confirm-modal') closeConfirm(); });
+            $('btn-confirm-yes').addEventListener('click', async () => {
+                const fn = state.confirmAction;
+                closeConfirm();
+                if (typeof fn === 'function') await fn();
+            });
+        }
+
+        /* =========================================================================
+           9. ЗАПУСК
+           ========================================================================= */
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.location.protocol === 'file:') {
+                $('file-protocol-notice').classList.remove('hidden');
+            }
+            bindEvents();
+            await loadDB();
+            renderAll();
+        });
+    })();
+    </script>
+</body>
+</html>
