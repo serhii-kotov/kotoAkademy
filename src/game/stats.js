@@ -2,7 +2,8 @@
 const DAY_MS = 86400000;
 const BOX_DAYS = [0, 0, 1, 3, 7, 21];
 const MAX_BOX = BOX_DAYS.length - 1;
-const KEEP_DAYS = 60;
+// По этим записям считается и серия дней, поэтому запас большой.
+const KEEP_DAYS = 1000;
 
 export const DAILY_BONUS = 20;
 export const mathKey = (a, b) => `m:${Math.min(a, b)}x${Math.max(a, b)}`;
@@ -25,7 +26,8 @@ const isDue = (entry, now) => now - entry.t >= BOX_DAYS[entry.b] * DAY_MS;
 export function recordItem(items, key, ok, now) {
     const entry = items[key] || { n: 0, c: 0, b: 0, t: 0 };
     // Ступень растёт только в срок, иначе её можно «накрутить» за один день.
-    const box = ok ? (isDue(entry, now) ? Math.min(MAX_BOX, entry.b + 1) : entry.b) : Math.max(0, entry.b - 2);
+    const box = ok ? (isDue(entry, now) ? Math.min(MAX_BOX, entry.b + 1) : entry.b) : (entry.b > 2 ? 1 : 0);
+    // После ошибки ступень не выше первой, поэтому забытое задание снова появится сразу.
     // Ранний верный ответ не сдвигает срок повторения.
     const time = ok && !isDue(entry, now) ? entry.t : now;
     items[key] = { n: entry.n + 1, c: entry.c + (ok ? 1 : 0), b: box, t: time };

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LEVELS, countItems, parseDictionary, resolveDictionary, topicsOf } from '../src/shared/dictionary.js';
+import { LEVELS, countItems, mergeDictionaries, parseDictionary, resolveDictionary, topicsOf } from '../src/shared/dictionary.js';
 import { ALL_TABLES, BASE_TABLES, EN_MODES, MATH_MODES, buildEnRound, buildMathRound, createEnTask, createMathTask, rebuildTask } from '../src/game/tasks.js';
-import { goalStreak, mathKey, pickByWeakness, recordDay, recordItem } from '../src/game/stats.js';
+import { goalStreak, mathKey, pickByWeakness, recordDay, recordItem, weakest, weightOf } from '../src/game/stats.js';
 import { decodeTransfer, encodeTransfer, normalizeProgress } from '../src/game/progress.js';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url)));
@@ -30,6 +30,12 @@ test('dictionary: v2 is authoritative, v1 is merged with defaults, garbage falls
     const v1 = resolveDictionary({ ...stored, version: 1 }, defaults).dict;
     assert.deepEqual(topicIds(v1, 'words'), [...topicIds(defaults, 'words'), 't']);
     assert.deepEqual(resolveDictionary({ nope: true }, defaults), { dict: defaults, isCustom: false });
+});
+
+test('dictionary: importing topics without ids does not replace other topics', () => {
+    const topic = (name) => parseDictionary({ words: [{ name, items: [{ en: name, ru: name }] }] }).dict;
+    const merged = mergeDictionaries(mergeDictionaries(topic('Sport'), topic('School')), topic('Sport'));
+    assert.deepEqual(topicsOf(merged, 'words').map((t) => t.name), ['Sport', 'School']);
 });
 
 test('built-in data has no ambiguous translations within a level', () => {
@@ -114,6 +120,15 @@ test('stats: steps grow only when due, mistakes lower them', () => {
     assert.deepEqual([items.k.n, items.k.c, items.k.b], [8, 7, 1]);
 });
 
+test('stats: a forgotten item comes back at once, whatever its step was', () => {
+    for (let b = 0; b <= 5; b++) {
+        const items = { k: { n: 9, c: 9, b, t: NOW - 30 * DAY } };
+        recordItem(items, 'k', false, NOW);
+        assert.ok(weightOf(items.k, NOW + 1000) > 4, `step ${b}`);
+        assert.equal(weakest(items, 5).length, 1);
+    }
+});
+
 test('stats: weak items are picked far more often than recently learned ones', () => {
     const items = { weak: { n: 4, c: 0, b: 0, t: NOW - 1000 }, known: { n: 4, c: 4, b: 4, t: NOW - 1000 } };
     let weak = 0;
@@ -130,6 +145,8 @@ test('daily goal is rewarded once a day and builds a streak', () => {
     recordDay(days, true, 1, NOW + DAY);
     assert.equal(goalStreak(days, NOW + DAY), 2);
     assert.equal(goalStreak(days, NOW + 3 * DAY), 0);
+    for (let i = 2; i < 100; i++) recordDay(days, true, 1, NOW + i * DAY);
+    assert.equal(goalStreak(days, NOW + 99 * DAY), 100);
 });
 
 test('progress: old saves load, damaged values are repaired', () => {

@@ -1,13 +1,13 @@
 import { loadDictionary } from '../shared/dictionary-store.js';
-import { DICT_KEY } from '../shared/storage.js';
+import { DICT_KEY, PROGRESS_KEY } from '../shared/storage.js';
 import { askConfirm, initConfirm, initDialogs } from '../shared/ui.js';
 import { $ } from '../shared/util.js';
-import { app, loadApp, save, setDictionary } from './app.js';
+import { adoptNewerProgress, app, loadApp, save, setDictionary } from './app.js';
 import { bindHome, goHome, renderHome } from './home.js';
 import { bindParent } from './parent.js';
 import { isRoundActive, bindRound } from './round.js';
-import { updateHeader } from './screens.js';
-import { bindShop, openShop } from './shop.js';
+import { isScreen, updateHeader } from './screens.js';
+import { bindShop, openShop, renderShop } from './shop.js';
 import { playSound } from './sound.js';
 
 function leaveRound(next) {
@@ -46,7 +46,16 @@ async function start() {
         updateHeader();
         playSound('click');
     });
+    const syncProgress = () => {
+        if (!adoptNewerProgress()) return;
+        renderHome();
+        if (isScreen('screen-shop')) renderShop();
+    };
+    // Приостановленная вкладка может пропустить событие storage, поэтому проверяем и при возвращении к ней.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncProgress(); });
+    window.addEventListener('pageshow', syncProgress);
     window.addEventListener('storage', async (e) => {
+        if (e.key === PROGRESS_KEY) syncProgress();
         if (e.key !== DICT_KEY) return;
         const { dict, isCustom } = await loadDictionary();
         setDictionary(dict, isCustom);

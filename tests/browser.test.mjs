@@ -146,6 +146,11 @@ test('typed answers work from the keyboard, Enter moves on', async (t) => {
     await page.keyboard.press('Enter');
     assert.equal(await page.textContent('#game-progress-text'), '2 / 10');
     assert.equal(await page.textContent('#typed-answer'), '');
+    await page.click('#btn-sound');
+    const [c, d] = await factors(page);
+    await page.keyboard.type(String(c * d));
+    await page.keyboard.press('Enter');
+    assert.ok(await page.isVisible('.feedback-box.ok'));
 });
 
 test('dictionary text is shown as text, and quotes do not break answers', async (t) => {
@@ -261,6 +266,34 @@ test('shop: buying, stars and keyboard control', async (t) => {
     assert.equal(await page.evaluate(() => document.activeElement.dataset.catId), 'snow');
     const data = await saved(page);
     assert.deepEqual([data.fish, data.activeCat, data.catStars], [10, 'snow', { snow: 1 }]);
+});
+
+test('A2 button restores missing topics without touching edited ones', async (t) => {
+    const mine = { id: 'a2_hobbies', name: 'Моё', items: [{ en: 'my own phrase', ru: 'моя фраза' }] };
+    const { page } = await session(t, { [DICT]: { version: 2, updatedAt: 1, levels: { 1: { topics: [] }, 2: { topics: [mine] }, 3: { topics: [] } } } });
+    await game(page);
+    await openParent(page);
+    await page.click('summary:has(#dict-status)');
+    await page.click('#btn-dict-a2');
+    await page.waitForSelector('#btn-dict-a2:disabled');
+    const topics = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).levels[2].topics, DICT);
+    assert.equal(topics.length, 4);
+    assert.equal(topics.find((x) => x.id === 'a2_hobbies').items[0].en, 'my own phrase');
+});
+
+test('a second open tab does not overwrite newer progress', async (t) => {
+    const { context, page } = await session(t, { [PROGRESS]: { fish: 100, mathMode: 'type', updatedAt: 1 } });
+    await game(page);
+    const second = await context.newPage();
+    await game(second);
+    await second.click('#btn-start');
+    const [a, b] = await factors(second);
+    await second.keyboard.type(String(a * b));
+    await second.keyboard.press('Enter');
+    await page.waitForFunction(() => document.getElementById('header-fish').textContent === '104');
+    await page.click('#tab-english');
+    const data = await saved(page);
+    assert.deepEqual([data.fish, Object.keys(data.items).length], [104, 1]);
 });
 
 test('leaving a round asks first', async (t) => {

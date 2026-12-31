@@ -2112,14 +2112,15 @@ a.btn { text-decoration: none; }
         skipped++;
         return;
       }
-      const base = rawId || `custom_${index}`;
+      const name = text(raw.name) || text(raw.title);
+      const base = rawId || `custom_${name.toLowerCase() || index}`;
       let id = base;
       for (let n = 2; used.has(id); n++) id = `${base}_${n}`;
       used.add(id);
       const icon = text(raw.icon) || text(raw.emoji) || "📚";
       const items = raw.items.map((it) => normalizeItem(it, text(raw.emoji) || text(raw.icon) || "📝")).filter(Boolean);
       skipped += raw.items.length - items.length;
-      topics.push({ id, name: text(raw.name) || text(raw.title) || id, icon, items });
+      topics.push({ id, name: name || id, icon, items });
     });
     return { topics, skipped };
   }
@@ -2523,7 +2524,7 @@ a.btn { text-decoration: none; }
   var DAY_MS = 864e5;
   var BOX_DAYS = [0, 0, 1, 3, 7, 21];
   var MAX_BOX = BOX_DAYS.length - 1;
-  var KEEP_DAYS = 60;
+  var KEEP_DAYS = 1e3;
   var DAILY_BONUS = 20;
   var mathKey = (a, b) => `m:${Math.min(a, b)}x${Math.max(a, b)}`;
   var wordKey = (en) => `e:${en.toLowerCase()}`;
@@ -2540,7 +2541,7 @@ a.btn { text-decoration: none; }
   var isDue = (entry, now) => now - entry.t >= BOX_DAYS[entry.b] * DAY_MS;
   function recordItem(items, key, ok, now) {
     const entry = items[key] || { n: 0, c: 0, b: 0, t: 0 };
-    const box = ok ? isDue(entry, now) ? Math.min(MAX_BOX, entry.b + 1) : entry.b : Math.max(0, entry.b - 2);
+    const box = ok ? isDue(entry, now) ? Math.min(MAX_BOX, entry.b + 1) : entry.b : entry.b > 2 ? 1 : 0;
     const time = ok && !isDue(entry, now) ? entry.t : now;
     items[key] = { n: entry.n + 1, c: entry.c + (ok ? 1 : 0), b: box, t: time };
   }
@@ -2915,6 +2916,12 @@ a.btn { text-decoration: none; }
   function save() {
     app.progress.updatedAt = Date.now();
     return saveProgressNow(app.progress, cookieBackup(app.progress));
+  }
+  function adoptNewerProgress() {
+    const stored = readLocal(PROGRESS_KEY);
+    if (!stored || !(stored.updatedAt > app.progress.updatedAt)) return false;
+    app.progress = normalizeProgress(stored, app.dict);
+    return true;
   }
   function setDictionary(dict, isCustom) {
     app.dict = dict;
@@ -3301,12 +3308,13 @@ a.btn { text-decoration: none; }
       return `<span class="mistake-pill">${escapeHTML(name)} <small>${e.c}/${e.n}</small></span>`;
     }).join("") || '<span class="muted small">Пока ничего: ошибок ещё не было или всё уже выучено.</span>';
   }
-  function hasA2() {
+  function missingA2() {
     const pack = a2Pack();
-    return LEVELS.every(({ key }) => {
+    LEVELS.forEach(({ num, key }) => {
       const ids = topicsOf(app.dict, key).map((t) => t.id);
-      return topicsOf(pack, key).every((t) => ids.includes(t.id));
+      pack.levels[num].topics = topicsOf(pack, key).filter((t) => !ids.includes(t.id));
     });
+    return pack;
   }
   function renderParent() {
     const p = app.progress;
@@ -3315,8 +3323,9 @@ a.btn { text-decoration: none; }
     $("set-speech").checked = p.speechOn;
     $("set-goal").innerHTML = GOALS.map((g) => `<option value="${g}" ${g === p.dailyGoal ? "selected" : ""}>${g}</option>`).join("");
     $("dict-status").textContent = `${app.isCustomDict ? "свой" : "базовый"}, записей: ${countItems(app.dict)}`;
-    $("btn-dict-a2").disabled = hasA2();
-    $("btn-dict-a2").textContent = hasA2() ? "✓ Набор A2 добавлен" : "➕ Набор A2";
+    const a2Done = !countTopics(missingA2());
+    $("btn-dict-a2").disabled = a2Done;
+    $("btn-dict-a2").textContent = a2Done ? "✓ Набор A2 добавлен" : "➕ Набор A2";
     $("parent-fish-now").textContent = `${p.fish} 🐟`;
     $("parent-set-input").value = String(p.fish);
     $("parent-code").value = encodeTransfer(p, app.isCustomDict ? app.dict : null);
@@ -3405,8 +3414,8 @@ a.btn { text-decoration: none; }
       changed(`Цель дня: ${e.target.value} верных ответов`);
     });
     $("btn-dict-a2").addEventListener("click", () => {
-      const dict = a2Pack();
-      importDictionary({ dict, skipped: 0, topicCount: LEVELS.reduce((n, l) => n + topicsOf(dict, l.key).length, 0), itemCount: countItems(dict) });
+      const dict = missingA2();
+      importDictionary({ dict, skipped: 0, topicCount: countTopics(dict), itemCount: countItems(dict) });
     });
     $("btn-dict-import").addEventListener("click", () => {
       $("dict-file-input").value = "";
@@ -3748,6 +3757,7 @@ a.btn { text-decoration: none; }
       const key = /^\d$/.test(e.key) ? e.key : { Backspace: "back", Enter: "enter" }[e.key];
       if (!key || key === "enter" && (!app.round.typed || e.target.closest(".header"))) return;
       e.preventDefault();
+      if (e.target.closest(".header")) $("task-instruction").focus({ preventScroll: true });
       pressKey(key);
     });
     $("btn-next").addEventListener("click", () => {
@@ -3805,7 +3815,17 @@ a.btn { text-decoration: none; }
       updateHeader();
       playSound("click");
     });
+    const syncProgress = () => {
+      if (!adoptNewerProgress()) return;
+      renderHome();
+      if (isScreen("screen-shop")) renderShop();
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncProgress();
+    });
+    window.addEventListener("pageshow", syncProgress);
     window.addEventListener("storage", async (e) => {
+      if (e.key === PROGRESS_KEY) syncProgress();
       if (e.key !== DICT_KEY) return;
       const { dict, isCustom } = await loadDictionary();
       setDictionary(dict, isCustom);

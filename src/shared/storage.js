@@ -51,7 +51,7 @@ async function withStore(mode, action) {
 
 const succeeded = (promise) => promise.then(() => true, () => false);
 
-function readLocal(key) {
+export function readLocal(key) {
     try {
         const parsed = JSON.parse(localStorage.getItem(key));
         return parsed && typeof parsed === 'object' ? parsed : null;

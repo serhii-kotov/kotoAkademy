@@ -295,6 +295,8 @@ export function bindRound() {
         // Enter на кнопках шапки должен работать как обычно.
         if (!key || (key === 'enter' && (!app.round.typed || e.target.closest('.header')))) return;
         e.preventDefault();
+        // Иначе следующий Enter нажмёт кнопку в шапке, а не проверит ответ.
+        if (e.target.closest('.header')) $('task-instruction').focus({ preventScroll: true });
         pressKey(key);
     });
     $('btn-next').addEventListener('click', () => {

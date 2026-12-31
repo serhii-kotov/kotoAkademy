@@ -28,14 +28,16 @@ function normalizeTopics(source) {
     let skipped = 0;
     entries.forEach(([rawId, raw], index) => {
         if (!raw || !Array.isArray(raw.items)) { skipped++; return; }
-        const base = rawId || `custom_${index}`;
+        // Id из названия: повторный импорт обновит ту же тему, а чужую не заменит.
+        const name = text(raw.name) || text(raw.title);
+        const base = rawId || `custom_${name.toLowerCase() || index}`;
         let id = base;
         for (let n = 2; used.has(id); n++) id = `${base}_${n}`;
         used.add(id);
         const icon = text(raw.icon) || text(raw.emoji) || '📚';
         const items = raw.items.map((it) => normalizeItem(it, text(raw.emoji) || text(raw.icon) || '📝')).filter(Boolean);
         skipped += raw.items.length - items.length;
-        topics.push({ id, name: text(raw.name) || text(raw.title) || id, icon, items });
+        topics.push({ id, name: name || id, icon, items });
     });
     return { topics, skipped };
 }

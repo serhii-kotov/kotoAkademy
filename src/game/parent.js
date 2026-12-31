@@ -1,5 +1,5 @@
 import { a2Pack, defaultDictionary, removeDictionary, saveDictionary } from '../shared/dictionary-store.js';
-import { LEVELS, countItems, mergeDictionaries, parseDictionary, topicsOf } from '../shared/dictionary.js';
+import { LEVELS, countItems, countTopics, mergeDictionaries, parseDictionary, topicsOf } from '../shared/dictionary.js';
 import { askConfirm, closeDialog, openDialog, readJSONFile, showToast } from '../shared/ui.js';
 import { $, escapeHTML, randInt } from '../shared/util.js';
 import { addFish, app, save, setDictionary } from './app.js';
@@ -61,12 +61,14 @@ function renderReport() {
     }).join('') || '<span class="muted small">Пока ничего: ошибок ещё не было или всё уже выучено.</span>';
 }
 
-function hasA2() {
+/** Только недостающие темы набора: уже добавленные взрослый мог изменить. */
+function missingA2() {
     const pack = a2Pack();
-    return LEVELS.every(({ key }) => {
+    LEVELS.forEach(({ num, key }) => {
         const ids = topicsOf(app.dict, key).map((t) => t.id);
-        return topicsOf(pack, key).every((t) => ids.includes(t.id));
+        pack.levels[num].topics = topicsOf(pack, key).filter((t) => !ids.includes(t.id));
     });
+    return pack;
 }
 
 function renderParent() {
@@ -76,8 +78,9 @@ function renderParent() {
     $('set-speech').checked = p.speechOn;
     $('set-goal').innerHTML = GOALS.map((g) => `<option value="${g}" ${g === p.dailyGoal ? 'selected' : ''}>${g}</option>`).join('');
     $('dict-status').textContent = `${app.isCustomDict ? 'свой' : 'базовый'}, записей: ${countItems(app.dict)}`;
-    $('btn-dict-a2').disabled = hasA2();
-    $('btn-dict-a2').textContent = hasA2() ? '✓ Набор A2 добавлен' : '➕ Набор A2';
+    const a2Done = !countTopics(missingA2());
+    $('btn-dict-a2').disabled = a2Done;
+    $('btn-dict-a2').textContent = a2Done ? '✓ Набор A2 добавлен' : '➕ Набор A2';
     $('parent-fish-now').textContent = `${p.fish} 🐟`;
     $('parent-set-input').value = String(p.fish);
     $('parent-code').value = encodeTransfer(p, app.isCustomDict ? app.dict : null);
@@ -172,8 +175,8 @@ export function bindParent() {
     });
 
     $('btn-dict-a2').addEventListener('click', () => {
-        const dict = a2Pack();
-        importDictionary({ dict, skipped: 0, topicCount: LEVELS.reduce((n, l) => n + topicsOf(dict, l.key).length, 0), itemCount: countItems(dict) });
+        const dict = missingA2();
+        importDictionary({ dict, skipped: 0, topicCount: countTopics(dict), itemCount: countItems(dict) });
     });
     $('btn-dict-import').addEventListener('click', () => {
         $('dict-file-input').value = '';
