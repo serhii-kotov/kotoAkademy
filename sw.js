@@ -1,5 +1,5 @@
 const PREFIX = 'koto-academy-';
-const CACHE = `${PREFIX}0862f25ce3df`;
+const CACHE = `${PREFIX}fa8c38f66cd9`;
 const FILES = ['./', './index.html', './koto_words_editor.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
